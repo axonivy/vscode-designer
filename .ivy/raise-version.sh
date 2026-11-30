@@ -14,7 +14,7 @@ NEXT_VERSION="$(to_next_version "$VERSION")"
 NEXT_TAG="$(to_next_tag "$VERSION")"
 NEXT_MAJOR="$(to_next_major "$VERSION")"
 
-mvn --batch-mode -f pom.xml versions:set versions:commit -DnewVersion="$VERSION"
+mvn --batch-mode -f pom.xml versions:set versions:commit -DnewVersion="$VERSION" -DprocessAllModules=true
 
 pnpm install
 pnpm run raise:version "$NEXT_VERSION"
