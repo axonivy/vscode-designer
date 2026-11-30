@@ -1,6 +1,7 @@
 import path from 'path';
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 
+const uriFile = vi.hoisted(() => vi.fn((fsPath: string) => ({ fsPath })));
 const createProject = vi.fn().mockResolvedValue(undefined);
 
 vi.mock('../../engine/engine-manager', () => ({
@@ -24,10 +25,16 @@ vi.mock('vscode', () => ({
   },
   MarkdownString: class {
     constructor(public value: string) {}
-  }
+  },
+  Uri: { file: uriFile }
 }));
 
 import { createNewProject, NewProjectTool } from './new-project';
+
+afterEach(() => {
+  createProject.mockClear();
+  uriFile.mockReset();
+});
 
 test('invoke creates a new project with resolved path', async () => {
   const tool = new NewProjectTool();
@@ -62,4 +69,25 @@ test('defaults an omitted project id to the project name', async () => {
     groupId: 'com.acme',
     projectId: 'DemoProject'
   });
+});
+
+test('creates a project and reports its normalized Windows path', async () => {
+  const tool = new NewProjectTool();
+  const input = {
+    name: 'DemoProject',
+    path: 'C:/work',
+    groupId: 'com.acme',
+    projectId: 'com.acme.demo'
+  };
+  const projectPath = 'c:\\work\\DemoProject';
+  uriFile.mockReturnValueOnce({ fsPath: projectPath });
+
+  const result = await tool.invoke({ input } as never);
+
+  expect(uriFile).toHaveBeenCalledWith(path.join(input.path, input.name));
+  expect(createProject).toHaveBeenCalledWith({
+    ...input,
+    path: projectPath
+  });
+  expect(result.content[0]).toMatchObject({ value: `Project created successfully at '${projectPath}'` });
 });

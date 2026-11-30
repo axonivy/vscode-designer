@@ -8,7 +8,8 @@ import {
   type LanguageModelToolInvocationOptions,
   type LanguageModelToolInvocationPrepareOptions,
   type PreparedToolInvocation,
-  type ProviderResult
+  type ProviderResult,
+  Uri
 } from 'vscode';
 import { IvyEngineManager } from '../../engine/engine-manager';
 
@@ -23,7 +24,7 @@ export const createNewProject = async (input: NewProjectToolArgs): Promise<strin
   const newProjectParams = {
     ...input,
     projectId: input.projectId ?? input.name,
-    path: path.join(input.path, input.name)
+    path: Uri.file(path.join(input.path, input.name)).fsPath
   };
   await IvyEngineManager.instance.createProject(newProjectParams);
   return l10n.t("Project created successfully at '{0}'", newProjectParams.path);
