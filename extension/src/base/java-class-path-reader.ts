@@ -13,6 +13,7 @@ import {
 import { getClassPaths, onDidClasspathUpdate, onDidProjectsImport } from '../base/java-extension-api';
 import { artifactIdRangeInPom, IvyDiagnostics } from '../engine/diagnostics';
 import { IvyEngineManager } from '../engine/engine-manager';
+import type { ProjectBean } from '../engine/api/generated/client';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
 import { debouncedAction } from './debounce';
 import { logErrorMessage } from './logging-util';
@@ -64,6 +65,7 @@ export class JavaClassPathReader {
     this.diagnostics.clear();
     const projects = await IvyProjectManager.instance.getIvyProjects();
     const iarsPerProject = new Map<string, Map<string, string>>();
+    const originArtifactIdsPerProject = new Map<string, Map<string, string[]>>();
     const allClassPathIars: string[] = [];
     for (const project of projects) {
       const classPaths = await getClassPaths(project);
@@ -78,6 +80,25 @@ export class JavaClassPathReader {
         versionsPerArtifact.set(key, (versionsPerArtifact.get(key) ?? new Set<string>()).add(version));
       }
     }
+    const hasVersionConflicts = [...versionsPerArtifact.values()].some(versions => versions.size > 1);
+    if (hasVersionConflicts) {
+      const projectsById = new Map(
+        ((await IvyEngineManager.instance.projects(true)) ?? []).map(project => [project.id.id, project])
+      );
+      for (const [project, iars] of iarsPerProject) {
+        const conflictingKeys = [...iars.keys()].filter(key => (versionsPerArtifact.get(key)?.size ?? 0) > 1);
+        if (conflictingKeys.length === 0) {
+          continue;
+        }
+        const originsByArtifactPath = this.findOriginArtifactIdsByIarPath(project, projectsById);
+        const originsByClasspathPath = new Map<string, string[]>();
+        for (const key of conflictingKeys) {
+          const origins = [...originsByArtifactPath].find(([artifactPath]) => key.endsWith(artifactPath))?.[1] ?? [];
+          originsByClasspathPath.set(key, origins);
+        }
+        originArtifactIdsPerProject.set(project, originsByClasspathPath);
+      }
+    }
     let hasError = false;
     for (const [project, iars] of iarsPerProject) {
       const pomUri = Uri.file(path.join(project, 'pom.xml'));
@@ -87,10 +108,14 @@ export class JavaClassPathReader {
         if ((versionsPerArtifact.get(key)?.size ?? 0) > 1) {
           const versions = [...(versionsPerArtifact.get(key) ?? [])].sort().join(', ');
           const message = l10n.t("Dependency '{0}' is available in multiple versions: {1}", artifactId ?? key, versions);
-          const range = await artifactIdRangeInPom(pomUri, artifactId ?? key);
-          const diagnostic = new Diagnostic(range, message, DiagnosticSeverity.Error);
-          diagnostic.source = DIAGNOSTIC_SOURCE;
-          newDiagnostics.push(diagnostic);
+          const origins = originArtifactIdsPerProject.get(project)?.get(key) ?? [];
+          const diagnosticArtifactIds = origins.length > 0 ? origins : [artifactId ?? key];
+          for (const diagnosticArtifactId of diagnosticArtifactIds) {
+            const range = await artifactIdRangeInPom(pomUri, diagnosticArtifactId);
+            const diagnostic = new Diagnostic(range, message, DiagnosticSeverity.Error);
+            diagnostic.source = DIAGNOSTIC_SOURCE;
+            newDiagnostics.push(diagnostic);
+          }
         }
       }
       if (newDiagnostics.length > 0) {
@@ -102,6 +127,41 @@ export class JavaClassPathReader {
       return;
     }
     await this.deployDependencies(allClassPathIars);
+  }
+
+  private findOriginArtifactIdsByIarPath(projectDirectory: string, projectsById: Map<string, ProjectBean>) {
+    const workspaceProject = [...projectsById.values()].find(
+      project => !project.id.isIar && path.resolve(project.projectDirectory) === path.resolve(projectDirectory)
+    );
+    if (!workspaceProject) {
+      return new Map<string, string[]>();
+    }
+
+    const originArtifactIdsByPath = new Map<string, Set<string>>();
+    const addDependencyTree = (dependencyId: string, originArtifactId: string, visited: Set<string>) => {
+      if (visited.has(dependencyId)) {
+        return;
+      }
+      visited.add(dependencyId);
+      const dependency = projectsById.get(dependencyId);
+      if (!dependency?.id.isIar) {
+        return;
+      }
+      const artifactPath = `${dependency.groupId.replaceAll('.', '/')}/${dependency.artifactId}`;
+      const origins = originArtifactIdsByPath.get(artifactPath) ?? new Set<string>();
+      origins.add(originArtifactId);
+      originArtifactIdsByPath.set(artifactPath, origins);
+      dependency.dependencies?.forEach(child => addDependencyTree(child.id, originArtifactId, visited));
+    };
+
+    for (const { id } of workspaceProject.dependencies ?? []) {
+      const dependency = projectsById.get(id);
+      if (dependency?.id.isIar) {
+        addDependencyTree(id, dependency.artifactId, new Set());
+      }
+    }
+
+    return new Map([...originArtifactIdsByPath].map(([artifactPath, origins]) => [artifactPath, [...origins]]));
   }
 
   public getIarsPerProject() {
