@@ -2,8 +2,7 @@ import path from 'path';
 import { expect, test } from '~/fixtures/baseTest';
 import { FileExplorer } from '~/page-objects/explorer-view';
 
-// eslint-disable-next-line playwright/no-focused-test
-test.only('Export Ivy Project .iar', async ({ wsPage, tmpWorkspace }) => {
+test('Export Ivy Project .iar', async ({ wsPage, tmpWorkspace }) => {
   const exportFolderName = 'test-export-folder';
   const explorer = new FileExplorer(wsPage);
   // Project build plugin allows export into target, but not into root or nested folders outside target
