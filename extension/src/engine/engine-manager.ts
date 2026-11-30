@@ -62,6 +62,7 @@ export class IvyEngineManager {
   private resolvedEngineUrl?: string;
   private resolvedEngineDir?: string;
   private websocketUrl?: URL;
+  private designerWsUrl?: URL;
 
   private constructor(readonly context: ExtensionContext) {
     const engineDir = this.resolveEngineDir();
@@ -147,7 +148,8 @@ export class IvyEngineManager {
     let devContextPath = this.ivyEngineApi.devContextPath;
     devContextPath += devContextPath.endsWith('/') ? '' : '/';
     this.websocketUrl = new URL(devContextPath, toWebSocketUrl(this.resolvedEngineUrl));
-    WebIdeWebSocketProvider(this.websocketUrl);
+    this.designerWsUrl = new URL('designer/', toWebSocketUrl(this.resolvedEngineUrl));
+    WebIdeWebSocketProvider(this.designerWsUrl, this.ivyEngineApi.workspace.id);
     await IvyDiagnostics.instance.refresh();
   }
 

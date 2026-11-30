@@ -64,7 +64,7 @@ export class IvyEngineApi {
   private portalDeploymentResponse: PortalDeploymentResult | undefined;
 
   constructor(
-    private readonly workspace: WorkspaceBean,
+    readonly workspace: WorkspaceBean,
     private readonly designerUrl: string
   ) {}
 

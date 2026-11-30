@@ -22,7 +22,7 @@ export interface WebIdeClient {
   onOpenProcessEditor: Callback<ProcessBean, Promise<boolean>>;
   onOpenFormEditor: Callback<HdBean, Promise<boolean>>;
   onOpenXhtmlEditor: Callback<OpenXhtmlEditorArgs, Promise<boolean>>;
+  initialize(workspaceId: string): Promise<boolean>;
   animationSettings(settings: AnimationSettings): void;
-
   stop(): void;
 }

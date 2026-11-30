@@ -17,22 +17,27 @@ const notifyWebIdeWebSocketStateChange = (readyState: WebSocketReadyState) => {
   webIdeWebSocketStateListeners.forEach(listener => listener(readyState));
 };
 
-export const WebIdeWebSocketProvider = (webSocketUrl: URL) => {
+export const WebIdeWebSocketProvider = (webSocketUrl: URL, workspaceId: string) => {
   const socket = createWebSocket(new URL('ivy-web-ide-lsp', webSocketUrl));
   socket.onopen = () => {
     notifyWebIdeWebSocketStateChange(socket.readyState);
     const connection = toSocketConnection(socket);
-    WebIdeClientJsonRpc.startClient(connection).then(client => {
-      client.animationSettings(animationSettings());
-      client.onOpenProcessEditor.set(process => handleOpenProcessEditor(process));
-      client.onOpenFormEditor.set(form => openEditor(form));
-      client.onOpenXhtmlEditor.set(xhtml => openXhtmlEditor(xhtml));
-      workspace.onDidChangeConfiguration(e => {
-        if (e.affectsConfiguration('axonivy.process.animation')) {
-          client.animationSettings(animationSettings());
-        }
+    WebIdeClientJsonRpc.startClient(connection)
+      .then(client => {
+        client.initialize(workspaceId);
+        return client;
+      })
+      .then(client => {
+        client.animationSettings(animationSettings());
+        client.onOpenProcessEditor.set(process => handleOpenProcessEditor(process));
+        client.onOpenFormEditor.set(form => openEditor(form));
+        client.onOpenXhtmlEditor.set(xhtml => openXhtmlEditor(xhtml));
+        workspace.onDidChangeConfiguration(e => {
+          if (e.affectsConfiguration('axonivy.process.animation')) {
+            client.animationSettings(animationSettings());
+          }
+        });
       });
-    });
   };
 
   socket.addEventListener('close', async () => {
