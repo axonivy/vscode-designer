@@ -61,7 +61,7 @@ importers:
         version: 26.7.2(@typescript/typescript6@6.0.2)
       orval:
         specifier: 8.47.0
-        version: 8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(prettier@3.10.1)(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7)
+        version: 8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(prettier@3.10.1)(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7)
       path:
         specifier: 0.12.7
         version: 0.12.7
@@ -97,7 +97,7 @@ importers:
         version: 14.0.3-next.498.c63ab91
       '@axonivy/cms-editor-protocol':
         specifier: next-14.0.3
-        version: 14.0.3-next.951.b43592c
+        version: 14.0.3-next.953.355f195
       '@axonivy/database-editor-protocol':
         specifier: next-14.0.3
         version: 14.0.3-next.586.2e0548f
@@ -106,7 +106,7 @@ importers:
         version: 14.0.3-next.1116.8ae7746
       '@axonivy/form-editor-protocol':
         specifier: next-14.0.3
-        version: 14.0.3-next.1436.0a65fcc
+        version: 14.0.3-next.1438.d38f88e
       '@axonivy/jsonrpc':
         specifier: next-14.0.3
         version: 14.0.3-next.1311.00ebae9
@@ -218,7 +218,7 @@ importers:
         version: link:../webview-common
       dompurify:
         specifier: '>=3.4.11'
-        version: 3.4.18
+        version: 3.5.0
       vscode-messenger-webview:
         specifier: 0.4.5
         version: 0.4.5
@@ -227,16 +227,16 @@ importers:
     dependencies:
       '@axonivy/case-map-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.498.c63ab91(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.498.c63ab91(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -255,16 +255,16 @@ importers:
     dependencies:
       '@axonivy/cms-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.951.b43592c(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.953.355f195(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -283,16 +283,16 @@ importers:
     dependencies:
       '@axonivy/database-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.586.2e0548f(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.586.2e0548f(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -311,16 +311,16 @@ importers:
     dependencies:
       '@axonivy/dataclass-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.1116.8ae7746(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1116.8ae7746(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -339,19 +339,19 @@ importers:
     dependencies:
       '@axonivy/form-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.1436.0a65fcc(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1438.d38f88e(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/form-editor-core':
         specifier: next-14.0.3
-        version: 14.0.3-next.1436.0a65fcc(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)
+        version: 14.0.3-next.1438.d38f88e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -370,16 +370,16 @@ importers:
     dependencies:
       '@axonivy/persistence-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.320.eb78e8e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.320.eb78e8e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -398,13 +398,13 @@ importers:
     dependencies:
       '@axonivy/process-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)
+        version: 14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)
       '@axonivy/process-editor-inscription':
         specifier: next-14.0.3
-        version: 14.0.3-next.2508.b0f7552b(d0d05c236b44dd338b996eb5dbb819f7)
+        version: 14.0.3-next.2508.b0f7552b(d3f2a67d716e23d296163f2da84b4d1d)
       '@axonivy/process-editor-inscription-view':
         specifier: next-14.0.3
-        version: 14.0.3-next.2508.b0f7552b(cdb73e06abe3f32a573121263420a185)
+        version: 14.0.3-next.2508.b0f7552b(69b57264f4f0389aa654ca9041477983)
       '@axonivy/process-editor-protocol':
         specifier: next-14.0.3
         version: 14.0.3-next.2508.b0f7552b(inversify@6.2.2(reflect-metadata@0.2.2))
@@ -456,16 +456,16 @@ importers:
     dependencies:
       '@axonivy/restclient-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.361.92bf320(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.361.92bf320(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -484,16 +484,16 @@ importers:
     dependencies:
       '@axonivy/role-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.387.c1ccd7b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.387.c1ccd7b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -512,16 +512,16 @@ importers:
     dependencies:
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/user-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.340.2591f3d(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.340.2591f3d(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -540,16 +540,16 @@ importers:
     dependencies:
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/variable-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.1251.81d7e2e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1251.81d7e2e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -568,16 +568,16 @@ importers:
     dependencies:
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/vscode-webview-common':
         specifier: workspace:~
         version: link:../webview-common
       '@axonivy/webservice-editor':
         specifier: next-14.0.3
-        version: 14.0.3-next.324.358db7c(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.324.358db7c(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@tanstack/react-query':
         specifier: ^5.101.4
-        version: 5.108.2(@types/react@19.3.0)(react@19.3.1)
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next:
         specifier: 26.7.2
         version: 26.7.2(@typescript/typescript6@6.0.2)
@@ -596,7 +596,7 @@ importers:
     dependencies:
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons':
         specifier: next-14.0.3
         version: 14.0.3-next.1311.00ebae9
@@ -614,7 +614,7 @@ importers:
     dependencies:
       '@axonivy/ui-components':
         specifier: next-14.0.3
-        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons':
         specifier: next-14.0.3
         version: 14.0.3-next.1311.00ebae9
@@ -670,15 +670,15 @@ packages:
       react: ^18.2 || ^19.0
       react-i18next: ^16.0.0 || ^17.0.0
 
-  '@axonivy/cms-editor-protocol@14.0.3-next.951.b43592c':
-    resolution: {integrity: sha512-9A2DS2U9JTCDO1RDkMz7lPQxRRLtnZvjGffzbeHodVRZqoH2wszCdSLHSSkAKVD8XZH4e9ilW7SKwaJpeZzUZw==}
+  '@axonivy/cms-editor-protocol@14.0.3-next.953.355f195':
+    resolution: {integrity: sha512-ZyPJhF010HpjR7SJ6I2qYFtAUlb6x6cwkvaWi0tW4CKuWoGNM+xKpYemrNPSZTZi3REZQornOB6bL2EdMuyB4A==}
 
-  '@axonivy/cms-editor@14.0.3-next.951.b43592c':
-    resolution: {integrity: sha512-Zb5KBd3O7G4NcJKjJ8PUMziMQ6S4vxq+qMUQuiK2VcfB9E4G+4s0DBufSZ9mqd7V3/GIAYH2rJiqgxHKFoRLyA==}
+  '@axonivy/cms-editor@14.0.3-next.953.355f195':
+    resolution: {integrity: sha512-Vvs/RVKrqiiDxHEj7CFbiqgRSH2qPNgHPZ8P7XZvIXTgM06qmGRccXhGRKHNaH8qvLy0WvEviXigS3toHn5JEg==}
     peerDependencies:
-      '@axonivy/jsonrpc': ~14.0.2-next
-      '@axonivy/ui-components': ~14.0.2-next
-      '@axonivy/ui-icons': ~14.0.2-next
+      '@axonivy/jsonrpc': ~14.0.3-next
+      '@axonivy/ui-components': ~14.0.3-next
+      '@axonivy/ui-icons': ~14.0.3-next
       '@tanstack/react-query': ^5.64
       i18next: ^26.0.0
       react: ^19.0
@@ -717,19 +717,19 @@ packages:
   '@axonivy/eslint-config@14.0.3-next.1311.00ebae9':
     resolution: {integrity: sha512-imJtvPFQQKMitHObuhny4gG7/yWJEQOqODdmt6/KET9MlvydRO4IHhU6jiZxvUajZ2Wdt01/8tPv0CRWGf1P6Q==}
 
-  '@axonivy/form-editor-core@14.0.3-next.1436.0a65fcc':
-    resolution: {integrity: sha512-oZKLLOTVGVQPkcI9LMgoFt90OSazsEyMDcTAxSjRqrH4ldpnHdrGPwSfm5Mf4eoO+xd3FG9mfVRoEBIpIk7Y6w==}
+  '@axonivy/form-editor-core@14.0.3-next.1438.d38f88e':
+    resolution: {integrity: sha512-LtzWSNMoQ9QBSCXPR4apmOxXqkSuQ1QGQ3LvwFruTemrIYymeeyKUmJJdUNe4q81UTqJkahK9k3XEK6/rETySg==}
     peerDependencies:
-      '@axonivy/jsonrpc': ~14.0.2-next
+      '@axonivy/jsonrpc': ~14.0.3-next
 
-  '@axonivy/form-editor-protocol@14.0.3-next.1436.0a65fcc':
-    resolution: {integrity: sha512-cicALPq6gBlgpWTm0a8ZntfL6y8WwUDH19DUCX4EQd1dfNCl3Q2sJ5ZSg3e/Tsui+pYb0pjsp6cINv2jJgCgcA==}
+  '@axonivy/form-editor-protocol@14.0.3-next.1438.d38f88e':
+    resolution: {integrity: sha512-tSCgVK3mAZ57JwenvTpQTQmdwRed0iIyOtkUkCfQZDTVf3a7+zM9S6u/8tPBEatqEbJsxb5lhfiyoE9fr9vX5w==}
 
-  '@axonivy/form-editor@14.0.3-next.1436.0a65fcc':
-    resolution: {integrity: sha512-NGk6BeS++xUwGIE/a04phQj2hyGhJ1Cb6sCxbpF6pGICqXFyQibmNpWsE2Z5VxdWNuTpYNqTHQ5ObUX6om18Cw==}
+  '@axonivy/form-editor@14.0.3-next.1438.d38f88e':
+    resolution: {integrity: sha512-A14NgbkI0KC7YJJBjBQIwT2LiMUs14k79QBtuuZk+25iscS1o+O1/8je+WJdVP1ARAAz12znD07kIpKzVsKPFA==}
     peerDependencies:
-      '@axonivy/ui-components': ~14.0.2-next
-      '@axonivy/ui-icons': ~14.0.2-next
+      '@axonivy/ui-components': ~14.0.3-next
+      '@axonivy/ui-icons': ~14.0.3-next
       '@tanstack/react-query': ^5.64
       '@tanstack/react-table': ^9.1
       i18next: ^26.0.0
@@ -961,12 +961,12 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  '@babel/runtime@7.29.15':
-    resolution: {integrity: sha512-304gsbbGVmQc+cNGHzwHBlqepYdWLKj3VXCQBGt/EGcV7PUPfKI7kAUNW1FZEOCwlQiLvQjg1JEaAlRQ616h+Q==}
+  '@babel/runtime@7.29.16':
+    resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/runtime@8.1.3':
-    resolution: {integrity: sha512-tno/enifiFAE77kbJadRE5wKfmzxlYvdB5Dj8yqmWoT49mDJE+wvLgvJY/EKt/jQllv369GMxyyJ9tKfTL33Nw==}
+  '@babel/runtime@8.1.4':
+    resolution: {integrity: sha512-bJicjBos1Jtm3LT39yhIHiG9aI2MSwnUnRdZi/yms/QfJ4Jl53MzwmvZsdn04RwBhi9Re6Ot8vt5QZTThC5vQA==}
 
   '@babel/types@7.29.15':
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
@@ -1246,8 +1246,8 @@ packages:
     peerDependencies:
       eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
 
-  '@eslint-community/regexpp@4.12.3':
-    resolution: {integrity: sha512-R76UKbvsqI68DJJVTVyqFKqU98CN4+B+acxNfEA2IFarSzP0SjtKf/3+fFiXzTyv5Fj3PxLkGHe2wnVWWMxobQ==}
+  '@eslint-community/regexpp@4.12.4':
+    resolution: {integrity: sha512-1qH3WeISXHFS8P3QI0lntHlMrlfTh1OarxlRbPNDEkSCqoyXC3apBE7MDyRKOL8HpuW48aQtff30wvEFww/4ww==}
     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
 
   '@eslint-react/ast@5.30.6':
@@ -1329,8 +1329,8 @@ packages:
       eslint:
         optional: true
 
-  '@eslint/config-array@0.23.6':
-    resolution: {integrity: sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==}
+  '@eslint/config-array@0.23.7':
+    resolution: {integrity: sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/config-helpers@0.7.0':
@@ -1341,8 +1341,8 @@ packages:
     resolution: {integrity: sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/css-tree@4.1.3':
-    resolution: {integrity: sha512-3WQJPt+KXGZ6H6ielW9EnKSJyIL0s2H2a6ILgdtj7w1vj0HOy7quWJ2ZAscVIVNT/Z49PqvqQ7qrWiDBpRUBeQ==}
+  '@eslint/css-tree@4.1.4':
+    resolution: {integrity: sha512-JZPkyGyD9+4/RxtZoKMcR2E8yVL1vb/ZUKEthURj1Y22YbonGcnrrEI+XTV1Xv2N9Hwj59QAuHHddbydNX8qoQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/js@10.0.1':
@@ -1725,12 +1725,12 @@ packages:
     resolution: {integrity: sha512-L7y8eYc+AwxGr2PWI4WFt1VG4TiJ66c26BD16mXpYIlXxG0SMigM1+m4aTSlYyBr5BlQsGAlz8uDCoZN4SEMcg==}
     engines: {node: '>= 20'}
 
-  '@octokit/endpoint@11.0.5':
-    resolution: {integrity: sha512-iXa654H3yFafF/ieHkukfbgWo2rmXD2ceD0ZOtrPhw1bc3FDch1d9N/TNs0FQ1/cIbwb7kspUX8jzIs8nzb9DQ==}
+  '@octokit/endpoint@11.0.6':
+    resolution: {integrity: sha512-H52ocs+dXsxmLtMPqabXz0p+mNWfe5RacpUHq8sB6mJLiMPU6PF/7O0Bl/U8a8WrV1NzWNYpXwZW0zo0BeoT2A==}
     engines: {node: '>= 20'}
 
-  '@octokit/graphql@9.0.5':
-    resolution: {integrity: sha512-bt/hm03LeU6Vy7FwTrkkC9p3XGT/lBwClglMqxBSe5/q0E5CdJTXeAqEI0vlw89/LF/G6tryTIH8HirZ3prMVg==}
+  '@octokit/graphql@9.0.6':
+    resolution: {integrity: sha512-NZuqjuSGn8DEMq4fq/QWhg6DoqGdNOkKPi5R1kZ8Y3k+MqeRopYRSa3hccdHhGP4ISfV8BHv9+YURO4TEkbRWQ==}
     engines: {node: '>= 20'}
 
   '@octokit/openapi-types@27.0.0':
@@ -2603,24 +2603,24 @@ packages:
     resolution: {integrity: sha512-9eILWzUcAkHEuYMMvijpSIy69t+Vkq+NudLB/7lgARFTWqXfQpIxW1L3VH7ogKyRie5+E4CNZ3PSvlw6IIfLGw==}
     engines: {node: '>=22'}
 
-  '@scalar/helpers@0.19.0':
-    resolution: {integrity: sha512-h2yJ2QD5Y41gKszVymILKVMCWfK2vpdsro3+rp8doqWWBN09kkWHmMXTJl9EyP/jgswxJhrnjECCAHqeAeSdvg==}
+  '@scalar/helpers@0.20.1':
+    resolution: {integrity: sha512-5Tgfrn5+zqaa/AQy9qiys2s1wvvnGisAvF0eKpszjLnm9trtyUu4PXxlFfpdni8ACLIP+RsS2Gu898DNa93FdA==}
     engines: {node: '>=22'}
 
   '@scalar/json-magic@0.16.1':
     resolution: {integrity: sha512-yWQJUrkufUsShizF+rGKO4BoZ/ijMpnrgwRjtCA2cYqjxkQOYaQCd+WVF+b3ihmXE7amr768pLItFCx5UV/ObQ==}
     engines: {node: '>=22'}
 
-  '@scalar/json-magic@0.21.1':
-    resolution: {integrity: sha512-rLhkfwRCEo1pqevRqQOXk95mhXAsz2jH3U80/piK7+W72XxXZVE91GEyVNccVLvMK1D5cCS/9FN1DNamPCImgg==}
+  '@scalar/json-magic@0.23.1':
+    resolution: {integrity: sha512-2cPr8SJkCwq6wDQNYCHRDbWbh3q5aZ4ztg8ezLFSkAbY5CuElku3/og8i9zd2ypRWI3QRDcmIuX/RMPkHWJayQ==}
     engines: {node: '>=22.19.0'}
 
-  '@scalar/json-schema-validator@0.1.23':
-    resolution: {integrity: sha512-idVC9GhVq4530SYcVwkEF+zaFcerZpyyDUAuegr6ogZCQxV3JLjQlU3rjQs2ek09kHZ36eTkuCosy54ukmxe2A==}
+  '@scalar/json-schema-validator@0.1.26':
+    resolution: {integrity: sha512-NJeQe74lusfXN7BnNZjcSm28hU+t3jcsbtN8PjG86bMXpV4X6eMocSx+G/lAy2vMlShclihP1Xc0BESbqrYiWQ==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-parser@0.29.26':
-    resolution: {integrity: sha512-nJvcyzibDxPEvYjYLKwghZgN4ZzsVCOtsAcQ3YgmjNkQ5bNHUlieuD5pgt5NwZ8oq4S6xBMc+x7vnyMyMe+Vmg==}
+  '@scalar/openapi-parser@0.29.29':
+    resolution: {integrity: sha512-TRgi4sygxr+nI5K+FoeiSy00gX159cSi86UTMepJem1SNgEVmiYPdsXjR5IqJvgx6UB6YR07ALv24UhYgFEhFg==}
     engines: {node: '>=22'}
 
   '@scalar/openapi-types@0.9.10':
@@ -2631,16 +2631,16 @@ packages:
     resolution: {integrity: sha512-pGcpkZObsGBC7nRKYte+6gstoe0C4hp7B2UWQYjg5To1wE68s3OHVvin+muL3tn3ZAoahXeJAkn1+aEcMi802w==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-upgrader@0.5.1':
-    resolution: {integrity: sha512-SIiLyJKYGEShGD5vhsDT5nGr+YbtiYs/eES6jUuHCQlTkzEZf/OE2B1dBhh8991zIWHuvYZWfpnYKClWQhQxKw==}
+  '@scalar/openapi-upgrader@0.5.3':
+    resolution: {integrity: sha512-oaXEsXRmia9JOwxRySySoAPG0kKUkWct42cygcwAt9TcNqRaopuwvNB941ma+Qz0Rffz6OwBwX+vmWvfg7zOfw==}
     engines: {node: '>=22'}
 
-  '@scalar/openapi-validator@0.1.24':
-    resolution: {integrity: sha512-OxsiGSLw26hKt82Vp6Pd2cPXkAx55QOynf0x2oUQzO/ZRkjUccCMYTcnNAjs5HTaS8rk/AmYrrtXArSQH0dWPQ==}
+  '@scalar/openapi-validator@0.1.27':
+    resolution: {integrity: sha512-pFZw2e4Ohf/VY3O15MSxsRAK4qO5LZrUfXZtMrdwXqnkAQGn/g43fxw6Htw7JBBJNQ9ol2uPnYf2f/rkWs0qSA==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.31.0':
-    resolution: {integrity: sha512-PFNIaZymTaisk0OlTEsDzGBX/ilmR43IobsEGKbFReKWCdEpAKN4lnjZ/GuRD9B3iKMHDM52erP/kXkhrihszA==}
+  '@scalar/types@0.33.0':
+    resolution: {integrity: sha512-KpNe/hnNj4R188FYjRCjiV7bDim9x22QVOjwlimQG5A2fWhnyI5wsTO5Ako+zJrDFgX0lf5BpZzuYT7LnsK8HA==}
     engines: {node: '>=22'}
 
   '@sec-ant/readable-stream@0.4.1':
@@ -2800,11 +2800,11 @@ packages:
       typescript:
         optional: true
 
-  '@tanstack/query-core@5.108.2':
-    resolution: {integrity: sha512-0l+0xDKqn71hfJBKaAvFP/X7WYM0TbscEk6nK1pHaWQUWUEA+WJD0VlT8wF+HIJANMV9B/DouPWwDnX3w/l9BA==}
+  '@tanstack/query-core@5.108.4':
+    resolution: {integrity: sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==}
 
-  '@tanstack/react-query@5.108.2':
-    resolution: {integrity: sha512-wV6hEjVGTfh9rvu3uREYW0hgBfS9klDejGelhPY575jD5jg6qbAb1nzT7hR1Q+wemR66ZjtE5p9pAGUwqK8zbg==}
+  '@tanstack/react-query@5.108.4':
+    resolution: {integrity: sha512-GlTa94kfEKTVsbzXe58rFA3GZ0ZE7N1aFtbZAfOS3XxMv8YNn4C+8rsz40LorHLazdm5PsqCroWaYAR+ZkMXMQ==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -2812,11 +2812,15 @@ packages:
       '@types/react':
         optional: true
 
-  '@tanstack/react-store@0.11.2':
-    resolution: {integrity: sha512-oj5O5DmiMWE+ih+SioX2ayC1kbK7d3fpLx0B75fPJr9nY3zU+hoW010yr64qXsY/9fyiLVE2bn5mGNV3owm8RQ==}
+  '@tanstack/react-store@0.11.4':
+    resolution: {integrity: sha512-JAQz7LcABVRbxZ6qCd4u/KqDaqBc1qmcOWz7XBTdav1Ib363HQdihCQF1A755nDhoi9VEd6UqZ5thWVKTwIIXw==}
     peerDependencies:
+      '@types/react': '*'
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@tanstack/react-table@9.3.1':
     resolution: {integrity: sha512-E6Ya5TnY6EaGyZYIUqig/29Lr/gJSAubQkLJFqiWkUl5nRCr0Xr9hvJot+NiRTtG+TzGxHTiqUW3bnLtQxlHug==}
@@ -2824,21 +2828,21 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@tanstack/react-virtual@3.14.26':
-    resolution: {integrity: sha512-HUDlfsrYH6ko5xH56L62Mcl/uzT+AGVNMHFuDNqDJMdZWc1AQa2oeVKNUvZ/RWBZQ4TYtyQerFrNvLnp39h65A==}
+  '@tanstack/react-virtual@3.14.28':
+    resolution: {integrity: sha512-zoM4eddIVUsOsunOe26ur+h6YJQbvdzU10a2tKzIovThu5P4SvEyQ+cRx0mbeKfgnR0Mz7KR/NwrZ3GzVnUF/g==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/store@0.11.2':
-    resolution: {integrity: sha512-sJ4mjol8uQsHV0gOJzzjwXfh2Fwm+Sz0+8deqiTm4jGbMdjzNSW+xZCFm0kUa870uhd8yi+DpKnZb5Kc4apa0Q==}
+  '@tanstack/store@0.11.3':
+    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
   '@tanstack/table-core@9.3.1':
     resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
     engines: {node: '>=20'}
 
-  '@tanstack/virtual-core@3.19.11':
-    resolution: {integrity: sha512-/5iHb0RHBvj8Di59FDs4ESNm45jls33aZAi4zccVXZjc/6ZvwQP6nzEYeT6weXjTf9E6/vrp2JhYWRyO+ZP13A==}
+  '@tanstack/virtual-core@3.19.13':
+    resolution: {integrity: sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w==}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -2852,14 +2856,14 @@ packages:
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
 
-  '@types/estree@1.0.10':
-    resolution: {integrity: sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==}
+  '@types/estree@1.0.11':
+    resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/lodash@4.17.27':
-    resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
@@ -3346,8 +3350,8 @@ packages:
   boundary@2.0.0:
     resolution: {integrity: sha512-rJKn5ooC9u8q13IMCrW0RSp31pxBCHE3y9V/tp3TdWSLf8Em3p6Di4NBpfzbJge9YjjFEsD0RtFEjtvHL5VyEA==}
 
-  brace-expansion@5.0.13:
-    resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
+  brace-expansion@5.1.0:
+    resolution: {integrity: sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==}
     engines: {node: 20 || >=22}
 
   buffer-crc32@0.2.13:
@@ -3527,8 +3531,8 @@ packages:
     resolution: {integrity: sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==}
     engines: {node: '>= 0.10'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crossws@0.4.17:
@@ -3604,8 +3608,9 @@ packages:
   detect-node-es@1.1.0:
     resolution: {integrity: sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==}
 
-  devalue@5.9.4:
-    resolution: {integrity: sha512-sPAT4pztbu6586/hrhOnMKS17IJrvg12mXiSPSS3W5qDeN2RGgvZ0diZCm31dBbnevfVmujNO3IM2wrS4Y2Rhg==}
+  devalue@6.0.4:
+    resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
+    engines: {node: '>=18'}
 
   devframe@1.4.0:
     resolution: {integrity: sha512-NwXHetQRcBTbAVBSF8duDPFmaB4h673VBLr6oJ6BOGcAxfUc9XLB2FqsRzWkTeRbTIRqPp/dT//PhhqokETz/Q==}
@@ -3631,8 +3636,8 @@ packages:
     resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
     engines: {node: '>=20.19.0'}
 
-  dompurify@3.4.18:
-    resolution: {integrity: sha512-ofe3wI/uNm68HInABYFJYqQxRw1EaKAjNdrFVKqjUY+UZurvNd2L/HuQe097s/4RivWiZyP6tT7aoT8atjfhwg==}
+  dompurify@3.5.0:
+    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
 
   domutils@4.0.2:
     resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
@@ -4109,8 +4114,8 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.20:
-    resolution: {integrity: sha512-xo6gecEJQ+CjTtOUUbcLHE8CdRKMeF4qITe+DT+OhFnSUmZR/ZBa9XavAfiGh4HlukmlaHFdaK4dz5tkTYFNmA==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   hookified@1.15.1:
@@ -4170,15 +4175,15 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  ignore@7.0.16:
-    resolution: {integrity: sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==}
+  ignore@7.0.17:
+    resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
   immediate@3.0.6:
     resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==}
 
-  immer@11.2.10:
-    resolution: {integrity: sha512-pzANBj+0A9u+prdhBJ14DVi44vCvVUQzBa8DKt6I0AMCokPHtt722BK9IX5bFC70xUSU9TnzLRIJLTGqIzjEFw==}
+  immer@11.2.13:
+    resolution: {integrity: sha512-APCAndbWjj/fqxe7EXYq1TesdC30XCMPifhd0lyGVELvwLu6d5URaTzdvm6TX78NmuuuMa0/Nxv/D7BcXx5NnQ==}
 
   import-local@3.2.0:
     resolution: {integrity: sha512-2SPlun1JUPWoM6t3F0dw0FkCF/jWY8kttcY4f599GLTSjh2OCuuhdTkJQsEcZzBqbXZGKMK2OqW1oZsjtf/gQA==}
@@ -4204,8 +4209,8 @@ packages:
     peerDependencies:
       reflect-metadata: ~0.2.2
 
-  ip-address@10.7.6:
-    resolution: {integrity: sha512-00LYkM6byILa9eQIx6qoaXCM40xTLd56AZ4vyaPW3YTyb49VZYPo5xsiAq4tuQ54GH4R7gVdYScJ1B7B77PuTg==}
+  ip-address@10.7.7:
+    resolution: {integrity: sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==}
     engines: {node: '>= 12'}
 
   ipaddr.js@1.9.1:
@@ -4486,8 +4491,8 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
+  lru-cache@11.5.4:
+    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
     engines: {node: 20 || >=22}
 
   lru-cache@6.0.0:
@@ -4505,8 +4510,8 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  marked@18.2.1:
-    resolution: {integrity: sha512-ii4bxCTCqqwpT86XZWgJNs+ZnAIZksmLGYMViWA7PDIXYIeNo1x6cDdX3JOip9NM/cI6p8z57FxliACboTruMA==}
+  marked@18.3.0:
+    resolution: {integrity: sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -4514,8 +4519,8 @@ packages:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
 
-  mdn-data@2.37.2:
-    resolution: {integrity: sha512-rz9YOBGItdSbe7HcSArUbhiAv4SB/4DKRYg96CSFS2CcIYMbUvBtZlzA1NCbk2AdgbmYwMqwNblLpR441lLeiQ==}
+  mdn-data@2.38.1:
+    resolution: {integrity: sha512-Szm3orFLXzfE0+i+lTqxl37von6JY7Du5PRj7Lw6ScS4NiLVK5565eWJ9JkpImJ26OWkXXgX6r4Q51SZYcLHCw==}
 
   media-query-parser@2.0.2:
     resolution: {integrity: sha512-1N4qp+jE0pL5Xv4uEcwVUhIkwdUO3S/9gML90nqKA7v7FcOS5vUtatfzok9S9U1EJU8dHWlcv95WLnKmmxZI9w==}
@@ -4593,9 +4598,9 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
-  nanoid@5.1.16:
-    resolution: {integrity: sha512-kVrnsrJqMR8+oLJnGEmSWw9BivK5mt7H3FZatVRjrc5wGqFYuBxX1yG7+A7Gi5AefkX6t/oCkizcQgpu0cY1dQ==}
-    engines: {node: ^18 || >=20}
+  nanoid@6.0.2:
+    resolution: {integrity: sha512-hIvVOb9Qr1p/9CNNLOe0OlWvgx/ziTsVwKN/GDSsuArN2K0wDiafP3s0SWmsm7o2BdnyS8Z9Z64NFBUbn6ziBg==}
+    engines: {node: ^22 || ^24 || >=26}
     hasBin: true
 
   natural-compare@1.4.0:
@@ -4760,8 +4765,8 @@ packages:
     resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
     engines: {node: 18 || 20 || >=22}
 
-  path-scurry@3.0.0:
-    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
+  path-scurry@3.0.3:
+    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
 
   path-to-regexp@8.4.2:
@@ -4801,8 +4806,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  postcss@8.5.33:
-    resolution: {integrity: sha512-RVHEU9/Pp1Fnjr/MpAJsZoADukCKhfIi15OunEYiGktIkYLkPVvC1sioWolGDS7XByMTx9m/IGbro0Js13zhnQ==}
+  postcss@8.5.34:
+    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
   powershell-utils@0.2.1:
@@ -5199,8 +5204,8 @@ packages:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
 
-  svelte@5.59.1:
-    resolution: {integrity: sha512-ADG20W/jYSQut/79AavRRfbXQYebFKMVWT/xAbjVVZfZA4XzIoFfcpanEfYTyN+uWQUaPP+nstFx4qVKwEVnQQ==}
+  svelte@5.59.2:
+    resolution: {integrity: sha512-XsSgJYzoRJ1GfD5IOJorwRy77eIEv8I1p+3wDQGkDIEbVd8BFXCy4PTQ8diPtuazRRHq6IWidBg2m3rDrqNtcA==}
     engines: {node: '>=18'}
 
   synckit@0.12.3:
@@ -5227,20 +5232,20 @@ packages:
     resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
     engines: {node: '>=6'}
 
-  tar@7.5.23:
-    resolution: {integrity: sha512-lkukzdoGngZHJZXxW4S/E4Fp9ghTDlyZXrQGRNoJ/LXvDKcXUTq2sg5yQe74po7Voea6n/IN09+wE/QvJMiifA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   textextensions@6.11.0:
     resolution: {integrity: sha512-tXJwSr9355kFJI3lbCkPpUH5cP8/M0GGy2xLO34aZCjMXBaK3SoPnZwr/oWmo1FdCnELcs4npdCIOFtq9W3ruQ==}
     engines: {node: '>=4'}
 
-  tinybench@6.2.4:
-    resolution: {integrity: sha512-SQ52jEncXxbMCzJuY2A/jGIbbAu6NYsBWW7grz2pNE+EnzQdoGaoBfpk4qC/opE7qiUcGmGgaGIz5EoHdS1O9w==}
+  tinybench@6.2.5:
+    resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
-  tinyexec@1.3.1:
-    resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
+  tinyexec@1.4.0:
+    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -5329,8 +5334,8 @@ packages:
     resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
     engines: {node: '>=20.18.1'}
 
-  undici@8.13.1:
-    resolution: {integrity: sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg==}
+  undici@8.14.0:
+    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
     engines: {node: '>=22.19.0'}
 
   unicorn-magic@0.3.0:
@@ -5580,8 +5585,8 @@ packages:
     resolution: {integrity: sha512-rj8As6LkachKauGxvZkFzCEd6hIRTi9FKtCNKOa4SaH5vPOiACbGcmPUEJXgkhTHwzNsYmcSbD3C9a6whBfyOg==}
     engines: {node: '>=20'}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -5596,8 +5601,8 @@ packages:
     resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
 
-  xml-naming@0.3.0:
-    resolution: {integrity: sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ==}
+  xml-naming@0.3.1:
+    resolution: {integrity: sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==}
     engines: {node: '>=16.0.0'}
 
   xml2js@0.5.0:
@@ -5671,48 +5676,49 @@ snapshots:
 
   '@axonivy/case-map-editor-protocol@14.0.3-next.498.c63ab91': {}
 
-  '@axonivy/case-map-editor@14.0.3-next.498.c63ab91(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/case-map-editor@14.0.3-next.498.c63ab91(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/case-map-editor-protocol': 14.0.3-next.498.c63ab91
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-i18next: 17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - react-dom
 
-  '@axonivy/cms-editor-protocol@14.0.3-next.951.b43592c': {}
+  '@axonivy/cms-editor-protocol@14.0.3-next.953.355f195': {}
 
-  '@axonivy/cms-editor@14.0.3-next.951.b43592c(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/cms-editor@14.0.3-next.953.355f195(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@axonivy/cms-editor-protocol': 14.0.3-next.951.b43592c
+      '@axonivy/cms-editor-protocol': 14.0.3-next.953.355f195
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-i18next: 17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
+      - '@types/react'
       - react-dom
 
   '@axonivy/database-editor-protocol@14.0.3-next.586.2e0548f': {}
 
-  '@axonivy/database-editor@14.0.3-next.586.2e0548f(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/database-editor@14.0.3-next.586.2e0548f(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/database-editor-protocol': 14.0.3-next.586.2e0548f
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-i18next: 17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5722,14 +5728,14 @@ snapshots:
 
   '@axonivy/dataclass-editor-protocol@14.0.3-next.1116.8ae7746': {}
 
-  '@axonivy/dataclass-editor@14.0.3-next.1116.8ae7746(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/dataclass-editor@14.0.3-next.1116.8ae7746(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/dataclass-editor-protocol': 14.0.3-next.1116.8ae7746
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-i18next: 17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5758,21 +5764,21 @@ snapshots:
       - tailwindcss
       - typescript
 
-  '@axonivy/form-editor-core@14.0.3-next.1436.0a65fcc(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)':
+  '@axonivy/form-editor-core@14.0.3-next.1438.d38f88e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)':
     dependencies:
-      '@axonivy/form-editor-protocol': 14.0.3-next.1436.0a65fcc
+      '@axonivy/form-editor-protocol': 14.0.3-next.1438.d38f88e
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
 
-  '@axonivy/form-editor-protocol@14.0.3-next.1436.0a65fcc': {}
+  '@axonivy/form-editor-protocol@14.0.3-next.1438.d38f88e': {}
 
-  '@axonivy/form-editor@14.0.3-next.1436.0a65fcc(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/form-editor@14.0.3-next.1438.d38f88e(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@axonivy/form-editor-protocol': 14.0.3-next.1436.0a65fcc
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/form-editor-protocol': 14.0.3-next.1438.d38f88e
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-aria: 3.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5792,14 +5798,14 @@ snapshots:
 
   '@axonivy/persistence-editor-protocol@14.0.3-next.320.eb78e8e': {}
 
-  '@axonivy/persistence-editor@14.0.3-next.320.eb78e8e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/persistence-editor@14.0.3-next.320.eb78e8e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
       '@axonivy/persistence-editor-protocol': 14.0.3-next.320.eb78e8e
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-error-boundary: 6.1.6(@types/react@19.3.0)(react@19.3.1)
@@ -5818,24 +5824,24 @@ snapshots:
 
   '@axonivy/process-editor-inscription-protocol@14.0.3-next.2508.b0f7552b': {}
 
-  '@axonivy/process-editor-inscription-view@14.0.3-next.2508.b0f7552b(cdb73e06abe3f32a573121263420a185)':
+  '@axonivy/process-editor-inscription-view@14.0.3-next.2508.b0f7552b(69b57264f4f0389aa654ca9041477983)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
       '@axonivy/process-editor-inscription-core': 14.0.3-next.2508.b0f7552b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)
       '@axonivy/process-editor-inscription-protocol': 14.0.3-next.2508.b0f7552b
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@hediet/json-rpc': 0.5.0
       '@monaco-editor/react': 4.8.0-rc.3(monaco-editor@0.56.0(patch_hash=a7ef5f69f9d0f345143db9a17c505cdf046585e639a2448c68dec2403a6dbaf5))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-dialog': 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-tabs': 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      dompurify: 3.4.18
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      dompurify: 3.5.0
       downshift: 9.0.13(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
-      immer: 11.2.10
+      immer: 11.2.13
       monaco-editor: 0.56.0(patch_hash=a7ef5f69f9d0f345143db9a17c505cdf046585e639a2448c68dec2403a6dbaf5)
       react: 19.3.1
       react-aria: 3.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5845,13 +5851,13 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@axonivy/process-editor-inscription@14.0.3-next.2508.b0f7552b(d0d05c236b44dd338b996eb5dbb819f7)':
+  '@axonivy/process-editor-inscription@14.0.3-next.2508.b0f7552b(d3f2a67d716e23d296163f2da84b4d1d)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/process-editor': 14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)
+      '@axonivy/process-editor': 14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)
       '@axonivy/process-editor-inscription-core': 14.0.3-next.2508.b0f7552b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)
       '@axonivy/process-editor-inscription-protocol': 14.0.3-next.2508.b0f7552b
-      '@axonivy/process-editor-inscription-view': 14.0.3-next.2508.b0f7552b(cdb73e06abe3f32a573121263420a185)
+      '@axonivy/process-editor-inscription-view': 14.0.3-next.2508.b0f7552b(69b57264f4f0389aa654ca9041477983)
       '@axonivy/process-editor-protocol': 14.0.3-next.2508.b0f7552b(inversify@6.2.2(reflect-metadata@0.2.2))
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@eclipse-glsp/client': 2.7.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
@@ -5878,18 +5884,18 @@ snapshots:
     transitivePeerDependencies:
       - inversify
 
-  '@axonivy/process-editor@14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)':
+  '@axonivy/process-editor@14.0.3-next.2508.b0f7552b(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(inversify@6.2.2(reflect-metadata@0.2.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(reflect-metadata@0.2.2)(snabbdom@3.5.1)':
     dependencies:
       '@axonivy/process-editor-protocol': 14.0.3-next.2508.b0f7552b(inversify@6.2.2(reflect-metadata@0.2.2))
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@eclipse-glsp/client': 2.7.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      dompurify: 3.4.18
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      dompurify: 3.5.0
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       inversify: 6.2.2(reflect-metadata@0.2.2)
-      marked: 18.2.1
+      marked: 18.3.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-i18next: 17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5900,14 +5906,14 @@ snapshots:
 
   '@axonivy/restclient-editor-protocol@14.0.3-next.361.92bf320': {}
 
-  '@axonivy/restclient-editor@14.0.3-next.361.92bf320(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/restclient-editor@14.0.3-next.361.92bf320(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
       '@axonivy/restclient-editor-protocol': 14.0.3-next.361.92bf320
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-error-boundary: 6.1.6(@types/react@19.3.0)(react@19.3.1)
@@ -5917,14 +5923,14 @@ snapshots:
 
   '@axonivy/role-editor-protocol@14.0.3-next.387.c1ccd7b': {}
 
-  '@axonivy/role-editor@14.0.3-next.387.c1ccd7b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/role-editor@14.0.3-next.387.c1ccd7b(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
       '@axonivy/role-editor-protocol': 14.0.3-next.387.c1ccd7b
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-error-boundary: 6.1.6(@types/react@19.3.0)(react@19.3.1)
@@ -5934,7 +5940,7 @@ snapshots:
 
   '@axonivy/ts-config@14.0.3-next.1311.00ebae9': {}
 
-  '@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@base-ui/react': 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5954,7 +5960,7 @@ snapshots:
       '@radix-ui/react-toggle-group': 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-tooltip': 1.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-aria/dnd': 3.12.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
       cn: 0.5.2
       downshift: 9.0.13(react@19.3.1)
@@ -5973,14 +5979,14 @@ snapshots:
 
   '@axonivy/user-editor-protocol@14.0.3-next.340.2591f3d': {}
 
-  '@axonivy/user-editor@14.0.3-next.340.2591f3d(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/user-editor@14.0.3-next.340.2591f3d(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@axonivy/user-editor-protocol': 14.0.3-next.340.2591f3d
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-error-boundary: 6.1.6(@types/react@19.3.0)(react@19.3.1)
@@ -5990,15 +5996,15 @@ snapshots:
 
   '@axonivy/variable-editor-protocol@14.0.3-next.1251.81d7e2e': {}
 
-  '@axonivy/variable-editor@14.0.3-next.1251.81d7e2e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/variable-editor@14.0.3-next.1251.81d7e2e(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@axonivy/variable-editor-protocol': 14.0.3-next.1251.81d7e2e
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-i18next: 17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -6008,14 +6014,14 @@ snapshots:
 
   '@axonivy/webservice-editor-protocol@14.0.3-next.324.358db7c': {}
 
-  '@axonivy/webservice-editor@14.0.3-next.324.358db7c(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@axonivy/webservice-editor@14.0.3-next.324.358db7c(@axonivy/jsonrpc@14.0.3-next.1311.00ebae9)(@axonivy/ui-components@14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@axonivy/jsonrpc': 14.0.3-next.1311.00ebae9
-      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@axonivy/ui-components': 14.0.3-next.1311.00ebae9(@axonivy/ui-icons@14.0.3-next.1311.00ebae9)(@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@axonivy/ui-icons': 14.0.3-next.1311.00ebae9
       '@axonivy/webservice-editor-protocol': 14.0.3-next.324.358db7c
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
-      '@tanstack/react-table': 9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-table': 9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
       react-error-boundary: 6.1.6(@types/react@19.3.0)(react@19.3.1)
@@ -6116,9 +6122,9 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.15
 
-  '@babel/runtime@7.29.15': {}
+  '@babel/runtime@7.29.16': {}
 
-  '@babel/runtime@8.1.3': {}
+  '@babel/runtime@8.1.4': {}
 
   '@babel/types@7.29.15':
     dependencies:
@@ -6127,7 +6133,7 @@ snapshots:
 
   '@base-ui/react@1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@babel/runtime': 8.1.3
+      '@babel/runtime': 8.1.4
       '@base-ui/utils': 0.5.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/utils': 0.2.12
@@ -6139,7 +6145,7 @@ snapshots:
 
   '@base-ui/utils@0.5.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@babel/runtime': 8.1.3
+      '@babel/runtime': 8.1.4
       '@floating-ui/utils': 0.2.12
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -6250,7 +6256,7 @@ snapshots:
       '@eclipse-glsp/protocol': 2.7.0(inversify@6.2.2(reflect-metadata@0.2.2))
       vscode-jsonrpc: 8.2.0
       vscode-messenger: 0.4.5
-      ws: 8.23.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - inversify
@@ -6357,7 +6363,7 @@ snapshots:
       eslint: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-visitor-keys: 3.4.3
 
-  '@eslint-community/regexpp@4.12.3': {}
+  '@eslint-community/regexpp@4.12.4': {}
 
   '@eslint-react/ast@5.30.6(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)':
     dependencies:
@@ -6467,7 +6473,7 @@ snapshots:
     optionalDependencies:
       eslint: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@eslint/config-array@0.23.6(supports-color@7.2.0)':
+  '@eslint/config-array@0.23.7(supports-color@7.2.0)':
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@7.2.0)
@@ -6483,9 +6489,9 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
 
-  '@eslint/css-tree@4.1.3':
+  '@eslint/css-tree@4.1.4':
     dependencies:
-      mdn-data: 2.37.2
+      mdn-data: 2.38.1
       source-map-js: 1.2.4
 
   '@eslint/js@10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))':
@@ -6520,9 +6526,9 @@ snapshots:
 
   '@hediet/json-rpc@0.5.0': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.20)':
+  '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
-      hono: 4.13.20
+      hono: 4.13.23
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -6669,7 +6675,7 @@ snapshots:
       json5: 2.2.3
       lilconfig: 3.1.5
       npm-package-arg: 13.0.2
-      tinyexec: 1.3.1
+      tinyexec: 1.4.0
       verkit: 0.5.0
       write-file-atomic: 7.0.1
       write-json-file: 7.0.0
@@ -6743,7 +6749,7 @@ snapshots:
   '@modelcontextprotocol/client@2.4.0':
     dependencies:
       '@modelcontextprotocol/core': 2.4.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
       jose: 6.2.18
@@ -6756,17 +6762,17 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.2(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.20)
+      '@hono/node-server': 2.1.11(hono@4.13.23)
       ajv: 8.20.0
       ajv-formats: 3.0.1
       content-type: 1.0.5
       cors: 2.8.6
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       eventsource: 3.0.7
       eventsource-parser: 3.1.1
       express: 5.3.0(supports-color@7.2.0)
       express-rate-limit: 8.7.5(express@5.3.0(supports-color@7.2.0))(supports-color@7.2.0)
-      hono: 4.13.20
+      hono: 4.13.23
       jose: 6.2.18
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.2
@@ -6864,7 +6870,7 @@ snapshots:
       '@gar/promise-retry': 1.0.3
       '@npmcli/promise-spawn': 9.0.2
       ini: 6.0.0
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
       npm-pick-manifest: 11.0.3
       proc-log: 6.1.0
       semver: 7.8.6
@@ -6899,19 +6905,19 @@ snapshots:
   '@octokit/core@7.0.8':
     dependencies:
       '@octokit/auth-token': 6.0.0
-      '@octokit/graphql': 9.0.5
+      '@octokit/graphql': 9.0.6
       '@octokit/request': 10.0.16
       '@octokit/request-error': 7.1.2
       '@octokit/types': 18.0.0
       before-after-hook: 4.0.0
       universal-user-agent: 7.0.3
 
-  '@octokit/endpoint@11.0.5':
+  '@octokit/endpoint@11.0.6':
     dependencies:
       '@octokit/types': 18.0.0
       universal-user-agent: 7.0.3
 
-  '@octokit/graphql@9.0.5':
+  '@octokit/graphql@9.0.6':
     dependencies:
       '@octokit/request': 10.0.16
       '@octokit/types': 18.0.0
@@ -6943,7 +6949,7 @@ snapshots:
 
   '@octokit/request@10.0.16':
     dependencies:
-      '@octokit/endpoint': 11.0.5
+      '@octokit/endpoint': 11.0.6
       '@octokit/request-error': 7.1.2
       '@octokit/types': 18.0.0
       content-type: 3.1.1
@@ -7042,12 +7048,12 @@ snapshots:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/query@8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))':
+  '@orval/query@8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))':
     dependencies:
       '@orval/core': 8.47.0(@modelcontextprotocol/server@2.4.0)
       '@orval/fetch': 8.47.0(@modelcontextprotocol/server@2.4.0)
     optionalDependencies:
-      '@tanstack/react-query': 5.108.2(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
@@ -7714,7 +7720,7 @@ snapshots:
 
   '@scalar/helpers@0.16.4': {}
 
-  '@scalar/helpers@0.19.0': {}
+  '@scalar/helpers@0.20.1': {}
 
   '@scalar/json-magic@0.16.1':
     dependencies:
@@ -7723,52 +7729,52 @@ snapshots:
       undici: 7.30.1
       yaml: 2.9.1
 
-  '@scalar/json-magic@0.21.1':
+  '@scalar/json-magic@0.23.1':
     dependencies:
-      '@scalar/helpers': 0.19.0
+      '@scalar/helpers': 0.20.1
       pathe: 2.0.3
-      undici: 8.13.1
+      undici: 8.14.0
       yaml: 2.9.1
 
-  '@scalar/json-schema-validator@0.1.23':
+  '@scalar/json-schema-validator@0.1.26':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/types': 0.31.0
+      '@scalar/helpers': 0.20.1
+      '@scalar/types': 0.33.0
       ajv: 8.20.0
       ajv-draft-04: 1.0.0(ajv@8.20.0)
       ajv-formats: 3.0.1
       yaml: 2.9.1
 
-  '@scalar/openapi-parser@0.29.26':
+  '@scalar/openapi-parser@0.29.29':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/json-magic': 0.21.1
+      '@scalar/helpers': 0.20.1
+      '@scalar/json-magic': 0.23.1
       '@scalar/openapi-types': 0.9.10
-      '@scalar/openapi-upgrader': 0.5.1
-      '@scalar/openapi-validator': 0.1.24
-      '@scalar/types': 0.31.0
+      '@scalar/openapi-upgrader': 0.5.3
+      '@scalar/openapi-validator': 0.1.27
+      '@scalar/types': 0.33.0
       yaml: 2.9.1
 
   '@scalar/openapi-types@0.9.10': {}
 
   '@scalar/openapi-types@0.9.8': {}
 
-  '@scalar/openapi-upgrader@0.5.1':
+  '@scalar/openapi-upgrader@0.5.3':
     dependencies:
-      '@scalar/helpers': 0.19.0
+      '@scalar/helpers': 0.20.1
       '@scalar/openapi-types': 0.9.10
 
-  '@scalar/openapi-validator@0.1.24':
+  '@scalar/openapi-validator@0.1.27':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/json-schema-validator': 0.1.23
-      '@scalar/types': 0.31.0
+      '@scalar/helpers': 0.20.1
+      '@scalar/json-schema-validator': 0.1.26
+      '@scalar/types': 0.33.0
       yaml: 2.9.1
 
-  '@scalar/types@0.31.0':
+  '@scalar/types@0.33.0':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      nanoid: 5.1.16
+      '@scalar/helpers': 0.20.1
+      nanoid: 6.0.2
       type-fest: 5.10.0
       zod: 4.6.7
 
@@ -7897,43 +7903,46 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@tanstack/query-core@5.108.2': {}
+  '@tanstack/query-core@5.108.4': {}
 
-  '@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1)':
+  '@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.2
+      '@tanstack/query-core': 5.108.4
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.0
 
-  '@tanstack/react-store@0.11.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-store@0.11.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/store': 0.11.2
+      '@tanstack/store': 0.11.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       use-sync-external-store: 1.7.0(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.0
 
-  '@tanstack/react-table@9.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-table@9.3.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/react-store': 0.11.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-store': 0.11.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/table-core': 9.3.1
       react: 19.3.1
     transitivePeerDependencies:
+      - '@types/react'
       - react-dom
 
-  '@tanstack/react-virtual@3.14.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.11
+      '@tanstack/virtual-core': 3.19.13
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/store@0.11.2': {}
+  '@tanstack/store@0.11.3': {}
 
   '@tanstack/table-core@9.3.1':
     dependencies:
-      '@tanstack/store': 0.11.2
+      '@tanstack/store': 0.11.3
 
-  '@tanstack/virtual-core@3.19.11': {}
+  '@tanstack/virtual-core@3.19.13': {}
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
@@ -7949,11 +7958,11 @@ snapshots:
 
   '@types/esrecurse@4.3.1': {}
 
-  '@types/estree@1.0.10': {}
+  '@types/estree@1.0.11': {}
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/lodash@4.17.27': {}
+  '@types/lodash@4.17.28': {}
 
   '@types/node@26.6.6':
     dependencies:
@@ -7978,14 +7987,14 @@ snapshots:
 
   '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2))(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)':
     dependencies:
-      '@eslint-community/regexpp': 4.12.3
+      '@eslint-community/regexpp': 4.12.4
       '@typescript-eslint/parser': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/type-utils': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)
       '@typescript-eslint/utils': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)
       '@typescript-eslint/visitor-keys': 8.74.0
       eslint: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
-      ignore: 7.0.16
+      ignore: 7.0.17
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
@@ -8255,7 +8264,7 @@ snapshots:
       commander: 12.1.0
       hosted-git-info: 4.1.0
       jsonc-parser: 3.3.1
-      marked: 18.2.1
+      marked: 18.3.0
       mime: 1.6.0
       minimatch: 10.2.6
       parse5: 8.1.1
@@ -8293,7 +8302,7 @@ snapshots:
       '@vue/shared': 3.5.46
       estree-walker: 2.0.2
       magic-string: 0.30.21
-      postcss: 8.5.33
+      postcss: 8.5.34
       source-map-js: 1.2.4
 
   '@vue/compiler-ssr@3.5.46':
@@ -8310,7 +8319,7 @@ snapshots:
       json5: 2.2.3
       jsonc-parser: 3.3.1
       oxc-parser: 0.155.0
-      svelte: 5.59.1(@typescript-eslint/types@8.74.0)
+      svelte: 5.59.2(@typescript-eslint/types@8.74.0)
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@typescript-eslint/types'
@@ -8346,7 +8355,7 @@ snapshots:
       '@x18n/builtins': 0.1.14(@typescript-eslint/types@8.74.0)(@typescript/typescript6@6.0.2)
       '@x18n/core': 0.1.14(@typescript/typescript6@6.0.2)
       chokidar: 6.0.0
-      ignore: 7.0.16
+      ignore: 7.0.17
       jiti: 2.7.0
       jsonc-parser: 3.3.1
       tinyglobby: 0.2.17
@@ -8487,7 +8496,7 @@ snapshots:
 
   boundary@2.0.0: {}
 
-  brace-expansion@5.0.13:
+  brace-expansion@5.1.0:
     dependencies:
       balanced-match: 4.0.4
 
@@ -8644,7 +8653,7 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -8691,7 +8700,7 @@ snapshots:
 
   detect-node-es@1.1.0: {}
 
-  devalue@5.9.4: {}
+  devalue@6.0.4: {}
 
   devframe@1.4.0(@devframes/agentic@1.2.5)(cac@7.1.1)(srvx@1.0.8):
     dependencies:
@@ -8718,7 +8727,7 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  dompurify@3.4.18:
+  dompurify@3.5.0:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -8732,7 +8741,7 @@ snapshots:
 
   downshift@9.0.13(react@19.3.1):
     dependencies:
-      '@babel/runtime': 7.29.15
+      '@babel/runtime': 7.29.16
       compute-scroll-into-view: 3.2.2
       prop-types: 15.8.1
       react: 19.3.1
@@ -8828,7 +8837,7 @@ snapshots:
 
   eslint-plugin-better-tailwindcss@4.11.0(@typescript/typescript6@6.0.2)(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))(tailwindcss@4.3.5):
     dependencies:
-      '@eslint/css-tree': 4.1.3
+      '@eslint/css-tree': 4.1.4
       '@valibot/to-json-schema': 1.8.0(valibot@1.5.0(@typescript/typescript6@6.0.2))
       enhanced-resolve: 5.27.0
       jiti: 2.7.0
@@ -8971,7 +8980,7 @@ snapshots:
   eslint-scope@9.1.2:
     dependencies:
       '@types/esrecurse': 4.3.1
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       esrecurse: 4.3.0
       estraverse: 5.3.0
 
@@ -8982,17 +8991,17 @@ snapshots:
   eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.15.0(jiti@2.7.0)(supports-color@7.2.0))
-      '@eslint-community/regexpp': 4.12.3
-      '@eslint/config-array': 0.23.6(supports-color@7.2.0)
+      '@eslint-community/regexpp': 4.12.4
+      '@eslint/config-array': 0.23.7(supports-color@7.2.0)
       '@eslint/config-helpers': 0.7.0
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2
@@ -9044,7 +9053,7 @@ snapshots:
 
   estree-walker@3.0.3:
     dependencies:
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
 
   esutils@2.0.3: {}
 
@@ -9059,7 +9068,7 @@ snapshots:
   execa@9.6.1:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -9079,7 +9088,7 @@ snapshots:
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
       express: 5.3.0(supports-color@7.2.0)
-      ip-address: 10.7.6
+      ip-address: 10.7.7
     transitivePeerDependencies:
       - supports-color
 
@@ -9137,7 +9146,7 @@ snapshots:
   fast-xml-builder@1.3.2:
     dependencies:
       path-expression-matcher: 1.6.2
-      xml-naming: 0.3.0
+      xml-naming: 0.3.1
 
   fast-xml-parser@5.12.0:
     dependencies:
@@ -9146,7 +9155,7 @@ snapshots:
       is-unsafe: 2.0.3
       path-expression-matcher: 1.6.2
       strnum: 2.5.1
-      xml-naming: 0.3.0
+      xml-naming: 0.3.1
 
   fd-package-json@2.0.0:
     dependencies:
@@ -9276,7 +9285,7 @@ snapshots:
     dependencies:
       minimatch: 11.0.9
       minipass: 7.1.3
-      path-scurry: 3.0.0
+      path-scurry: 3.0.3
 
   globals@17.14.0: {}
 
@@ -9320,7 +9329,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.20: {}
+  hono@4.13.23: {}
 
   hookified@1.15.1: {}
 
@@ -9332,7 +9341,7 @@ snapshots:
 
   hosted-git-info@9.0.3:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
 
   html-parse-stringify@4.0.1: {}
 
@@ -9384,11 +9393,11 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  ignore@7.0.16: {}
+  ignore@7.0.17: {}
 
   immediate@3.0.6: {}
 
-  immer@11.2.10: {}
+  immer@11.2.13: {}
 
   import-local@3.2.0:
     dependencies:
@@ -9409,7 +9418,7 @@ snapshots:
       '@inversifyjs/core': 1.3.5(reflect-metadata@0.2.2)
       reflect-metadata: 0.2.2
 
-  ip-address@10.7.6: {}
+  ip-address@10.7.7: {}
 
   ipaddr.js@1.9.1: {}
 
@@ -9435,7 +9444,7 @@ snapshots:
 
   is-reference@3.0.3:
     dependencies:
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
 
   is-ssh@1.4.1:
     dependencies:
@@ -9487,7 +9496,7 @@ snapshots:
     dependencies:
       '@apidevtools/json-schema-ref-parser': 11.9.3
       '@types/json-schema': 7.0.15
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       js-yaml: 5.5.0
       lodash: 4.18.1
       minimist: 1.2.8
@@ -9640,7 +9649,7 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.5.3: {}
+  lru-cache@11.5.4: {}
 
   lru-cache@6.0.0:
     dependencies:
@@ -9656,15 +9665,15 @@ snapshots:
 
   marked@14.0.0: {}
 
-  marked@18.2.1: {}
+  marked@18.3.0: {}
 
   math-intrinsics@1.1.0: {}
 
-  mdn-data@2.37.2: {}
+  mdn-data@2.38.1: {}
 
   media-query-parser@2.0.2:
     dependencies:
-      '@babel/runtime': 7.29.15
+      '@babel/runtime': 7.29.16
 
   media-typer@1.1.1: {}
 
@@ -9688,12 +9697,12 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.0.13
+      brace-expansion: 5.1.0
 
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.0.13
+      brace-expansion: 5.1.0
 
   minimist@1.2.8: {}
 
@@ -9707,7 +9716,7 @@ snapshots:
 
   monaco-editor@0.56.0(patch_hash=a7ef5f69f9d0f345143db9a17c505cdf046585e639a2448c68dec2403a6dbaf5):
     dependencies:
-      dompurify: 3.4.18
+      dompurify: 3.5.0
       marked: 14.0.0
 
   ms@2.1.3: {}
@@ -9718,7 +9727,7 @@ snapshots:
 
   nanoid@3.3.20: {}
 
-  nanoid@5.1.16: {}
+  nanoid@6.0.2: {}
 
   natural-compare@1.4.0: {}
 
@@ -9736,7 +9745,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.8.6
-      tar: 7.5.23
+      tar: 7.5.24
       tinyglobby: 0.2.17
       undici: 6.29.1
       which: 6.0.1
@@ -9820,7 +9829,7 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
-  orval@8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))(prettier@3.10.1)(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7):
+  orval@8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(prettier@3.10.1)(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7):
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
       '@orval/angular': 8.47.0(@modelcontextprotocol/server@2.4.0)
@@ -9832,13 +9841,13 @@ snapshots:
       '@orval/mcp': 8.47.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
       '@orval/mock': 8.47.0(@modelcontextprotocol/server@2.4.0)
       '@orval/pinia-colada': 8.47.0(@modelcontextprotocol/server@2.4.0)
-      '@orval/query': 8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.2(@types/react@19.3.0)(react@19.3.1))
+      '@orval/query': 8.47.0(@modelcontextprotocol/server@2.4.0)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))
       '@orval/solid-start': 8.47.0(@modelcontextprotocol/server@2.4.0)
       '@orval/swr': 8.47.0(@modelcontextprotocol/server@2.4.0)
       '@orval/valibot': 8.47.0(@modelcontextprotocol/server@2.4.0)(valibot@1.5.0(@typescript/typescript6@6.0.2))
       '@orval/zod': 8.47.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
       '@scalar/json-magic': 0.16.1
-      '@scalar/openapi-parser': 0.29.26
+      '@scalar/openapi-parser': 0.29.29
       '@scalar/openapi-types': 0.9.8
       chokidar: 5.0.0
       commander: 15.1.0
@@ -9938,12 +9947,12 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
-  path-scurry@3.0.0:
+  path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
   path-to-regexp@8.4.2: {}
@@ -9973,7 +9982,7 @@ snapshots:
     dependencies:
       playwright-core: 1.65.1
 
-  postcss@8.5.33:
+  postcss@8.5.34:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -10068,7 +10077,7 @@ snapshots:
 
   react-i18next@17.1.13(@typescript/typescript6@6.0.2)(i18next@26.7.2(@typescript/typescript6@6.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@babel/runtime': 7.29.15
+      '@babel/runtime': 7.29.16
       html-parse-stringify: 4.0.1
       i18next: 26.7.2(@typescript/typescript6@6.0.2)
       react: 19.3.1
@@ -10374,17 +10383,17 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  svelte@5.59.1(@typescript-eslint/types@8.74.0):
+  svelte@5.59.2(@typescript-eslint/types@8.74.0):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
       '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
       acorn: 8.19.0
       aria-query: 5.3.1
       axobject-query: 4.1.0
       clsx: 2.1.1
-      devalue: 5.9.4
+      devalue: 6.0.4
       esm-env: 1.2.2
       esrap: 2.4.2(@typescript-eslint/types@8.74.0)
       is-reference: 3.0.3
@@ -10407,7 +10416,7 @@ snapshots:
 
   tapable@2.3.4: {}
 
-  tar@7.5.23:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0
@@ -10419,9 +10428,9 @@ snapshots:
     dependencies:
       editions: 6.22.0
 
-  tinybench@6.2.4: {}
+  tinybench@6.2.5: {}
 
-  tinyexec@1.3.1: {}
+  tinyexec@1.4.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
@@ -10523,7 +10532,7 @@ snapshots:
 
   undici@7.30.1: {}
 
-  undici@8.13.1: {}
+  undici@8.14.0: {}
 
   unicorn-magic@0.3.0: {}
 
@@ -10580,7 +10589,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.33
+      postcss: 8.5.34
       rolldown: 1.2.19
       tinyglobby: 0.2.17
     optionalDependencies:
@@ -10601,8 +10610,8 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       std-env: 4.3.0
-      tinybench: 6.2.4
-      tinyexec: 1.3.1
+      tinybench: 6.2.5
+      tinyexec: 1.4.0
       tinyglobby: 0.2.17
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
@@ -10689,14 +10698,14 @@ snapshots:
       sort-keys: 6.0.1
       write-file-atomic: 6.0.0
 
-  ws@8.23.0: {}
+  ws@8.23.1: {}
 
   wsl-utils@1.0.1:
     dependencies:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
 
-  xml-naming@0.3.0: {}
+  xml-naming@0.3.1: {}
 
   xml2js@0.5.0:
     dependencies:
