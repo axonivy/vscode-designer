@@ -56,30 +56,35 @@ pipeline {
       }
     }
 
+    stage('Package') {
+      steps {
+        script {
+          env.VSIX_PACKAGE_NAME = sh(script: "node -p \"require('./extension/package.json').name\"", returnStdout: true).trim()
+          env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${params.milestone ?: sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
+          env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
+          def packageCommand = params.publishToMarket ? 'package:publish' : 'package'
+          sh "MILESTONE='${params.milestone}' pnpm run ${packageCommand}"
+          archiveArtifacts artifacts: "extension/${env.VSIX_FILE_NAME}"
+        }
+      }
+    }
+
     stage('Publish to VS Code Marketplace') {
       when{
         expression { params.publishToMarket }
       }
       steps {
         script {
-          def extVersion = getExtensionVersion()
-          input "Would you like to publish version ${extVersion} from branch ${env.BRANCH_NAME}?"
+          input "Would you like to publish version '${env.VSIX_VERSION}' from branch '${env.BRANCH_NAME}'? Check the VSIX at ${env.BUILD_URL}artifact/extension/${env.VSIX_FILE_NAME} before approving."
         }
         withCredentials([string(credentialsId: 'marketplace.visualstudio.com', variable: 'VSCE_PAT')]) {
-          sh "MILESTONE='${params.milestone}' pnpm run publish:next"
+          script {
+            sh "pnpm --filter ${env.VSIX_PACKAGE_NAME} exec vsce publish --packagePath '${env.VSIX_FILE_NAME}'"
+          }
         }
         script {
           def majorVersion = env.RELEASE_VERSION.tokenize('.')[0]
           currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.vscode-designer-${majorVersion}'>${env.RELEASE_VERSION}</a>"
-        }
-      }
-    }
-
-    stage('Package') {
-      steps {
-        script {
-          sh "MILESTONE='${params.milestone}' pnpm run package"
-          archiveArtifacts 'extension/**/*.vsix'
         }
       }
     }
