@@ -16,6 +16,7 @@ import {
 import { executeCommand } from '../base/commands';
 import { initialJavaCompileStatus, runJavaServerModeSwitch } from '../base/java-extension-api';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
+import { containsArtifactId } from '../utils/pom-utils';
 import type { ProjectBean } from './api/generated/client';
 import { IvyEngineManager } from './engine-manager';
 
@@ -167,14 +168,13 @@ const isConversionMessage = (message: string) => CONVERSION_PREFIXES.some(prefix
 export const artifactIdRangeInPom = async (uri: Uri, artifactId: string) => {
   const defaultRange = new Range(1, 0, 1, 0);
   try {
-    const doc = await workspace.openTextDocument(uri);
-    const searchString = '>' + artifactId + '<';
-    const offset = doc.getText().indexOf(searchString);
+    const offset = await containsArtifactId(uri, artifactId);
     if (offset === -1) {
       return defaultRange;
     }
+    const doc = await workspace.openTextDocument(uri);
     const start = doc.positionAt(offset);
-    return new Range(start, new Position(start.line, start.character + searchString.length));
+    return new Range(start, new Position(start.line, start.character + artifactId.length));
   } catch {
     return new Range(1, 0, 1, 0);
   }
