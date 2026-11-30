@@ -2,6 +2,7 @@ import { expect, type Locator } from '@playwright/test';
 import { test } from '~/fixtures/baseTest';
 import { CmsEditor } from '~/page-objects/cms-editor';
 import { DatabaseEditor } from '~/page-objects/database-editor';
+import { DataClassEditor } from '~/page-objects/dataclass-editor';
 import { TextEditor } from '~/page-objects/editor';
 import { OutputView } from '~/page-objects/output-view';
 import { ProcessEditor } from '~/page-objects/process-editor';
@@ -239,9 +240,9 @@ test('Monaco definition navigation in scripts and macros', async ({ wsPage }) =>
   await inscriptionView.openInscriptionTab('Start');
   await inscriptionView.openCollapsible('Code');
 
-  await replaceCode(editor, 'import ch.ivyteam.ivy.security.ISecurityContext;\nISecurityContext.current()');
+  await replaceCode(editor, 'import ch.ivyteam.ivy.security.ISecurityContext;\nISecurityContext.current();');
   await goToDefinition(editor, 'current', 'ISecurityContext.java');
-  await replaceCode(editor, 'ivy.task');
+  await replaceCode(editor, 'ivy.task;');
   await goToDefinition(editor, 'task', 'Ivy.java');
   // Change the script and line count between lookups to detect stale JDT buffers.
   await replaceCode(editor, 'import ch.ivyteam.ivy.security.ISecurityContext;\nISecurityContext.current();\n\nivy.task.customFields();');
@@ -263,13 +264,35 @@ test('Monaco definition navigation in scripts and macros', async ({ wsPage }) =>
   await clickDefinition(editor, 'customFields', 'ICase.java');
 });
 
+test('Monaco process-data definition navigation', async ({ wsPage }) => {
+  const editor = new ProcessEditor(wsPage);
+  await editor.open();
+  const inscriptionView = await editor.openInscriptionView(userDialogPID1);
+  await inscriptionView.openInscriptionTab('Output');
+  await inscriptionView.openCollapsible('Code');
+  await replaceCode(editor, 'out = in;');
+  await goToDefinition(editor, 'in', 'Data.d.json');
+
+  // The process webview is retained at index 0 while the data class opens in a second webview.
+  const dataClassEditor = new DataClassEditor(wsPage, 'Data.d.json', 1);
+  await dataClassEditor.tab.click();
+  await dataClassEditor.expectTabActive();
+  await dataClassEditor.expectWebViewVisible();
+});
+
 async function replaceCode(editor: ProcessEditor, code: string) {
-  const monacoEditor = editor.inscriptionView().monacoEditor;
+  const inscriptionView = editor.inscriptionView();
+  const monacoEditor = inscriptionView.monacoEditor;
   await monacoEditor.click();
+  await expect(inscriptionView.parent.locator('.monaco-editor.focused')).toBeVisible();
   await editor.wsPage.page.keyboard.press('ControlOrMeta+a');
   await editor.wsPage.page.keyboard.insertText(code);
   await editor.wsPage.page.keyboard.press('Escape');
+  // Macro typing can auto-insert closing delimiters; wait for the requested lines to render.
+  await expect(monacoEditor.locator('.view-line')).toContainText(code.split('\n'));
+  // Escape can return focus to the diagram; restore it before subsequent keyboard shortcuts.
   await monacoEditor.click();
+  await expect(inscriptionView.parent.locator('.monaco-editor.focused')).toBeVisible();
 }
 
 async function expectDefinition(editor: ProcessEditor, target: string) {
