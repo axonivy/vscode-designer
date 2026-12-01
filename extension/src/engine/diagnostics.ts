@@ -162,7 +162,7 @@ export const artifactIdRangeInPom = async (uri: Uri, artifactId: string) => {
     }
     const doc = await workspace.openTextDocument(uri);
     const start = doc.positionAt(offset);
-    return new Range(start.line, start.character + 1, start.line, start.character + artifactId.length + 1);
+    return new Range(start.line, start.character, start.line, start.character + artifactId.length);
   } catch {
     return new Range(1, 0, 1, 0);
   }

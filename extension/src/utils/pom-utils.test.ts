@@ -90,6 +90,22 @@ test('finds artifactIds in project dependencies and dependency management, ignor
   expect(await containsDependencyArtifactId(uri, 'shared-artifact')).toBe(text.lastIndexOf('shared-artifact'));
 });
 
+test('does not find artifactIds outside dependencies sections', async () => {
+  const text = [
+    '<project>',
+    '  <artifactId>outside-artifact</artifactId>',
+    '  <build>',
+    '    <plugins>',
+    '      <plugin><artifactId>outside-artifact</artifactId></plugin>',
+    '    </plugins>',
+    '  </build>',
+    '</project>'
+  ].join('\n');
+  mocks.openTextDocument.mockResolvedValue(documentWithText(text));
+
+  expect(await containsDependencyArtifactId({} as Uri, 'outside-artifact')).toBe(-1);
+});
+
 test('does not locate an artifactId that only occurs in an XML comment', async () => {
   const text = '<project>\n  <!-- <artifactId>old-artifact</artifactId> -->\n</project>';
   mocks.openTextDocument.mockResolvedValue(documentWithText(text));
