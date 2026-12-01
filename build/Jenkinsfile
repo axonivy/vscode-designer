@@ -59,7 +59,7 @@ pipeline {
     stage('Package') {
       steps {
         script {
-          env.VSIX_PACKAGE_NAME = sh(script: "node -p \"require('./extension/package.json').name\"", returnStdout: true).trim()
+          env.VSIX_PACKAGE_NAME = getExtensionName()
           env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${params.milestone ?: sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
           env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
           def packageCommand = params.publishToMarket ? 'package:publish' : 'package'
@@ -117,5 +117,13 @@ def assertReleaseVersionMatchesExtensionVersion(def version) {
 }
 
 def getExtensionVersion() {
-  sh(script: "node -p \"require('./extension/package.json').version\"", returnStdout: true).trim()
+  getExtensionPackageProperty('version')
+}
+
+def getExtensionName() {
+  getExtensionPackageProperty('name')
+}
+
+def getExtensionPackageProperty(def property) {
+  sh(script: "node -p \"require('./extension/package.json').${property}\"", returnStdout: true).trim()
 }
