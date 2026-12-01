@@ -70,7 +70,7 @@ export class WorkspaceValidation {
   private showRunning() {
     const validators = [...new Set(this.active.values())].join(', ');
     const text = `${l10n.t('Validating workspace...')} (${validators})`;
-    StatusBar.overrideStatusBar({ text, tooltip: newMarkdownString(text), icon: '$(loading~spin)' });
+    StatusBar.setValidationStatus({ text, tooltip: newMarkdownString(text), icon: '$(loading~spin)' });
   }
 
   private finish(validator: Validator, succeeded: boolean) {
@@ -78,9 +78,14 @@ export class WorkspaceValidation {
       this.showRunning();
     } else if (succeeded) {
       const text = `${l10n.t('Validation successful')} (${validator})`;
-      StatusBar.overrideStatusBar({ text, tooltip: newMarkdownString(text), icon: '$(check)', resetAfterMs: DEFAULT_SUCCESS_MESSAGE_DURATION });
+      StatusBar.setValidationStatus({
+        text,
+        tooltip: newMarkdownString(text),
+        icon: '$(check)',
+        resetAfterMs: DEFAULT_SUCCESS_MESSAGE_DURATION
+      });
     } else {
-      StatusBar.refreshStatusBar();
+      StatusBar.setValidationStatus();
     }
 
     if (succeeded) {

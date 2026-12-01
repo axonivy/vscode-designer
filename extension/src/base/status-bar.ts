@@ -154,17 +154,19 @@ export class StatusBar {
 
   private statusBarItem: StatusBarItem;
   private temporaryTimeout: ReturnType<typeof setTimeout> | undefined;
+  private foregroundStatus?: OverrideStatusBar;
+  private validationStatus?: OverrideStatusBar;
   private refreshVersion = 0;
   private listenersSubscribed = false;
   private readyState: WebSocketReadyState = WebSocket.CLOSED;
 
-  private constructor(context: ExtensionContext) {
+  private constructor(context: Pick<ExtensionContext, 'subscriptions'>) {
     this.statusBarItem = window.createStatusBarItem('ivyStatusBarItem', StatusBarAlignment.Left, DEFAULT_PRIORITY);
     this.subscribeToReadyStatus();
     context.subscriptions.push(this.statusBarItem);
   }
 
-  public static init(context: ExtensionContext) {
+  public static init(context: Pick<ExtensionContext, 'subscriptions'>) {
     if (!StatusBar.instance) {
       StatusBar.instance = new StatusBar(context);
     }
@@ -175,6 +177,15 @@ export class StatusBar {
 
   public static overrideStatusBar(opt: OverrideStatusBar) {
     StatusBar.getInstance().overrideStatusBar(opt);
+  }
+
+  public static setValidationStatus(opt?: OverrideStatusBar) {
+    const statusBar = StatusBar.getInstance();
+    // Resume ongoing validation after a foreground operation, but don't replay its completion.
+    statusBar.validationStatus = statusBar.foregroundStatus && opt?.resetAfterMs !== undefined ? undefined : opt;
+    if (!statusBar.foregroundStatus) {
+      void statusBar.renderStatusBar();
+    }
   }
 
   public static refreshStatusBar() {
@@ -209,10 +220,33 @@ export class StatusBar {
     this.listenersSubscribed = true;
   }
 
-  private async refreshStatusBar() {
+  private refreshStatusBar() {
+    this.foregroundStatus = undefined;
+    this.validationStatus = undefined;
+    return this.renderStatusBar();
+  }
+
+  private renderStatusBar() {
     ++this.refreshVersion;
     clearTimeout(this.temporaryTimeout);
     this.temporaryTimeout = undefined;
+
+    const foreground = this.foregroundStatus;
+    const opt = foreground ?? this.validationStatus;
+    if (opt) {
+      this.renderOverride(opt);
+      if (opt.resetAfterMs !== undefined) {
+        this.temporaryTimeout = setTimeout(() => {
+          if (foreground) {
+            this.foregroundStatus = undefined;
+          } else {
+            this.validationStatus = undefined;
+          }
+          void this.renderStatusBar();
+        }, opt.resetAfterMs);
+      }
+      return;
+    }
 
     let statusLabel: string = '';
     let statusIcon: StatusBarIcon = '';
@@ -256,7 +290,7 @@ export class StatusBar {
     item.command = command;
     item.show();
     if (this.readyState === WebSocket.OPEN || this.readyState === WebSocket.CLOSED) {
-      await this.refreshTooltip();
+      return this.refreshTooltip();
     }
   }
 
@@ -365,13 +399,18 @@ export class StatusBar {
   }
 
   private overrideStatusBar(opt: OverrideStatusBar) {
+    this.foregroundStatus = opt;
+    if (this.validationStatus?.resetAfterMs !== undefined) {
+      this.validationStatus = undefined;
+    }
+    void this.renderStatusBar();
+  }
+
+  private renderOverride(opt: OverrideStatusBar) {
     const item = this.statusBarItem;
     const isError = opt.isError ?? false;
     const isClickable = opt.isClickable ?? true;
 
-    clearTimeout(this.temporaryTimeout);
-    this.temporaryTimeout = undefined;
-    ++this.refreshVersion;
     item.text = `${opt.icon} ${DEFAULT_PREFIX}: ${opt.text}`;
     item.tooltip = opt.tooltip;
     item.backgroundColor = isError ? new ThemeColor('statusBarItem.errorBackground') : undefined;
@@ -379,9 +418,6 @@ export class StatusBar {
       ? { title: l10n.t('Show Axon Ivy actions'), command: 'ivy.showStatusBarQuickPick', arguments: [opt.visibleOptions] }
       : undefined;
     item.show();
-    if (opt.resetAfterMs !== undefined) {
-      this.temporaryTimeout = setTimeout(() => this.refreshStatusBar(), opt.resetAfterMs);
-    }
   }
 
   private showStatusBarQuickPick(visibleOptions?: QuickPickOptionId[]) {
