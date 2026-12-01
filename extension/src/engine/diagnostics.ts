@@ -1,22 +1,10 @@
 import fs from 'fs';
 import type { CodeActionContext, CodeActionProvider, DiagnosticCollection, ExtensionContext, Selection, TextDocument } from 'vscode';
-import {
-  CodeAction,
-  CodeActionKind,
-  Diagnostic,
-  DiagnosticSeverity,
-  EventEmitter,
-  Position,
-  Range,
-  Uri,
-  l10n,
-  languages,
-  workspace
-} from 'vscode';
+import { CodeAction, CodeActionKind, Diagnostic, DiagnosticSeverity, EventEmitter, Range, Uri, l10n, languages, workspace } from 'vscode';
 import { executeCommand } from '../base/commands';
 import { initialJavaCompileStatus, runJavaServerModeSwitch } from '../base/java-extension-api';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
-import { containsArtifactId } from '../utils/pom-utils';
+import { containsDependencyArtifactId } from '../utils/pom-utils';
 import type { ProjectBean } from './api/generated/client';
 import { IvyEngineManager } from './engine-manager';
 
@@ -168,13 +156,13 @@ const isConversionMessage = (message: string) => CONVERSION_PREFIXES.some(prefix
 export const artifactIdRangeInPom = async (uri: Uri, artifactId: string) => {
   const defaultRange = new Range(1, 0, 1, 0);
   try {
-    const offset = await containsArtifactId(uri, artifactId);
+    const offset = await containsDependencyArtifactId(uri, artifactId);
     if (offset === -1) {
       return defaultRange;
     }
     const doc = await workspace.openTextDocument(uri);
     const start = doc.positionAt(offset);
-    return new Range(start, new Position(start.line, start.character + artifactId.length));
+    return new Range(start.line, start.character + 1, start.line, start.character + artifactId.length + 1);
   } catch {
     return new Range(1, 0, 1, 0);
   }

@@ -1,7 +1,7 @@
-import type { TextDocument, Uri } from 'vscode';
 import { beforeEach, expect, test, vi } from 'vitest';
+import type { TextDocument, Uri } from 'vscode';
 import { artifactIdRangeInPom } from '../engine/diagnostics';
-import { containsArtifactId } from './pom-utils';
+import { containsDependencyArtifactId } from './pom-utils';
 
 const mocks = vi.hoisted(() => ({ openTextDocument: vi.fn() }));
 
@@ -85,9 +85,9 @@ test('finds artifactIds in project dependencies and dependency management, ignor
   mocks.openTextDocument.mockResolvedValue(documentWithText(text));
   const uri = {} as Uri;
 
-  expect(await containsArtifactId(uri, 'managed-artifact')).toBe(text.indexOf('managed-artifact'));
-  expect(await containsArtifactId(uri, 'commented-artifact')).toBe(-1);
-  expect(await containsArtifactId(uri, 'shared-artifact')).toBe(text.lastIndexOf('shared-artifact'));
+  expect(await containsDependencyArtifactId(uri, 'managed-artifact')).toBe(text.indexOf('managed-artifact'));
+  expect(await containsDependencyArtifactId(uri, 'commented-artifact')).toBe(-1);
+  expect(await containsDependencyArtifactId(uri, 'shared-artifact')).toBe(text.lastIndexOf('shared-artifact'));
 });
 
 test('does not locate an artifactId that only occurs in an XML comment', async () => {
