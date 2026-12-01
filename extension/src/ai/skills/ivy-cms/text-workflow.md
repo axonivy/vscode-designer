@@ -62,15 +62,15 @@ Apply the same key structure to every configured language file.
 Example `cms_en.yaml`:
 
 ```yaml
-Dialogs:
+/Dialogs:
   hr:
     onboarding:
       StartOnboarding:
         Title: Start Employee Onboarding
-Labels:
+/Labels:
   Submit: Submit
   'Yes': 'Yes'
-Email:
+/Emails:
   OnboardingNotification:
     subject: 'New Onboarding: {0}'
 ```
@@ -78,15 +78,15 @@ Email:
 Example `cms_de.yaml`:
 
 ```yaml
-Dialogs:
+/Dialogs:
   hr:
     onboarding:
       StartOnboarding:
         Title: Mitarbeiter-Onboarding starten
-Labels:
+/Labels:
   Submit: Absenden
   'Yes': Ja
-Email:
+/Emails:
   OnboardingNotification:
     subject: 'Neues Onboarding: {0}'
 ```
@@ -98,12 +98,11 @@ Follow `ivy-yaml-files` for general YAML rules.
 For CMS content:
 
 - Keep keys and text values as strings.
-- Quote boolean-like keys such as `Yes`, `No`, `True`, `False`, `On`, and `Off`.
 - Quote values when YAML could interpret them as another type or syntax.
 - Escape a single quote inside a single-quoted value by doubling it.
 
 ```yaml
-Labels:
+/Labels:
   'No': 'No'
   Note: 'Status: pending'
   Example: 'The ''quoted'' text'

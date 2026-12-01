@@ -15,8 +15,3 @@ Read the relevant file before making changes:
 - Text content: Read `text-workflow.md` for labels, translations, messages, and email templates stored in `cms_<locale>.yaml`.
 - File content: Read `file-workflow.md` for images, CSS, PDFs, and other resources stored directly under `cms/`.
 - Mixed changes: Read both files.
-
-## Related Skills
-
-- Use `ivy-yaml-files` when editing or validating CMS YAML.
-- Use `axon-ivy-html` when editing XHTML dialogs.
