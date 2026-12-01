@@ -94,12 +94,16 @@ export class JavaClassPathReader {
     return { iarsPerProject, allClassPathIars };
   }
 
+  /**
+   * Finds the direct dependency origins for conflicting IARs.
+   * No origins can be determined if `IvyEngineManager.instance.projects(true)` returns no projects,
+   * for example when nothing has been deployed to the engine yet.
+   */
   private async findConflictOrigins(iarsPerProject: IarsPerProject, conflicts: VersionConflicts) {
     const originsPerProject: OriginArtifactIdsPerProject = new Map();
     if (conflicts.size === 0) {
       return originsPerProject;
     }
-
     const projectsById = new Map(
       ((await IvyEngineManager.instance.projects(true)) ?? []).map(project => [project.id.id, project] as const)
     );
@@ -127,11 +131,7 @@ export class JavaClassPathReader {
           continue;
         }
         const artifactId = key.split('/').at(-1);
-        const message = l10n.t(
-          "Dependency '{0}' is available in multiple versions: {1}",
-          artifactId ?? key,
-          versions.join(', ')
-        );
+        const message = l10n.t("Dependency '{0}' is available in multiple versions: {1}", artifactId ?? key, versions.join(', '));
         const origins = originsPerProject.get(project)?.get(key) ?? [];
         const diagnosticArtifactIds = origins.length > 0 ? origins : [artifactId ?? key];
         for (const diagnosticArtifactId of diagnosticArtifactIds) {

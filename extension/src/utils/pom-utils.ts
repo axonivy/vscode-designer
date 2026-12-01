@@ -37,14 +37,17 @@ const findArtifactIdOffset = (dependenciesXml: string, sectionStart: number, art
   return -1;
 };
 
-export const containsArtifactId = async (pomUri: Uri, artifactId: string): Promise<number> => {
+/**
+ * Finds the source offset of an artifact ID in a POM's dependencies, checking project dependencies
+ * before dependency management. Returns -1 if the artifact ID is not found.
+ */
+export const containsDependencyArtifactId = async (pomUri: Uri, artifactId: string): Promise<number> => {
   const xml = (await workspace.openTextDocument(pomUri)).getText();
   const pom = new XMLParser({ parseTagValue: false }).parse(xml);
 
-  const dependencyNodes = [
-    pom.project?.dependencies?.dependency,
-    pom.project?.dependencyManagement?.dependencies?.dependency
-  ].flatMap(dependencyNode => (dependencyNode ? (Array.isArray(dependencyNode) ? dependencyNode : [dependencyNode]) : []));
+  const dependencyNodes = [pom.project?.dependencies?.dependency, pom.project?.dependencyManagement?.dependencies?.dependency].flatMap(
+    dependencyNode => (dependencyNode ? (Array.isArray(dependencyNode) ? dependencyNode : [dependencyNode]) : [])
+  );
   const matchingDependency = dependencyNodes.find((dependency: { artifactId?: string }) => dependency.artifactId === artifactId);
   if (!matchingDependency) {
     return -1;
@@ -52,9 +55,7 @@ export const containsArtifactId = async (pomUri: Uri, artifactId: string): Promi
 
   const xmlWithoutComments = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g, section => section.replace(/[^\r\n]/g, ' '));
   const dependencyManagement = /<dependencyManagement\b[^>]*>([\s\S]*?)<\/dependencyManagement>/.exec(xmlWithoutComments);
-  const projectDependenciesSearchStart = dependencyManagement
-    ? dependencyManagement.index + dependencyManagement[0].length
-    : 0;
+  const projectDependenciesSearchStart = dependencyManagement ? dependencyManagement.index + dependencyManagement[0].length : 0;
   const projectDependencies = findDependenciesSection(xmlWithoutComments, projectDependenciesSearchStart);
   if (projectDependencies) {
     const offset = findArtifactIdOffset(projectDependencies.content, projectDependencies.start, artifactId);
