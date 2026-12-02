@@ -11,7 +11,7 @@ import {
   type ExtensionContext
 } from 'vscode';
 import { getClassPaths, onDidClasspathUpdate, onDidProjectsImport } from '../base/java-extension-api';
-import { artifactIdRangeInPom, IvyDiagnostics } from '../engine/diagnostics';
+import { artifactIdRangesInPom, IvyDiagnostics } from '../engine/diagnostics';
 import { IvyEngineManager } from '../engine/engine-manager';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
 import { debouncedAction } from './debounce';
@@ -135,10 +135,12 @@ export class JavaClassPathReader {
         const origins = originsPerProject.get(project)?.get(key) ?? [];
         const diagnosticArtifactIds = origins.length > 0 ? origins : [artifactId ?? key];
         for (const diagnosticArtifactId of diagnosticArtifactIds) {
-          const range = await artifactIdRangeInPom(pomUri, diagnosticArtifactId);
-          const diagnostic = new Diagnostic(range, message, DiagnosticSeverity.Error);
-          diagnostic.source = DIAGNOSTIC_SOURCE;
-          newDiagnostics.push(diagnostic);
+          const ranges = await artifactIdRangesInPom(pomUri, diagnosticArtifactId);
+          for (const range of ranges) {
+            const diagnostic = new Diagnostic(range, message, DiagnosticSeverity.Error);
+            diagnostic.source = DIAGNOSTIC_SOURCE;
+            newDiagnostics.push(diagnostic);
+          }
         }
       }
       if (newDiagnostics.length > 0) {
