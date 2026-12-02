@@ -6,6 +6,7 @@ import { DEFAULT_SUCCESS_MESSAGE_DURATION, newMarkdownString, StatusBar } from '
 type ValidationEvent = { runId: string } & (
   | { phase: 'STARTED' }
   | { phase: 'WARNING'; message: string }
+  | { phase: 'SKIPPED'; durationMs: number; message: string }
   | { phase: 'FINISHED'; durationMs: number }
   | { phase: 'FAILED'; durationMs: number; message: string }
 );
@@ -39,6 +40,11 @@ export class WorkspaceValidation {
         return;
       case 'WARNING':
         this.outputChannel.warn(`${prefix}: ${event.message}`);
+        return;
+      case 'SKIPPED':
+        this.active.delete(event.runId);
+        this.outputChannel.warn(`${prefix} skipped after ${event.durationMs} ms: ${event.message}`);
+        this.finishSkipped();
         return;
       case 'FINISHED':
         this.active.delete(event.runId);
@@ -93,6 +99,14 @@ export class WorkspaceValidation {
         this.outputChannel.show();
       }
     });
+  }
+
+  private finishSkipped() {
+    if (this.active.size) {
+      this.showRunning();
+    } else {
+      StatusBar.refreshStatusBar();
+    }
   }
 
   dispose() {
