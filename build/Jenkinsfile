@@ -1,7 +1,7 @@
 pipeline {
   agent {
     dockerfile {
-      filename 'build/Dockerfile.node'
+      filename 'build/Dockerfile.release'
     }
   }
 
@@ -62,8 +62,11 @@ pipeline {
           env.VSIX_PACKAGE_NAME = getExtensionName()
           env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${params.milestone ?: sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
           env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
-          def packageCommand = params.publishToMarket ? 'package:publish' : 'package'
-          sh "MILESTONE='${params.milestone}' pnpm run ${packageCommand}"
+          def preview = params.milestone || !params.publishToMarket
+          withEnv(["MILESTONE=${params.milestone}", "PREVIEW=${preview}"]) {
+            sh 'node scripts/update-package-json.mts'
+          }
+          sh 'pnpm run package'
           archiveArtifacts artifacts: "extension/${env.VSIX_FILE_NAME}"
         }
       }
@@ -85,6 +88,43 @@ pipeline {
         script {
           def majorVersion = env.RELEASE_VERSION.tokenize('.')[0]
           currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.vscode-designer-${majorVersion}'>${env.RELEASE_VERSION}</a>"
+        }
+      }
+    }
+
+    stage('Publish to GitHub') {
+      when {
+        expression { params.publishToMarket && !params.milestone }
+      }
+      steps {
+        script {
+          def targetBranch = "${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
+          def releaseTag = "v${env.RELEASE_VERSION}"
+
+          sh "git config --global user.name 'ivy-team'"
+          sh "git config --global user.email 'info@ivyteam.ch'"
+          sh "git checkout -b ${targetBranch}"
+          sh 'git add .'
+          sh "git commit -m 'update versions for release ${env.RELEASE_VERSION}'"
+          sh "git tag \"${releaseTag}\" -a -m \"Official release ${env.RELEASE_VERSION}\""
+
+          withEnv(['GIT_SSH_COMMAND=ssh -o StrictHostKeyChecking=no']) {
+            sshagent(credentials: ['github-axonivy']) {
+              sh "git push origin 'refs/tags/${releaseTag}'"
+
+              def nextVersion = prepareNextDevelopmentCycle(env.RELEASE_VERSION)
+              sh 'git add .'
+              sh "git commit -m 'prepare next dev-cycle ${nextVersion}'"
+              sh "git push -u origin ${targetBranch}"
+
+              def title = "Prepare for next development cycle (${env.BRANCH_NAME})"
+              def message = ":warning: merge this PR only if you verified the Designer is available on [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=axonivy.vscode-designer-${env.RELEASE_VERSION.tokenize('.')[0]})."
+              withCredentials([file(credentialsId: 'github-ivyteam-token-repo-manager', variable: 'tokenFile')]) {
+                sh "gh auth login --with-token < ${tokenFile}"
+                sh "gh pr create --title '${title}' --body '${message}' --head ${targetBranch} --base ${env.BRANCH_NAME}"
+              }
+            }
+          }
         }
       }
     }
@@ -126,4 +166,17 @@ def getExtensionName() {
 
 def getExtensionPackageProperty(def property) {
   sh(script: "node -p \"require('./extension/package.json').${property}\"", returnStdout: true).trim()
+}
+
+def prepareNextDevelopmentCycle(def releaseVersion) {
+  def nextVersion = nextSnapshotVersion(releaseVersion)
+  sh ".ivy/raise-version.sh ${nextVersion}"
+  sh 'node scripts/update-package-json.mts'
+  return nextVersion
+}
+
+def nextSnapshotVersion(def version) {
+  def versionParts = version.tokenize('.')
+  versionParts[2] = "${(versionParts[2] as int) + 1}-SNAPSHOT"
+  return versionParts.join('.')
 }
