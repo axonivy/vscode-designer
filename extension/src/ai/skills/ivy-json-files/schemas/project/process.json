@@ -38,7 +38,10 @@
         "tags": { "type": "array", "items": { "type": "string" } },
         "visual": { "$ref": "#/$defs/VisualNodeShape" },
         "layout": { "$ref": "#/$defs/VisualLayout" },
-        "parentConnector": { "type": "string" },
+        "parentConnector": {
+          "type": "string",
+          "description": "ID of a connector in the outer process, not an inner connector or an element ID. For EmbeddedStart, use the ID of the incoming connector whose to points at the containing EmbeddedProcess. For EmbeddedEnd, use the ID of the outgoing connector listed in the containing EmbeddedProcess's connect array."
+        },
         "connect": { "type": "array", "items": { "$ref": "#/$defs/Connector" } }
       },
       "oneOf": [
@@ -53,6 +56,10 @@
         { "properties": { "type": { "const": "Database" }, "config": { "$ref": "#/$defs/ElementDatabase" } } },
         { "properties": { "type": { "const": "DialogCall" }, "config": { "$ref": "#/$defs/ElementDialogCall" } } },
         { "properties": { "type": { "const": "EMail" }, "config": { "$ref": "#/$defs/ElementEMail" } } },
+        {
+          "description": "Folds part of a process into one box. Uses the parent's data.",
+          "properties": { "type": { "const": "EmbeddedProcess" }, "config": { "maxProperties": 0 } }
+        },
         { "properties": { "type": { "const": "ErrorBoundaryEvent" }, "config": { "$ref": "#/$defs/ElementErrorBoundaryEvent" } } },
         { "properties": { "type": { "const": "ErrorEnd" }, "config": { "$ref": "#/$defs/ElementErrorEnd" } } },
         { "properties": { "type": { "const": "ErrorStartEvent" }, "config": { "$ref": "#/$defs/ElementErrorStartEvent" } } },
@@ -84,7 +91,6 @@
               "enum": [
                 "CallSubEnd",
                 "EmbeddedEnd",
-                "EmbeddedProcess",
                 "EmbeddedStart",
                 "GenericActivity",
                 "GenericBpmnElement",
@@ -212,7 +218,12 @@
       "properties": {
         "result": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
-        "signature": { "type": "string" }
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "description": "Case-sensitive method name without parameter types.",
+          "examples": ["start"]
+        }
       },
       "additionalProperties": false
     },
@@ -330,7 +341,12 @@
             }
           ]
         },
-        "signature": { "$ref": "#/$defs/MethodSignature" },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "description": "Case-sensitive method name without parameter types.",
+          "examples": ["start"]
+        },
         "guid": { "$ref": "#/$defs/DialogStartGuid" }
       },
       "additionalProperties": false
@@ -371,9 +387,14 @@
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "request": { "$ref": "#/$defs/StartRequest" },
         "task": { "$ref": "#/$defs/WfTask" },
-        "signature": { "type": "string" },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "description": "Case-sensitive method name without parameter types.",
+          "examples": ["start"]
+        },
         "permission": { "$ref": "#/$defs/StartPermission" },
-        "triggerable": { "type": "boolean" },
+        "triggerable": { "type": "boolean", "default": false },
         "case": { "$ref": "#/$defs/WfCase" },
         "persistOnStart": { "type": "boolean" }
       },
@@ -425,13 +446,11 @@
     },
     "ElementSubProcessCall": {
       "type": "object",
+      "description": "Call Sub: runs a callable sub process and returns to the caller. Map inputs to param; returned values are available in result.",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "processCall": {
-          "description": "Process of kind CALLABLE_SUB only. To signature from ElementCallSubStart",
-          "$ref": "#/$defs/ProcessReference"
-        }
+        "processCall": { "$ref": "#/$defs/ProcessReference" }
       },
       "additionalProperties": false
     },
@@ -462,9 +481,18 @@
     },
     "ElementTriggerCall": {
       "type": "object",
+      "description": "Trigger Step: starts a new workflow. Creates a new case and task at a Request Start with triggering enabled, then continues without waiting for that task to run. Returns the created task, not the target's process result.",
       "properties": {
-        "call": { "$ref": "#/$defs/ScriptMapCode" },
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
+        "call": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Map caller data to the target Request Start's declared param.<name> inputs.",
+          "examples": [{ "map": { "param.workItemId": "in.workItemId", "param.roleId": "in.roleId" } }]
+        },
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "In output.map and output.code, use triggeredTask (ITask), not result. To keep a reference, map triggeredTask.uuid() to a String field. It identifies the task created for the target Request Start, not the case or any later User Task in the flow.",
+          "examples": [{ "map": { "out": "in", "out.triggeredTaskUuid": "triggeredTask.uuid()" } }]
+        },
         "processCall": { "$ref": "#/$defs/ProcessReference" }
       },
       "additionalProperties": false
@@ -568,7 +596,12 @@
         "exception": { "$ref": "#/$defs/SoapWsProcessException" },
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "task": { "$ref": "#/$defs/WfTask" },
-        "signature": { "type": "string" },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "description": "Case-sensitive method name without parameter types.",
+          "examples": ["start"]
+        },
         "permission": { "$ref": "#/$defs/StartPermission" },
         "case": { "$ref": "#/$defs/WfCase" }
       },
@@ -646,7 +679,8 @@
     },
     "ProcessReference": {
       "type": "string",
-      "description": "Reference to a Process separated by a ':' to the signature of a startable element.",
+      "description": "Process path followed by ':' and the start signature, including parameter types in declaration order.",
+      "examples": ["PerformTask:performTask(String,String)", "equipment/ValidateLoan:validate(java.time.LocalDate,java.util.List<com.acme.EquipmentItem>)"],
       "additionalProperties": false
     },
     "QueryKind": { "type": "string", "enum": ["READ", "WRITE", "UPDATE", "DELETE", "ANY"] },
@@ -722,7 +756,7 @@
     },
     "RootView": {
       "type": "object",
-      "properties": { "allowed": { "type": "boolean" } },
+      "properties": { "allowed": { "type": "boolean", "default": true } },
       "additionalProperties": false
     },
     "ScriptMacro": {
@@ -829,7 +863,7 @@
     "StartPermission": {
       "type": "object",
       "properties": {
-        "anonymous": { "type": "boolean" },
+        "anonymous": { "type": "boolean", "default": true },
         "error": { "type": "string" },
         "roles": { "type": "array", "items": { "type": "string" } }
       },
@@ -847,8 +881,8 @@
           ],
           "additionalProperties": false
         },
-        "isHttpRequestable": { "type": "boolean" },
-        "isVisibleOnStartList": { "type": "boolean" },
+        "isHttpRequestable": { "type": "boolean", "default": true },
+        "isVisibleOnStartList": { "type": "boolean", "default": true },
         "linkName": { "type": "string" },
         "name": { "$ref": "#/$defs/ScriptMacro" }
       },
