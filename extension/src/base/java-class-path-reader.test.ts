@@ -2,7 +2,7 @@ import { beforeEach, expect, test, vi } from 'vitest';
 import type { Diagnostic, ExtensionContext, Uri } from 'vscode';
 
 const mocks = vi.hoisted(() => ({
-  artifactIdRangeInPom: vi.fn(),
+  artifactIdRangesInPom: vi.fn(),
   diagnostics: new Map<string, Diagnostic[]>(),
   getClassPaths: vi.fn(),
   getIvyProjects: vi.fn(),
@@ -44,7 +44,7 @@ vi.mock('../base/java-extension-api', () => ({
   onDidProjectsImport: vi.fn(async () => ({ dispose: vi.fn() }))
 }));
 vi.mock('../engine/diagnostics', () => ({
-  artifactIdRangeInPom: mocks.artifactIdRangeInPom,
+  artifactIdRangesInPom: mocks.artifactIdRangesInPom,
   IvyDiagnostics: { instance: { refresh: vi.fn() } }
 }));
 vi.mock('../engine/engine-manager', () => ({
@@ -100,18 +100,18 @@ beforeEach(() => {
       dependencies: []
     }
   ]);
-  mocks.artifactIdRangeInPom.mockImplementation(async (_uri: Uri, artifactId: string) => ({ artifactId }));
+  mocks.artifactIdRangesInPom.mockImplementation(async (_uri: Uri, artifactId: string) => [{ artifactId }]);
 });
 
 test('locates a transitive version conflict at the direct IAR dependency that introduces it', async () => {
   await initializeReader();
 
-  expect(mocks.artifactIdRangeInPom).toHaveBeenNthCalledWith(
+  expect(mocks.artifactIdRangesInPom).toHaveBeenNthCalledWith(
     1,
     { fsPath: `${projectOne}/pom.xml` },
     'iar-a'
   );
-  expect(mocks.artifactIdRangeInPom).toHaveBeenNthCalledWith(
+  expect(mocks.artifactIdRangesInPom).toHaveBeenNthCalledWith(
     2,
     { fsPath: `${projectTwo}/pom.xml` },
     'iar-b'
@@ -137,4 +137,18 @@ test('does not fetch the engine dependency graph when there is no version confli
   await initializeReader();
 
   expect(mocks.projects).not.toHaveBeenCalled();
+});
+
+test('reports a version conflict at every matching dependency declaration', async () => {
+  mocks.artifactIdRangesInPom.mockImplementation(async (_uri: Uri, artifactId: string) => [
+    { artifactId, line: 3 },
+    { artifactId, line: 8 }
+  ]);
+
+  await initializeReader();
+
+  expect(mocks.diagnostics.get(`${projectOne}/pom.xml`)?.map(diagnostic => diagnostic.range)).toEqual([
+    { artifactId: 'iar-a', line: 3 },
+    { artifactId: 'iar-a', line: 8 }
+  ]);
 });

@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import type { TextDocument, Uri } from 'vscode';
-import { artifactIdRangeInPom } from '../engine/diagnostics';
+import { artifactIdRangesInPom } from '../engine/diagnostics';
 import { containsDependencyArtifactId } from './pom-utils';
 
 const mocks = vi.hoisted(() => ({ openTextDocument: vi.fn() }));
@@ -85,9 +85,12 @@ test('finds artifactIds in project dependencies and dependency management, ignor
   mocks.openTextDocument.mockResolvedValue(documentWithText(text));
   const uri = {} as Uri;
 
-  expect(await containsDependencyArtifactId(uri, 'managed-artifact')).toBe(text.indexOf('managed-artifact'));
-  expect(await containsDependencyArtifactId(uri, 'commented-artifact')).toBe(-1);
-  expect(await containsDependencyArtifactId(uri, 'shared-artifact')).toBe(text.lastIndexOf('shared-artifact'));
+  expect(await containsDependencyArtifactId(uri, 'managed-artifact')).toEqual([text.indexOf('managed-artifact')]);
+  expect(await containsDependencyArtifactId(uri, 'commented-artifact')).toEqual([]);
+  expect(await containsDependencyArtifactId(uri, 'shared-artifact')).toEqual([
+    text.indexOf('shared-artifact'),
+    text.lastIndexOf('shared-artifact')
+  ]);
 });
 
 test('does not find artifactIds outside dependencies sections', async () => {
@@ -103,17 +106,17 @@ test('does not find artifactIds outside dependencies sections', async () => {
   ].join('\n');
   mocks.openTextDocument.mockResolvedValue(documentWithText(text));
 
-  expect(await containsDependencyArtifactId({} as Uri, 'outside-artifact')).toBe(-1);
+  expect(await containsDependencyArtifactId({} as Uri, 'outside-artifact')).toEqual([]);
 });
 
 test('does not locate an artifactId that only occurs in an XML comment', async () => {
   const text = '<project>\n  <!-- <artifactId>old-artifact</artifactId> -->\n</project>';
   mocks.openTextDocument.mockResolvedValue(documentWithText(text));
 
-  const range = await artifactIdRangeInPom({} as Uri, 'old-artifact');
+  const [range] = await artifactIdRangesInPom({} as Uri, 'old-artifact');
 
-  expect(range.start).toEqual({ line: 1, character: 0 });
-  expect(range.end).toEqual({ line: 1, character: 0 });
+  expect(range?.start).toEqual({ line: 1, character: 0 });
+  expect(range?.end).toEqual({ line: 1, character: 0 });
 });
 
 test('locates an active artifactId after a commented-out match', async () => {
@@ -129,8 +132,57 @@ test('locates an active artifactId after a commented-out match', async () => {
   ].join('\n');
   mocks.openTextDocument.mockResolvedValue(documentWithText(text));
 
-  const range = await artifactIdRangeInPom({} as Uri, 'shared-artifact');
+  const [range] = await artifactIdRangesInPom({} as Uri, 'shared-artifact');
 
-  expect(range.start.line).toBe(4);
-  expect(range.start.character).toBe(text.split('\n')[4]!.indexOf('shared-artifact</artifactId>'));
+  expect(range?.start.line).toBe(4);
+  expect(range?.start.character).toBe(text.split('\n')[4]!.indexOf('shared-artifact</artifactId>'));
+});
+
+test.each([true, false])('finds every direct match regardless of section order (management first: %s)', async managementFirst => {
+  const dependencies = [
+    '  <dependencies>',
+    '    <dependency><artifactId> shared-artifact </artifactId></dependency>',
+    '    <dependency><artifactId>\n      shared-artifact\n    </artifactId></dependency>',
+    '    <dependency><artifactId>shared-artifact-other</artifactId></dependency>',
+    '  </dependencies>'
+  ].join('\n');
+  const management = [
+    '  <dependencyManagement>',
+    '    <dependencies>',
+    '      <dependency><artifactId>shared-artifact</artifactId></dependency>',
+    '    </dependencies>',
+    '  </dependencyManagement>'
+  ].join('\n');
+  const sections = managementFirst ? [management, dependencies] : [dependencies, management];
+  const text = ['<project>', ...sections, '</project>'].join('\n');
+  mocks.openTextDocument.mockResolvedValue(documentWithText(text));
+  const expectedOffsets = [...text.matchAll(/shared-artifact(?=\s*<\/artifactId>)/g)].map(match => match.index);
+
+  expect(await containsDependencyArtifactId({} as Uri, 'shared-artifact')).toEqual(expectedOffsets);
+  const ranges = await artifactIdRangesInPom({} as Uri, 'shared-artifact');
+  expect(ranges.map(range => range.start)).toEqual(expectedOffsets.map(documentWithText(text).positionAt));
+  expect(ranges.map(range => range.end)).toEqual(
+    expectedOffsets.map(offset => documentWithText(text).positionAt(offset + 'shared-artifact'.length))
+  );
+});
+
+test('ignores matching dependencies in plugins, profiles, exclusions, comments and CDATA', async () => {
+  const dependency = '<dependency><artifactId>shared-artifact</artifactId></dependency>';
+  const text = [
+    '<project>',
+    `  <!-- <dependencies>${dependency}</dependencies> -->`,
+    `  <![CDATA[<dependencies>${dependency}</dependencies>]]>`,
+    `  <build><plugins><plugin><dependencies>${dependency}</dependencies></plugin></plugins></build>`,
+    `  <profiles><profile><dependencies>${dependency}</dependencies>`,
+    `    <dependencyManagement><dependencies>${dependency}</dependencies></dependencyManagement>`,
+    '  </profile></profiles>',
+    '  <dependencies><dependency><artifactId>other</artifactId>',
+    '    <exclusions><exclusion><artifactId>shared-artifact</artifactId></exclusion></exclusions>',
+    '  </dependency></dependencies>',
+    `  <dependencyManagement><dependencies>${dependency}</dependencies></dependencyManagement>`,
+    '</project>'
+  ].join('\n');
+  mocks.openTextDocument.mockResolvedValue(documentWithText(text));
+
+  expect(await containsDependencyArtifactId({} as Uri, 'shared-artifact')).toEqual([text.lastIndexOf('shared-artifact')]);
 });
