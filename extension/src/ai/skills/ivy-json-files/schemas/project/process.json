@@ -31,50 +31,91 @@
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
-        "config": {
-          "anyOf": [
-            { "$ref": "#/$defs/ElementTaskEndPage" },
-            { "$ref": "#/$defs/ElementErrorEnd" },
-            { "$ref": "#/$defs/ElementTaskSwitchGateway" },
-            { "$ref": "#/$defs/ElementErrorBoundaryEvent" },
-            { "$ref": "#/$defs/ElementSubProcessCall" },
-            { "$ref": "#/$defs/ElementHtmlDialogEventStart" },
-            { "$ref": "#/$defs/ElementProgramStart" },
-            { "$ref": "#/$defs/ElementDatabase" },
-            { "$ref": "#/$defs/ElementWebServiceCall" },
-            { "$ref": "#/$defs/ElementCallSubStart" },
-            { "$ref": "#/$defs/ElementDialogCall" },
-            { "$ref": "#/$defs/ElementTriggerCall" },
-            { "$ref": "#/$defs/ElementErrorStartEvent" },
-            { "$ref": "#/$defs/ElementScript" },
-            { "$ref": "#/$defs/ElementRequestStart" },
-            { "$ref": "#/$defs/ElementAlternative" },
-            { "$ref": "#/$defs/ElementWebserviceStart" },
-            { "$ref": "#/$defs/ElementUserTask" },
-            { "$ref": "#/$defs/ElementJoin" },
-            { "$ref": "#/$defs/ElementProgramInterface" },
-            { "$ref": "#/$defs/ElementSignalBoundaryEvent" },
-            { "$ref": "#/$defs/ElementEMail" },
-            { "$ref": "#/$defs/ElementTaskSwitchEvent" },
-            { "$ref": "#/$defs/ElementHtmlDialogMethodStart" },
-            { "$ref": "#/$defs/ElementWaitEvent" },
-            { "$ref": "#/$defs/ElementHtmlDialogStart" },
-            { "$ref": "#/$defs/ElementRestClientCall" },
-            { "$ref": "#/$defs/ElementSplit" },
-            { "$ref": "#/$defs/ElementSignalStartEvent" },
-            { "$ref": "#/$defs/ProcessConfig" },
-            { "$ref": "#/$defs/WebserviceProcessConfig" }
-          ]
-        },
+        "config": { "type": "object" },
         "elements": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
-        "boundaries": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
+        "boundaries": {
+          "type": "array",
+          "description": "Nest boundary events on the activity they handle. Put the failure path in the event's connect array and its targets alongside the activity. For REST errors, match the configured code in config.errorCode.",
+          "items": { "$ref": "#/$defs/ElementNode" }
+        },
         "docs": { "$ref": "#/$defs/Map(String,String)" },
         "tags": { "type": "array", "items": { "type": "string" } },
         "visual": { "$ref": "#/$defs/VisualNodeShape" },
         "layout": { "$ref": "#/$defs/VisualLayout" },
-        "parentConnector": { "type": "string" },
+        "parentConnector": {
+          "type": "string",
+          "description": "ID of a connector in the outer process, not an inner connector or an element ID. For EmbeddedStart, use the ID of the incoming connector whose to points at the containing EmbeddedProcess. For EmbeddedEnd, use the ID of the outgoing connector listed in the containing EmbeddedProcess's connect array."
+        },
         "connect": { "type": "array", "items": { "$ref": "#/$defs/Connector" } }
       },
+      "oneOf": [
+        { "properties": { "type": { "const": "Alternative" }, "config": { "$ref": "#/$defs/ElementAlternative" } } },
+        { "properties": { "type": { "const": "CallSubStart" }, "config": { "$ref": "#/$defs/ElementCallSubStart" } } },
+        {
+          "properties": {
+            "type": { "enum": ["CallableSubProcess", "HtmlDialogProcess", "Process"] },
+            "config": { "$ref": "#/$defs/ProcessConfig" }
+          }
+        },
+        { "properties": { "type": { "const": "Database" }, "config": { "$ref": "#/$defs/ElementDatabase" } } },
+        { "properties": { "type": { "const": "DialogCall" }, "config": { "$ref": "#/$defs/ElementDialogCall" } } },
+        { "properties": { "type": { "const": "EMail" }, "config": { "$ref": "#/$defs/ElementEMail" } } },
+        {
+          "description": "Folds part of a process into one box. Uses the parent's data.",
+          "properties": { "type": { "const": "EmbeddedProcess" }, "config": { "maxProperties": 0 } }
+        },
+        { "properties": { "type": { "const": "ErrorBoundaryEvent" }, "config": { "$ref": "#/$defs/ElementErrorBoundaryEvent" } } },
+        { "properties": { "type": { "const": "ErrorEnd" }, "config": { "$ref": "#/$defs/ElementErrorEnd" } } },
+        { "properties": { "type": { "const": "ErrorStartEvent" }, "config": { "$ref": "#/$defs/ElementErrorStartEvent" } } },
+        { "properties": { "type": { "const": "HtmlDialogEventStart" }, "config": { "$ref": "#/$defs/ElementHtmlDialogEventStart" } } },
+        { "properties": { "type": { "const": "HtmlDialogMethodStart" }, "config": { "$ref": "#/$defs/ElementHtmlDialogMethodStart" } } },
+        { "properties": { "type": { "const": "HtmlDialogStart" }, "config": { "$ref": "#/$defs/ElementHtmlDialogStart" } } },
+        { "properties": { "type": { "const": "Join" }, "config": { "$ref": "#/$defs/ElementJoin" } } },
+        { "properties": { "type": { "const": "ProgramInterface" }, "config": { "$ref": "#/$defs/ElementProgramInterface" } } },
+        { "properties": { "type": { "const": "ProgramStart" }, "config": { "$ref": "#/$defs/ElementProgramStart" } } },
+        { "properties": { "type": { "const": "RequestStart" }, "config": { "$ref": "#/$defs/ElementRequestStart" } } },
+        { "properties": { "type": { "const": "RestClientCall" }, "config": { "$ref": "#/$defs/ElementRestClientCall" } } },
+        { "properties": { "type": { "const": "Script" }, "config": { "$ref": "#/$defs/ElementScript" } } },
+        { "properties": { "type": { "const": "SignalBoundaryEvent" }, "config": { "$ref": "#/$defs/ElementSignalBoundaryEvent" } } },
+        { "properties": { "type": { "const": "SignalStartEvent" }, "config": { "$ref": "#/$defs/ElementSignalStartEvent" } } },
+        { "properties": { "type": { "const": "Split" }, "config": { "$ref": "#/$defs/ElementSplit" } } },
+        { "properties": { "type": { "const": "SubProcessCall" }, "config": { "$ref": "#/$defs/ElementSubProcessCall" } } },
+        { "properties": { "type": { "const": "TaskEndPage" }, "config": { "$ref": "#/$defs/ElementTaskEndPage" } } },
+        { "properties": { "type": { "const": "TaskSwitchEvent" }, "config": { "$ref": "#/$defs/ElementTaskSwitchEvent" } } },
+        { "properties": { "type": { "const": "TaskSwitchGateway" }, "config": { "$ref": "#/$defs/ElementTaskSwitchGateway" } } },
+        { "properties": { "type": { "const": "TriggerCall" }, "config": { "$ref": "#/$defs/ElementTriggerCall" } } },
+        { "properties": { "type": { "const": "UserTask" }, "config": { "$ref": "#/$defs/ElementUserTask" } } },
+        { "properties": { "type": { "const": "WaitEvent" }, "config": { "$ref": "#/$defs/ElementWaitEvent" } } },
+        { "properties": { "type": { "const": "WebServiceCall" }, "config": { "$ref": "#/$defs/ElementWebServiceCall" } } },
+        { "properties": { "type": { "const": "WebserviceProcess" }, "config": { "$ref": "#/$defs/WebserviceProcessConfig" } } },
+        { "properties": { "type": { "const": "WebserviceStart" }, "config": { "$ref": "#/$defs/ElementWebserviceStart" } } },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "CallSubEnd",
+                "EmbeddedEnd",
+                "EmbeddedStart",
+                "GenericActivity",
+                "GenericBpmnElement",
+                "HtmlDialogEnd",
+                "HtmlDialogExit",
+                "ManualBpmnElement",
+                "ProcessAnnotation",
+                "ReceiveBpmnElement",
+                "RuleBpmnElement",
+                "ScriptBpmnElement",
+                "SendBpmnElement",
+                "ServiceBpmnElement",
+                "TaskEnd",
+                "UserBpmnElement",
+                "WebserviceEnd"
+              ]
+            },
+            "config": { "maxProperties": 0 }
+          }
+        }
+      ],
       "required": ["id", "type", "visual"],
       "additionalProperties": false
     },
@@ -85,11 +126,18 @@
         "condition": { "type": "string" },
         "id": { "$ref": "#/$defs/ElementId" },
         "label": { "$ref": "#/$defs/VisualConnectorLabel" },
-        "outVar": { "type": "string" },
+        "outVar": {
+          "type": "string",
+          "description": "Output variable on the source element."
+        },
         "to": { "type": "string" },
-        "var": { "type": "string" },
+        "var": {
+          "type": "string",
+          "description": "Input variable on the target element."
+        },
         "via": { "type": "array", "items": { "$ref": "#/$defs/VisualPoint" } }
       },
+      "examples": [{ "id": "f3", "to": "f2", "outVar": "out1", "var": "in1" }],
       "required": ["id", "to"],
       "additionalProperties": false
     },
@@ -99,7 +147,7 @@
     },
     "AlternativeConditions": {
       "type": "object",
-      "description": "Conditions map connector IDs to the logical statement that must be satisfied for that path to be taken",
+      "description": "Maps outgoing connector IDs to Boolean IvyScript expressions. The first true condition in map order wins. Put an unconditional true fallback last.",
       "additionalProperties": { "type": "string" }
     },
     "Cache": {
@@ -162,9 +210,12 @@
     },
     "DialogReference": {
       "type": "string",
-      "description": "The dialog and respective method start to invoke in the format '<dialog-namespace>.<dialog-name>:<start-method-signature>(<parameter-types>)'.",
-      "additionalProperties": false,
-      "examples": ["example.project.ExampleDialog:start(String,Number)"]
+      "description": "Use <namespace>.<dialog>:<method>(<parameter-types>) with input types in declaration order.",
+      "examples": [
+        "example.project.ExampleDialog:start(String,Number)",
+        "com.axonivy.EquipmentHandover:start(com.axonivy.EquipmentHandoverData)"
+      ],
+      "additionalProperties": false
     },
     "DialogStartGuid": {
       "type": "string",
@@ -181,7 +232,7 @@
       "properties": {
         "result": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
-        "signature": { "type": "string" }
+        "signature": { "$ref": "#/$defs/MethodSignature" }
       },
       "additionalProperties": false
     },
@@ -197,6 +248,7 @@
     },
     "ElementDialogCall": {
       "type": "object",
+      "description": "Calls a User Dialog in the current task.",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -219,12 +271,16 @@
       "type": "object",
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "errorCode": { "type": "string" }
+        "errorCode": {
+          "type": "string",
+          "description": "Empty catches every error. A colon-separated prefix matches longer codes. Use * as a wildcard segment."
+        }
       },
       "additionalProperties": false
     },
     "ElementErrorEnd": {
       "type": "object",
+      "description": "Throws an error to the enclosing process level. It cannot be caught on the same level.",
       "properties": {
         "code": { "type": "string" },
         "throws": { "$ref": "#/$defs/ErrorDefinition" }
@@ -277,8 +333,11 @@
       "additionalProperties": false
     },
     "ElementHtmlDialogStart": {
+      "$ref": "#/$defs/HtmlDialogStartConfig",
+      "description": "Start method invoked by a DialogCall, UserTask, or Form Composite. Name the element <signature>(<simple parameter types>). Results are mapped at HtmlDialogExit."
+    },
+    "HtmlDialogStartConfig": {
       "type": "object",
-      "description": "Config of an HtmlDialogStart: a start method that a DialogCall, UserTask or Form Composite invokes. The element name is <signature>(<simple parameter types>).",
       "properties": {
         "result": {
           "$ref": "#/$defs/ScriptParameterizedMapCode",
@@ -306,12 +365,19 @@
     },
     "ElementId": {
       "type": "string",
-      "description": "Unique within the process; new elements and connectors take the next f<number>. Keep existing IDs.",
+      "description": "IDs are unique across the entire process file, including nested elements and connectors. Use the next f<number> for new IDs.",
       "examples": ["f3"]
     },
     "ElementJoin": {
       "type": "object",
-      "properties": { "output": { "$ref": "#/$defs/ScriptMapCode" } },
+      "description": "Use with Split to wait for all automatic parallel paths.",
+      "properties": {
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Join has no default in variable. Set a distinct var on each incoming connector and use it to read that branch's data. Use one branch as the base record for out, then explicitly map fields from the other branches.",
+          "examples": [{ "map": { "out": "branchA", "out.countB": "branchB.countB" } }]
+        }
+      },
       "additionalProperties": false
     },
     "ElementProgramInterface": {
@@ -340,9 +406,9 @@
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "request": { "$ref": "#/$defs/StartRequest" },
         "task": { "$ref": "#/$defs/WfTask" },
-        "signature": { "type": "string" },
+        "signature": { "$ref": "#/$defs/MethodSignature" },
         "permission": { "$ref": "#/$defs/StartPermission" },
-        "triggerable": { "type": "boolean" },
+        "triggerable": { "type": "boolean", "default": false },
         "case": { "$ref": "#/$defs/WfCase" },
         "persistOnStart": { "type": "boolean" }
       },
@@ -350,11 +416,9 @@
     },
     "ElementRestClientCall": {
       "type": "object",
+      "description": "Sends a REST request. In response.entity.map, result is the deserialized response body.",
       "properties": {
-        "code": {
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode", "description": "Request code for JAX_RS. Put response code in response.entity.code." },
         "method": { "$ref": "#/$defs/HttpMethod" },
         "response": { "$ref": "#/$defs/RestResponse" },
         "body": { "$ref": "#/$defs/RestBody" },
@@ -370,37 +434,57 @@
       },
       "additionalProperties": false
     },
+    "SignalOutput": {
+      "$ref": "#/$defs/ScriptMapCode",
+      "description": "The signal variable is available in output mappings and code."
+    },
     "ElementSignalBoundaryEvent": {
       "type": "object",
+      "description": "Attach to a User Task. A matching signal destroys it only while it is SUSPENDED, not while it is running.",
       "properties": {
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "signalCode": { "type": "string" }
+        "output": { "$ref": "#/$defs/SignalOutput" },
+        "signalCode": {
+          "$ref": "#/$defs/ScriptMacro",
+          "pattern": "^(?:(?:[A-Za-z][A-Za-z0-9]*|\\*|<%=(?:(?!%>).)+%>)(?::(?:[A-Za-z0-9]+|\\*|<%=(?:(?!%>).)+%>))*)?$",
+          "description": "Colon-separated signal pattern. Use * as a wildcard segment. Also matches signal codes with additional segments.",
+          "examples": ["equipment:loan:canceled:<%=in.loanId%>"]
+        }
       },
       "additionalProperties": false
     },
     "ElementSignalStartEvent": {
       "type": "object",
       "properties": {
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "signalCode": { "type": "string" },
-        "attachToBusinessCase": { "type": "boolean" }
+        "output": { "$ref": "#/$defs/SignalOutput" },
+        "signalCode": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z][A-Za-z0-9]*|\\*)(?::(?:[A-Za-z0-9]+|\\*))*)?$",
+          "description": "Colon-separated prefix. Use * as a wildcard segment. Also matches signal codes with additional segments.",
+          "examples": ["equipment:loan:canceled"]
+        },
+        "attachToBusinessCase": { "type": "boolean", "default": true }
       },
       "additionalProperties": false
     },
     "ElementSplit": {
       "type": "object",
-      "properties": { "output": { "$ref": "#/$defs/ScriptMapCode" } },
+      "description": "Use with Join to run automatic paths in parallel.",
+      "properties": {
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Set a distinct outVar on each outgoing connector. Write each branch's data to its variable in the output map.",
+          "examples": [{ "map": { "out1": "in", "out2": "in" } }]
+        }
+      },
       "additionalProperties": false
     },
     "ElementSubProcessCall": {
       "type": "object",
+      "description": "Call Sub: runs a callable sub process and returns to the caller. Map inputs to param; returned values are available in result.",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "processCall": {
-          "description": "Process of kind CALLABLE_SUB only. To signature from ElementCallSubStart",
-          "$ref": "#/$defs/ProcessReference"
-        }
+        "processCall": { "$ref": "#/$defs/ProcessReference" }
       },
       "additionalProperties": false
     },
@@ -411,9 +495,10 @@
     },
     "ElementTaskSwitchEvent": {
       "type": "object",
+      "description": "Like a Task Switch Gateway, but with one incoming and one outgoing connector.",
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "task": { "$ref": "#/$defs/WfTask" },
+        "task": { "$ref": "#/$defs/WfTask", "description": "Set the responsible role to SYSTEM to run the new task without user action." },
         "page": { "type": "string" },
         "case": { "$ref": "#/$defs/WfCase" }
       },
@@ -421,8 +506,13 @@
     },
     "ElementTaskSwitchGateway": {
       "type": "object",
+      "description": "Creates one parallel task per outgoing connector and waits for all incoming branches. Only persistent data class fields survive the task switch.",
       "properties": {
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Read incoming process data using the numbered var on each connector (in1, in2, and so on), not a default in. Arbitrary aliases may validate but fail at runtime. Write to the single out, not separate branch outputs. On a fork, set the incoming connector's var to in1 and map out from it. Set each outgoing connector's condition to ivp==\"<task id>.ivp\" using config.tasks[].id, not the connector ID or task name. At a rejoin, map each branch result from its numbered input. Assign the continuation to SYSTEM if it should run without user action.",
+          "examples": [{ "map": { "out": "in1" } }, { "map": { "out": "in1", "out.countB": "in2.countB" } }]
+        },
         "page": { "type": "string" },
         "case": { "$ref": "#/$defs/WfCase" },
         "tasks": { "type": "array", "items": { "$ref": "#/$defs/WfTask" } }
@@ -431,9 +521,14 @@
     },
     "ElementTriggerCall": {
       "type": "object",
+      "description": "Trigger Step: starts a new workflow. Creates a new case and task at a Request Start with triggering enabled, then continues without waiting for that task to run. Returns the created task, not the target's process result.",
       "properties": {
-        "call": { "$ref": "#/$defs/ScriptMapCode" },
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
+        "call": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Map caller data to the target Request Start's declared param.<name> inputs.",
+          "examples": [{ "map": { "param.workItemId": "in.workItemId", "param.roleId": "in.roleId" } }]
+        },
+        "output": { "$ref": "#/$defs/ScriptMapCode", "description": "Use triggeredTask for the created task." },
         "processCall": { "$ref": "#/$defs/ProcessReference" }
       },
       "additionalProperties": false
@@ -497,6 +592,7 @@
     },
     "ElementUserTask": {
       "type": "object",
+      "description": "Calls a User Dialog in a new task (Task Switch Event + User Dialog).",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -523,7 +619,7 @@
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
         "cache": { "$ref": "#/$defs/Cache" },
-        "clientId": { "type": "string" },
+        "clientId": { "type": "string", "description": "Client key under WebServiceClients in webservice-clients.yaml." },
         "operation": { "$ref": "#/$defs/SoapOperation" },
         "exceptionHandler": { "type": "string" },
         "properties": { "$ref": "#/$defs/ScriptMappings" }
@@ -537,7 +633,7 @@
         "exception": { "$ref": "#/$defs/SoapWsProcessException" },
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "task": { "$ref": "#/$defs/WfTask" },
-        "signature": { "type": "string" },
+        "signature": { "$ref": "#/$defs/MethodSignature" },
         "permission": { "$ref": "#/$defs/StartPermission" },
         "case": { "$ref": "#/$defs/WfCase" }
       },
@@ -602,7 +698,7 @@
     "MethodSignature": {
       "type": "string",
       "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-      "description": "Method name, case-sensitive. With the input parameter types it forms the signature callers reference.",
+      "description": "Case-sensitive method name without parameter types.",
       "examples": ["start"]
     },
     "ProcessConfig": {
@@ -615,7 +711,8 @@
     },
     "ProcessReference": {
       "type": "string",
-      "description": "Reference to a Process separated by a ':' to the signature of a startable element.",
+      "description": "Use <path>:<method>(<types>). Take the path relative to process/, keep '/' separators, and strip .p.json. List parameter types in declaration order.",
+      "examples": ["com/acme/equipment/ValidateLoan:validate(java.time.LocalDate,java.util.List<com.acme.EquipmentItem>)"],
       "additionalProperties": false
     },
     "QueryKind": { "type": "string", "enum": ["READ", "WRITE", "UPDATE", "DELETE", "ANY"] },
@@ -643,10 +740,7 @@
     "RestPayloadMapping": {
       "type": "object",
       "properties": {
-        "code": {
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "map": { "$ref": "#/$defs/ScriptMappings" },
         "type": { "type": "string" }
       },
@@ -655,21 +749,44 @@
     "RestResponse": {
       "type": "object",
       "properties": {
-        "clientError": { "type": "string" },
-        "entity": { "$ref": "#/$defs/RestPayloadMapping" },
-        "statusError": { "type": "string" }
+        "clientError": {
+          "type": "string",
+          "description": "Error code for connection failures or timeouts."
+        },
+        "entity": {
+          "$ref": "#/$defs/RestPayloadMapping",
+          "description": "Set type to the fully qualified response class."
+        },
+        "statusError": {
+          "type": "string",
+          "description": "Error code for non-2xx HTTP responses."
+        }
       },
       "additionalProperties": false
     },
     "RestTarget": {
       "type": "object",
       "properties": {
-        "clientId": { "type": "string" },
-        "headers": { "$ref": "#/$defs/ScriptMappings" },
+        "clientId": { "type": "string", "description": "Client key under RestClients in rest-clients.yaml." },
+        "headers": {
+          "type": "object",
+          "description": "HTTP header names, including custom names, mapped to IvyScript expressions. Quote literal values as IvyScript strings.",
+          "properties": {
+            "Accept": {
+              "type": "string",
+              "description": "IvyScript expression for the Accept header. The examples are suggestions, not a limit on allowed media types.",
+              "examples": ["\"*/*\"", "\"application/json\"", "\"application/xml\"", "\"text/html\"", "\"text/plain\""]
+            }
+          },
+          "additionalProperties": { "type": "string" }
+        },
         "path": { "type": "string" },
         "properties": { "$ref": "#/$defs/ScriptMappings" },
         "queryParams": { "$ref": "#/$defs/ScriptMappings" },
-        "templateParams": { "$ref": "#/$defs/ScriptMappings" }
+        "templateParams": {
+          "$ref": "#/$defs/ScriptMappings",
+          "description": "Map path placeholder names to IvyScript expressions evaluated against incoming process data (in)."
+        }
       },
       "additionalProperties": false
     },
@@ -691,43 +808,42 @@
     },
     "RootView": {
       "type": "object",
-      "properties": { "allowed": { "type": "boolean" } },
+      "properties": { "allowed": { "type": "boolean", "default": true } },
+      "additionalProperties": false
+    },
+    "ScriptCode": {
+      "description": "IvyScript code block",
+      "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
       "additionalProperties": false
     },
     "ScriptMacro": {
       "type": "string",
-      "description": "Supports macros for dynamic content.\nMacros are IvyScript expressions enclosed in '<%=' and '%>', enabling the embedding of dynamic values such as data class attributes.\nFor example, to interpolate an attribute of a data class use '<%=in.attribute%>'.",
+      "description": "Embed dynamic values using IvyScript expressions enclosed in '<%=' and '%>'.",
+      "examples": ["<%=in.attribute%>"],
       "additionalProperties": false
     },
     "ScriptMapCode": {
       "type": "object",
       "properties": {
-        "code": {
-          "description": "IvyScript statements, run after map. A string, or one string per line.",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "map": { "$ref": "#/$defs/ScriptMappings" }
       },
       "additionalProperties": false
     },
     "ScriptMappings": {
       "type": "object",
-      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise start with \"out\": \"in\" and map only what changes. Mapped attributes must exist in the process data class.",
+      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise initialize out from in and map only what changes. Mapped attributes must exist in the process data class. To read a nullable Java field without auto-initializing it, use .#field.",
       "additionalProperties": { "type": "string" },
       "examples": [
         { "param.address": "in.address" },
-        { "out": "in", "out.address": "result.address" }
+        { "out": "in", "out.address": "result.address" },
+        { "out": "in", "out.expectedReturnDate": "in.#expectedReturnDate" }
       ]
     },
     "ScriptParameterizedMapCode": {
       "type": "object",
       "properties": {
-        "code": {
-          "description": "IvyScript statements, run after map. A string, or one string per line.",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "map": { "$ref": "#/$defs/ScriptMappings" },
         "params": { "type": "array", "items": { "$ref": "#/$defs/ScriptVariable" } }
       },
@@ -743,31 +859,7 @@
         },
         "type": {
           "type": "string",
-          "description": "List: List<type>",
-          "anyOf": [
-            {
-              "enum": [
-                "Boolean",
-                "Number",
-                "String",
-                "Binary",
-                "Date",
-                "DateTime",
-                "Duration",
-                "File",
-                "Record",
-                "Recordset",
-                "Time",
-                "Tree",
-                "Xml"
-              ],
-              "description": "Ivy Script data type"
-            },
-            {
-              "description": "Data class or Java type, fully qualified",
-              "examples": ["com.acme.Address", "java.lang.Integer"]
-            }
-          ]
+          "description": "Same type syntax as DataClassFieldType in data-class.json."
         }
       },
       "additionalProperties": false
@@ -798,7 +890,7 @@
     "StartPermission": {
       "type": "object",
       "properties": {
-        "anonymous": { "type": "boolean" },
+        "anonymous": { "type": "boolean", "default": true },
         "error": { "type": "string" },
         "roles": { "type": "array", "items": { "type": "string" } }
       },
@@ -816,8 +908,8 @@
           ],
           "additionalProperties": false
         },
-        "isHttpRequestable": { "type": "boolean" },
-        "isVisibleOnStartList": { "type": "boolean" },
+        "isHttpRequestable": { "type": "boolean", "default": true },
+        "isVisibleOnStartList": { "type": "boolean", "default": true },
         "linkName": { "type": "string" },
         "name": { "$ref": "#/$defs/ScriptMacro" }
       },
@@ -935,33 +1027,65 @@
         "error": { "type": "string" },
         "priority": { "$ref": "#/$defs/WfPriority" },
         "responsible": { "$ref": "#/$defs/WfResponsible" },
-        "timeout": { "type": "string" }
+        "timeout": {
+          "type": "string",
+          "description": "IvyScript expression returning a Duration until the task expires.",
+          "examples": ["new Duration(\"P2D\")", "'2D'"]
+        }
       },
       "additionalProperties": false
     },
     "WfFieldType": { "type": "string", "enum": ["STRING", "TEXT", "NUMBER", "TIMESTAMP"] },
-    "WfLevel": { "type": "string", "enum": ["EXCEPTION", "HIGH", "NORMAL", "LOW", "SCRIPT"] },
+    "WfLevel": { "type": "string", "default": "NORMAL", "enum": ["EXCEPTION", "HIGH", "NORMAL", "LOW", "SCRIPT"] },
     "WfNotification": {
       "type": "object",
-      "properties": { "suppress": { "type": "boolean" }, "template": { "type": "string" } },
+      "properties": { "suppress": { "type": "boolean", "default": false }, "template": { "type": "string" } },
       "additionalProperties": false
     },
     "WfPriority": {
       "type": "object",
-      "properties": { "level": { "$ref": "#/$defs/WfLevel" }, "script": { "type": "string" } },
+      "properties": {
+        "level": { "$ref": "#/$defs/WfLevel" },
+        "script": { "type": "string", "description": "IvyScript expression that returns an Integer." }
+      },
+      "if": { "properties": { "level": { "const": "SCRIPT" } }, "required": ["level"] },
+      "then": { "required": ["script"] },
+      "else": { "properties": { "script": false } },
       "additionalProperties": false
     },
     "WfResponsible": {
       "type": "object",
       "properties": {
         "roles": { "type": "array", "items": { "type": "string" } },
-        "script": { "type": "string" },
+        "script": {
+          "type": "string",
+          "description": "IvyScript expression. ROLE_FROM_ATTRIBUTE expects a String role ID, not a display name; USER_FROM_ATTRIBUTE expects a String username."
+        },
         "type": { "$ref": "#/$defs/WfResponsibleType" }
       },
+      "oneOf": [
+        { "properties": { "type": { "const": "ROLES" }, "script": false } },
+        {
+          "properties": {
+            "type": { "enum": ["ROLE_FROM_ATTRIBUTE", "USER_FROM_ATTRIBUTE", "MEMBERS_FROM_ATTRIBUTE"] },
+            "roles": false
+          },
+          "required": ["type", "script"]
+        },
+        {
+          "properties": { "type": { "const": "DELETE_TASK" }, "roles": false, "script": false },
+          "required": ["type"]
+        }
+      ],
+      "examples": [
+        { "type": "ROLE_FROM_ATTRIBUTE", "script": "in.approverRoleId" },
+        { "type": "USER_FROM_ATTRIBUTE", "script": "in.assigneeUsername" }
+      ],
       "additionalProperties": false
     },
     "WfResponsibleType": {
       "type": "string",
+      "default": "ROLES",
       "enum": [
         "ROLES",
         "ROLE_FROM_ATTRIBUTE",
@@ -974,10 +1098,7 @@
       "type": "object",
       "properties": {
         "category": { "type": "string" },
-        "code": {
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "customFields": { "type": "array", "items": { "$ref": "#/$defs/WfCustomField" } },
         "delay": { "type": "string" },
         "description": {
@@ -999,7 +1120,7 @@
         "notification": { "$ref": "#/$defs/WfNotification" },
         "priority": { "$ref": "#/$defs/WfPriority" },
         "responsible": { "$ref": "#/$defs/WfResponsible" },
-        "skipTasklist": { "type": "boolean" }
+        "skipTasklist": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
     },
