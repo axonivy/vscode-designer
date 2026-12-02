@@ -51,7 +51,7 @@ const getDirectory = (filePath: string, target: ResourceDirectoryTarget) => {
 
 export const resolveDefaultNamespace = async (projectDir: string, target: ResourceDirectoryTarget) => {
   const defaultNamespace = (await defaultNamespaceOf(projectDir)).replaceAll('-', '.');
-  return target === 'process' ? defaultNamespace.replaceAll('.', '/') : defaultNamespace;
+  return target === 'process' ? defaultNamespace.replaceAll('/', '.') : defaultNamespace;
 };
 
 export const isDirectory = async (uri?: Uri) => {

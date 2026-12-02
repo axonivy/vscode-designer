@@ -20,6 +20,11 @@ import { validateDotSeparatedName, validateProjectArtifactName, type ResourceDir
 
 export type ProcessKind = 'Business Process' | 'Callable Sub Process' | 'Web Service Process' | '';
 
+// Backend only accepts namespaces separated by slashes ("/")
+const sanitizeNamespaceForPath = (namespace: string) => {
+  return namespace.replaceAll('.', '/');
+};
+
 interface NewProcessState extends MSStateBase {
   project?: ProjectSelection | undefined;
   name?: string | undefined;
@@ -35,7 +40,9 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
   const validateNotExisting = async (typedProcessNamespace: string): Promise<string | undefined> => {
     const projectPath = newProcessData.project?.path ?? '';
     const name = newProcessData.name ?? '';
-    const absPathProcessFile = Uri.file(path.join(projectPath, resourceDirectoryTarget, typedProcessNamespace, `${name}.p.json`)).fsPath;
+    const absPathProcessFile = Uri.file(
+      path.join(projectPath, resourceDirectoryTarget, sanitizeNamespaceForPath(typedProcessNamespace), `${name}.p.json`)
+    ).fsPath;
     if (fs.existsSync(absPathProcessFile)) {
       return l10n.t('A process with this name and namespace already exists in this project.');
     }
@@ -130,7 +137,7 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
   if (newProcessData.project != undefined && newProcessData.name !== undefined && newProcessData.namespace !== undefined) {
     const createProcessInput: CreateProcessParams = {
       name: newProcessData.name,
-      namespace: newProcessData.namespace,
+      namespace: sanitizeNamespaceForPath(newProcessData.namespace),
       path: newProcessData.project.path,
       kind,
       pid
