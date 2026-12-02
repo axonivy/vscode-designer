@@ -62,12 +62,12 @@ test('Dialog validation', async ({ wsPage }) => {
   await expect(wsPage.toasts.first()).toContainText("Error validating Artifact Name: The input 'default' is not allowed (Java keywords are not allowed)");
 
   // Validate duplicate
-  await explorer.addUserDialog('testForm', 'ch.form.test', 'Html Dialog (JSF)');
+  await explorer.addUserDialog('testForm', 'ch.form.test', 'Html Dialog (JSF)', undefined, true);
   await expect(wsPage.quickInputMessage).toBeVisible();
   await expect(wsPage.quickInputMessage).toHaveText('A dialog with this name and namespace already exists in this project.');
 
   // Validate dataclass conflict
-  await explorer.addUserDialog('formConflict', 'conflict', 'Html Dialog (JSF)');
+  await explorer.addUserDialog('formConflict', 'conflict', 'Html Dialog (JSF)', undefined, true);
   await expect(wsPage.quickInputMessage).toBeVisible();
   await expect(wsPage.quickInputMessage).toHaveText(
     `This dialogs dataclass '${path.join('conflict', 'formConflict', 'formConflictData.d.json')}' that would be created already exists in the project in the '/dataclass' directory.`

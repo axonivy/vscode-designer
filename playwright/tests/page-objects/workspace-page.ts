@@ -68,8 +68,10 @@ export class WorkspacePage {
     const title = await this.quickInputTitle.textContent();
     const item = this.quickInputList.locator('div.monaco-icon-label-container', { hasText: label });
     await item.click();
-    // VS Code reuses the textbox across steps. Wait until it belongs to the next step.
-    await expect(this.quickInputTitle).not.toHaveText(title ?? '');
+    // The final step hides the picker but can retain its title in the DOM.
+    await expect
+      .poll(async () => !(await this.quickInputTitle.isVisible()) || (await this.quickInputTitle.textContent()) !== title)
+      .toBe(true);
     await expect(item).toBeHidden();
   }
 

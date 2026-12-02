@@ -166,13 +166,19 @@ export class FileExplorer extends ExplorerView {
     dialogName: string,
     namespace: string,
     kind: 'Html Dialog (JSF)' | 'Offline Dialog (JSF)' | 'Dialog Form',
-    defaultNamespaceExpected: string = 'prebuiltProject'
+    defaultNamespaceExpected: string = 'prebuiltProject',
+    expectNamespaceError = false
   ) {
     await this.selectNode('config');
     await this.wsPage.executeCommand('Axon Ivy: New ' + kind);
     await this.wsPage.selectWizardItem('prebuiltProject');
     await this.wsPage.provideUserInput(dialogName, 'Choose namespace');
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
+    if (expectNamespaceError) {
+      await this.wsPage.provideUserInput(namespace);
+      await expect(this.wsPage.quickInputMessage).toBeVisible();
+      return;
+    }
     await this.wsPage.provideUserInput(namespace, kind === 'Html Dialog (JSF)' ? 'Choose layout' : undefined);
     if (kind === 'Html Dialog (JSF)') {
       await this.wsPage.provideUserInput(undefined, 'Choose template');

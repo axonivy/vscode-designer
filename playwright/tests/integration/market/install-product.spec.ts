@@ -108,7 +108,8 @@ test('Install local product.json with dynamic version', async ({ wsPage, tmpWork
   await explorer.selectNode('resources');
   await explorer.selectNode('product-dynamic.json');
   await explorer.installLocalProduct(path.join(tmpWorkspace!.tmpWorkspacePath, 'resources', 'product-dynamic.json'));
-  await wsPage.selectWizardItem('14.0.0-SNAPSHOT');
+  await expect(wsPage.quickInputTitle).toContainText('Resolve dynamic ${version} in product.json');
+  await wsPage.provideUserInput('14.0.0-SNAPSHOT', 'Choose Projects and Dependencies to install');
 
   const projects = wsPage.quickInputList;
   await expect(projects).toBeVisible();

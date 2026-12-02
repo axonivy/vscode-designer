@@ -113,7 +113,8 @@ test.describe('Test Project already exists', () => {
     await wsPage.hasReadyStatusMessage();
     const projectName = 'ivy-project-1';
     await wsPage.executeCommand('Axon Ivy: New Test Project');
-    await wsPage.provideUserInput(projectName);
+    await wsPage.selectWizardItem(projectName);
+    await expect(wsPage.quickInputTitle).toContainText('Choose test project name');
     await wsPage.provideUserInput(projectName);
     await expect(wsPage.quickInputMessage).toBeVisible();
     await expect(wsPage.quickInputMessage).toHaveText('A test project with this name already exists in the workspace or as a Maven dependency.');

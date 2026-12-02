@@ -101,9 +101,9 @@ test.describe('Multi root workspace', () => {
 
     const errorToast = wsPage.toasts.filter({ hasText: new RegExp('Axon Ivy Import Error -') });
     await expect(errorToast).toHaveCount(1);
-    await expect(wsPage.toasts).toContainText(`resolves to project name "${iarProjectName}"`);
-    await expect(wsPage.toasts).toContainText(`Axon Ivy Project with name "${iarProjectName}" already exists in the workspace.`);
-    await expect(wsPage.toasts).toContainText(`Please either rename the import file ${iarFileName} or delete/rename the existing project.`);
+    await expect(errorToast).toContainText(`resolves to project name "${iarProjectName}"`);
+    await expect(errorToast).toContainText(`Axon Ivy Project with name "${iarProjectName}" already exists in the workspace.`);
+    await expect(errorToast).toContainText(`Please either rename the import file ${iarFileName} or delete/rename the existing project.`);
   });
 
   test('Import existing folder into multi-root workspace error', async ({ wsPage, tmpWorkspace }) => {
@@ -118,8 +118,8 @@ test.describe('Multi root workspace', () => {
 
     const errorToast = wsPage.toasts.filter({ hasText: new RegExp('Axon Ivy Import Error -') });
     await expect(errorToast).toHaveCount(1);
-    await expect(wsPage.toasts).toContainText('Import target folder after project name resolution is');
-    await expect(wsPage.toasts).toContainText('which already exists in your workspace.');
-    await expect(wsPage.toasts).toContainText(`Please either rename the import file ${iarFileName} or delete/rename the existing folder.`);
+    await expect(errorToast).toContainText('Import target folder after project name resolution is');
+    await expect(errorToast).toContainText('which already exists in your workspace.');
+    await expect(errorToast).toContainText(`Please either rename the import file ${iarFileName} or delete/rename the existing folder.`);
   });
 });
