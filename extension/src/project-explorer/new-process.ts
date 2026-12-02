@@ -16,7 +16,7 @@ import {
   type MSStateBase,
   type ProjectSelection
 } from './utils/multi-step-input';
-import { validateNamespace, validateProjectArtifactName, type ResourceDirectoryTarget } from './utils/util';
+import { validateDotSeparatedName, validateProjectArtifactName, type ResourceDirectoryTarget } from './utils/util';
 
 export type ProcessKind = 'Business Process' | 'Callable Sub Process' | 'Web Service Process' | '';
 
@@ -29,7 +29,7 @@ interface NewProcessState extends MSStateBase {
 
 export const addNewProcess = async (selectionContext: AddCommandSelectionContext, kind: ProcessKind = 'Business Process', pid?: string) => {
   const validateFinal = async (typedProcessNamespace: string): Promise<string | undefined> => {
-    return validateNamespace(typedProcessNamespace) ?? (await validateNotExisting(typedProcessNamespace));
+    return validateDotSeparatedName(typedProcessNamespace) ?? (await validateNotExisting(typedProcessNamespace));
   };
 
   const validateNotExisting = async (typedProcessNamespace: string): Promise<string | undefined> => {
@@ -69,7 +69,7 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
           };
         })
       });
-      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateNamespace);
+      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateDotSeparatedName);
     }
   };
 

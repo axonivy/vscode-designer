@@ -14,7 +14,7 @@ import {
   type ProjectSelection,
   resolveAddCommandSelectionContext
 } from './utils/multi-step-input';
-import { type ResourceDirectoryTarget, validateNamespace, validateProjectArtifactName } from './utils/util';
+import { type ResourceDirectoryTarget, validateDotSeparatedName, validateProjectArtifactName } from './utils/util';
 
 interface NewCaseMapState extends MSStateBase {
   project?: ProjectSelection;
@@ -25,7 +25,7 @@ interface NewCaseMapState extends MSStateBase {
 
 export const addNewCaseMap = async (selectionContext: AddCommandSelectionContext) => {
   const validateFinal = async (typedNamespace: string): Promise<string | undefined> => {
-    return validateNamespace(typedNamespace) ?? (await validateNotExisting(typedNamespace));
+    return validateDotSeparatedName(typedNamespace) ?? (await validateNotExisting(typedNamespace));
   };
 
   const validateNotExisting = async (typedNamespace: string): Promise<string | undefined> => {
@@ -65,7 +65,7 @@ export const addNewCaseMap = async (selectionContext: AddCommandSelectionContext
           };
         })
       });
-      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateNamespace);
+      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateDotSeparatedName);
     }
   };
 
