@@ -8,7 +8,7 @@ import { WelcomePage } from '~/page-objects/welcome-page';
 test('Install product without maven-dependency from Market website', async ({ wsPage }) => {
   const explorer = new FileExplorer(wsPage);
   await explorer.installProduct('connectivity-demo');
-  await wsPage.provideUserInput('14.0.0');
+  await wsPage.selectWizardItem('14.0.0');
   const header = wsPage.page.locator('div.quick-input-header');
   const checkbox = header.getByRole('checkbox', { name: 'Toggle all checkboxes' });
   await checkbox.check();
@@ -32,13 +32,13 @@ test('Install up-to-date product with maven-dependency from Market website', asy
 
   const explorer = new FileExplorer(wsPage);
   await explorer.installProduct('excel-connector');
-  await wsPage.provideUserInput(version);
+  await wsPage.selectWizardItem(version);
   const header = wsPage.page.locator('div.quick-input-header');
   const checkbox = header.getByRole('checkbox', { name: 'Toggle all checkboxes' });
   await checkbox.check();
   await wsPage.provideUserInput();
   await expect(wsPage.quickInputBox).toBeVisible();
-  await wsPage.provideUserInput(prebuiltProjectName);
+  await wsPage.selectWizardItem(prebuiltProjectName);
   await output.expectLogEntry('Success - Deploying IAR dependencies');
   await output.expectLogEntry('Success - Invalidating class loader');
 
@@ -66,14 +66,14 @@ test('Install up-to-date product with maven-dependency from Market website', asy
 test('Install product with conflicting project folder', async ({ wsPage }) => {
   const explorer = new FileExplorer(wsPage);
   await explorer.installProduct('connectivity-demo');
-  await wsPage.provideUserInput('14.0.0');
+  await wsPage.selectWizardItem('14.0.0');
   const header = wsPage.page.locator('div.quick-input-header');
   const checkbox = header.getByRole('checkbox', { name: 'Toggle all checkboxes' });
   await checkbox.check();
   await wsPage.provideUserInput();
   await wsPage.hasReadyStatusMessage();
   await explorer.installProduct('connectivity-demo');
-  await wsPage.provideUserInput('14.0.0');
+  await wsPage.selectWizardItem('14.0.0');
   const title = wsPage.page.locator('div.quick-input-title');
   await expect(title).toHaveText(/The following projects cannot be installed because a project folder with the same name already exists/);
 });
@@ -108,7 +108,7 @@ test('Install local product.json with dynamic version', async ({ wsPage, tmpWork
   await explorer.selectNode('resources');
   await explorer.selectNode('product-dynamic.json');
   await explorer.installLocalProduct(path.join(tmpWorkspace!.tmpWorkspacePath, 'resources', 'product-dynamic.json'));
-  await wsPage.provideUserInput('14.0.0-SNAPSHOT');
+  await wsPage.selectWizardItem('14.0.0-SNAPSHOT');
 
   const projects = wsPage.quickInputList;
   await expect(projects).toBeVisible();

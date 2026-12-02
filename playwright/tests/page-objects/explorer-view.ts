@@ -145,8 +145,8 @@ export class FileExplorer extends ExplorerView {
     }
     await this.selectNode('config');
     await this.wsPage.executeCommand('Axon Ivy: New ' + kind);
-    await this.wsPage.provideUserInput('prebuiltProject');
-    await this.wsPage.provideUserInput(processName);
+    await this.wsPage.selectWizardItem('prebuiltProject');
+    await this.wsPage.provideUserInput(processName, 'Choose namespace');
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
     await this.wsPage.provideUserInput(namespace);
   }
@@ -158,7 +158,8 @@ export class FileExplorer extends ExplorerView {
 
   async installProduct(productId: string) {
     await this.wsPage.executeCommand('Axon Ivy: Install Market Product');
-    await this.wsPage.provideUserInput(productId);
+    await expect(this.wsPage.quickInputTitle).toContainText('Choose available Market Product');
+    await this.wsPage.selectWizardItem(productId);
   }
 
   async addUserDialog(
@@ -169,12 +170,12 @@ export class FileExplorer extends ExplorerView {
   ) {
     await this.selectNode('config');
     await this.wsPage.executeCommand('Axon Ivy: New ' + kind);
-    await this.wsPage.provideUserInput('prebuiltProject');
-    await this.wsPage.provideUserInput(dialogName);
+    await this.wsPage.selectWizardItem('prebuiltProject');
+    await this.wsPage.provideUserInput(dialogName, 'Choose namespace');
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
-    await this.wsPage.provideUserInput(namespace);
+    await this.wsPage.provideUserInput(namespace, kind === 'Html Dialog (JSF)' ? 'Choose layout' : undefined);
     if (kind === 'Html Dialog (JSF)') {
-      await this.wsPage.provideUserInput();
+      await this.wsPage.provideUserInput(undefined, 'Choose template');
       await this.wsPage.provideUserInput();
     }
   }
@@ -182,8 +183,8 @@ export class FileExplorer extends ExplorerView {
   async addDataClass(dataClass: string, namespace: string, defaultNamespaceExpected: string = 'prebuiltProject') {
     await this.selectNode('config');
     await this.wsPage.executeCommand('Axon Ivy: New Data Class');
-    await this.wsPage.provideUserInput('prebuiltProject');
-    await this.wsPage.provideUserInput(dataClass);
+    await this.wsPage.selectWizardItem('prebuiltProject');
+    await this.wsPage.provideUserInput(dataClass, 'Choose namespace');
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
     await this.wsPage.provideUserInput(namespace);
   }
@@ -191,8 +192,8 @@ export class FileExplorer extends ExplorerView {
   async addEntityClass(entityClass: string, namespace: string, defaultNamespaceExpected: string = 'prebuiltProject') {
     await this.selectNode('config');
     await this.wsPage.executeCommand('Axon Ivy: New Entity Class');
-    await this.wsPage.provideUserInput('prebuiltProject');
-    await this.wsPage.provideUserInput(entityClass);
+    await this.wsPage.selectWizardItem('prebuiltProject');
+    await this.wsPage.provideUserInput(entityClass, 'Choose namespace');
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
     await this.wsPage.provideUserInput(namespace);
   }

@@ -31,14 +31,18 @@ export class WorkspacePage {
     await expect(textBox).toHaveValue(input);
   }
 
-  async provideUserInput(input?: string) {
+  async provideUserInput(input?: string, nextStep?: string) {
     if (input !== undefined) {
       await this.fillUserInput(input);
       await this.quickInputBox.getByRole('textbox').press('Enter');
-      return;
+    } else {
+      await this.quickInputBox.click();
+      await this.quickInputBox.press('Enter');
     }
-    await this.quickInputBox.click();
-    await this.quickInputBox.press('Enter');
+    if (nextStep) {
+      await expect(this.quickInputTitle).toContainText(nextStep);
+      await expect(this.quickInputBox.getByRole('textbox')).toBeEditable();
+    }
   }
 
   async selectFolderFromQuickPick(folderPath: string) {
@@ -54,8 +58,18 @@ export class WorkspacePage {
   }
 
   async selectItemFromQuickPick(label: string) {
-    const item = this.page.locator('div.quick-input-list').locator('div.monaco-icon-label-container', { hasText: label });
+    const item = this.quickInputList.locator('div.monaco-icon-label-container', { hasText: label });
     await item.click({ delay: 100 });
+    await expect(item).toBeHidden();
+  }
+
+  async selectWizardItem(label: string) {
+    await this.fillUserInput(label);
+    const title = await this.quickInputTitle.textContent();
+    const item = this.quickInputList.locator('div.monaco-icon-label-container', { hasText: label });
+    await item.click();
+    // VS Code reuses the textbox across steps. Wait until it belongs to the next step.
+    await expect(this.quickInputTitle).not.toHaveText(title ?? '');
     await expect(item).toBeHidden();
   }
 

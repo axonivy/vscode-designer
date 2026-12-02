@@ -14,10 +14,10 @@ test.describe('Add Test Project', () => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
-    await wsPage.provideUserInput('ivy-project-1');
-    await wsPage.provideUserInput();
-    await wsPage.provideUserInput('test.ivy.project');
-    await wsPage.provideUserInput();
+    await wsPage.selectWizardItem('ivy-project-1');
+    await wsPage.provideUserInput(undefined, 'Choose a Group ID');
+    await wsPage.provideUserInput('test.ivy.project', 'Choose an Artifact ID');
+    await wsPage.provideUserInput(undefined, 'Choose test types');
     const ivyTestOption = wsPage.quickInputList.getByText('IvyTest', { exact: true });
     const processTestOption = wsPage.quickInputList.getByText('IvyProcessTest', { exact: true });
     const webITOption = wsPage.quickInputList.getByText('IvyWebTest', { exact: true });
@@ -38,10 +38,10 @@ test.describe('Add Test Project', () => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
-    await wsPage.provideUserInput('ivy-project-1');
-    await wsPage.provideUserInput();
-    await wsPage.provideUserInput('test.ivy.project');
-    await wsPage.provideUserInput('test.ivy.project.1');
+    await wsPage.selectWizardItem('ivy-project-1');
+    await wsPage.provideUserInput(undefined, 'Choose a Group ID');
+    await wsPage.provideUserInput('test.ivy.project', 'Choose an Artifact ID');
+    await wsPage.provideUserInput('test.ivy.project.1', 'Choose test types');
     const ivyTestOption = wsPage.quickInputList.getByText('IvyTest', { exact: true });
     await ivyTestOption.click();
     await wsPage.quickInputBox.press('Enter', { delay: 100 });
@@ -60,10 +60,10 @@ test.describe('Add Test Project', () => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
-    await wsPage.provideUserInput('ivy-project-1');
-    await wsPage.provideUserInput();
-    await wsPage.provideUserInput('test.ivy.project');
-    await wsPage.provideUserInput('test.ivy.project.1');
+    await wsPage.selectWizardItem('ivy-project-1');
+    await wsPage.provideUserInput(undefined, 'Choose a Group ID');
+    await wsPage.provideUserInput('test.ivy.project', 'Choose an Artifact ID');
+    await wsPage.provideUserInput('test.ivy.project.1', 'Choose test types');
     const processTestOption = wsPage.quickInputList.getByText('IvyProcessTest', { exact: true });
     await processTestOption.click();
     await wsPage.quickInputBox.press('Enter', { delay: 100 });
@@ -87,10 +87,10 @@ test.describe('IvyWebTest Test Project', () => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
-    await wsPage.provideUserInput('ivy-project-1');
-    await wsPage.provideUserInput();
-    await wsPage.provideUserInput('test.ivy.project');
-    await wsPage.provideUserInput('test.ivy.project.1');
+    await wsPage.selectWizardItem('ivy-project-1');
+    await wsPage.provideUserInput(undefined, 'Choose a Group ID');
+    await wsPage.provideUserInput('test.ivy.project', 'Choose an Artifact ID');
+    await wsPage.provideUserInput('test.ivy.project.1', 'Choose test types');
     const webITOption = wsPage.quickInputList.getByText('IvyWebTest', { exact: true });
     await webITOption.click();
     await wsPage.quickInputBox.press('Enter', { delay: 100 });
