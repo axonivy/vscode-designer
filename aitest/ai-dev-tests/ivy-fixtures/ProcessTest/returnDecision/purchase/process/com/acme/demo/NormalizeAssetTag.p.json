@@ -1,0 +1,44 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2365C073D7DF33",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "com.acme.demo.NormalizeAssetTagData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "normalize(String)",
+      "config" : {
+        "signature" : "normalize",
+        "input" : {
+          "params" : [
+            { "name" : "assetTag", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "out.assetTag" : "param.assetTag"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "normalizedTag", "type" : "String", "desc" : "" }
+          ],
+          "map" : {
+            "result.normalizedTag" : "in.assetTag.strip().toUpperCase(java.util.Locale.ROOT)"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    } ]
+}

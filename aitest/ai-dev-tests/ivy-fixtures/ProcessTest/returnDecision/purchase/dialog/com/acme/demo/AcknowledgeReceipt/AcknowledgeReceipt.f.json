@@ -1,0 +1,31 @@
+{
+  "components": [
+    {
+      "cid": "text1",
+      "type": "Text",
+      "config": {
+        "content": "Acknowledge device receipt"
+      }
+    },
+    {
+      "cid": "layout2",
+      "type": "Layout",
+      "config": {
+        "type": "FLEX",
+        "justifyContent": "END",
+        "components": [
+          {
+            "cid": "button3",
+            "type": "Button",
+            "config": {
+              "type": "SUBMIT",
+              "name": "Confirm",
+              "action": "#{logic.close}",
+              "icon": "ti ti-check"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
