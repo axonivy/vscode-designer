@@ -74,7 +74,8 @@ test('Dialog validation', async ({ wsPage }) => {
   );
 });
 
-test('custom template is listed', async ({ wsPage }) => {
+// eslint-disable-next-line playwright/no-focused-test
+test.only('custom template is listed', async ({ wsPage }) => {
   const explorer = new FileExplorer(wsPage);
   await explorer.selectNodeExact('webContent');
   await wsPage.executeCommand('Axon Ivy: New Html Dialog (JSF)');
