@@ -75,5 +75,5 @@ test('Process validation', async ({ wsPage }) => {
   await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await expect(wsPage.quickInputMessage).toBeVisible();
-  await expect(wsPage.quickInputMessage).toHaveText('A process with this name and namespace already exists in this project.');
+  await expect(wsPage.toasts.first()).toContainText(`A process with name '${processName}' and namespace 'parent1.parent2' already exists in project prebuiltProject`);
 });
