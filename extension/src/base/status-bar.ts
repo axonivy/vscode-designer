@@ -153,6 +153,8 @@ export class StatusBar {
   private static instance: StatusBar | undefined;
 
   private statusBarItem: StatusBarItem;
+  private workspaceValidationStatus: OverrideStatusBar | undefined;
+  private readonly activeProgressStatuses = new Map<symbol, OverrideStatusBar>();
   private temporaryTimeout: ReturnType<typeof setTimeout> | undefined;
   private refreshVersion = 0;
   private listenersSubscribed = false;
@@ -175,6 +177,14 @@ export class StatusBar {
 
   public static overrideStatusBar(opt: OverrideStatusBar) {
     StatusBar.getInstance().overrideStatusBar(opt);
+  }
+
+  public static showWorkspaceValidationProgress(text: string) {
+    StatusBar.getInstance().showWorkspaceValidationProgress(text);
+  }
+
+  public static clearWorkspaceValidationProgress() {
+    StatusBar.getInstance().workspaceValidationStatus = undefined;
   }
 
   public static refreshStatusBar() {
@@ -210,6 +220,13 @@ export class StatusBar {
   }
 
   private async refreshStatusBar() {
+    const activeProgressStatus = this.currentProgressStatus();
+    const activeStatus = activeProgressStatus ?? this.workspaceValidationStatus;
+    if (activeStatus) {
+      this.renderOverrideStatusBar(activeStatus);
+      return;
+    }
+
     ++this.refreshVersion;
     clearTimeout(this.temporaryTimeout);
     this.temporaryTimeout = undefined;
@@ -365,6 +382,23 @@ export class StatusBar {
   }
 
   private overrideStatusBar(opt: OverrideStatusBar) {
+    this.renderOverrideStatusBar(this.currentProgressStatus() ?? opt);
+  }
+
+  private showWorkspaceValidationProgress(text: string) {
+    this.workspaceValidationStatus = {
+      text,
+      tooltip: newMarkdownString(text),
+      icon: '$(loading~spin)'
+    };
+    this.renderOverrideStatusBar(this.currentProgressStatus() ?? this.workspaceValidationStatus);
+  }
+
+  private currentProgressStatus() {
+    return [...this.activeProgressStatuses.values()].at(-1);
+  }
+
+  private renderOverrideStatusBar(opt: OverrideStatusBar) {
     const item = this.statusBarItem;
     const isError = opt.isError ?? false;
     const isClickable = opt.isClickable ?? true;
@@ -412,38 +446,51 @@ export class StatusBar {
     const currentTooltip = this.statusBarItem.tooltip;
     const previousTooltip = currentTooltip instanceof MarkdownString ? currentTooltip : newMarkdownString('');
 
-    this.overrideStatusBar({
+    const progressId = Symbol('statusBarProgress');
+    const progressStatus = {
       text: textDuring,
       tooltip: tooltip,
       icon: '$(loading~spin)',
       isClickable: false
-    });
+    } satisfies OverrideStatusBar;
+    this.activeProgressStatuses.set(progressId, progressStatus);
+    this.overrideStatusBar(progressStatus);
 
     try {
       const result = await action();
       extensionLogOutputChannel.info(textSuccess);
-      this.overrideStatusBar({
-        text: textSuccess,
-        tooltip: previousTooltip.appendMarkdown(
-          `\n\n${DEFAULT_TOOLTIP_DIVIDER}\n\n**${l10n.t('Success last operation: {0}', textDuring)}**`
-        ),
-        icon: '$(check)',
-        resetAfterMs: successMsgDuration
-      });
+      this.activeProgressStatuses.delete(progressId);
+      if (this.currentProgressStatus() || this.workspaceValidationStatus) {
+        await this.refreshStatusBar();
+      } else {
+        this.overrideStatusBar({
+          text: textSuccess,
+          tooltip: previousTooltip.appendMarkdown(
+            `\n\n${DEFAULT_TOOLTIP_DIVIDER}\n\n**${l10n.t('Success last operation: {0}', textDuring)}**`
+          ),
+          icon: '$(check)',
+          resetAfterMs: successMsgDuration
+        });
+      }
       return result;
     } catch (error) {
+      this.activeProgressStatuses.delete(progressId);
       const errorString = error instanceof Error ? error.message : String(error);
       const linksString = this.buildLogLinks();
       const previousTooltipError = newMarkdownString(previousTooltip.value);
       previousTooltipError.appendMarkdown(`\n\n${DEFAULT_TOOLTIP_DIVIDER}\n\n**${l10n.t('Error last operation: {0}', textDuring)}**`);
       previousTooltipError.appendText(`\n\n${errorString}\n\n`);
       previousTooltipError.appendMarkdown(`\n\n${linksString}`);
-      this.overrideStatusBar({
-        text: textError,
-        tooltip: previousTooltipError,
-        icon: '$(error)',
-        isError: true
-      });
+      if (this.currentProgressStatus() || this.workspaceValidationStatus) {
+        await this.refreshStatusBar();
+      } else {
+        this.overrideStatusBar({
+          text: textError,
+          tooltip: previousTooltipError,
+          icon: '$(error)',
+          isError: true
+        });
+      }
       logErrorMessageWithActions(`${textError} - ${errorString}`, {
         [l10n.t('Open Runtime Log')]: () => showRuntimeLog(),
         [l10n.t('Open Extension Log')]: () => showExtensionLog(),
