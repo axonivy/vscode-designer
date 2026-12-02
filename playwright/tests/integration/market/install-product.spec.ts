@@ -20,6 +20,7 @@ test('Install product without maven-dependency from Market website', async ({ ws
 });
 
 test('Install up-to-date product with maven-dependency from Market website', async ({ wsPage, tmpWorkspace }) => {
+  const version = '14.0.0';
   const prebuiltProjectName = path.basename(tmpWorkspace!.tmpWorkspacePath);
 
   await wsPage.activateExpensiveJavaStandardMode({ waitForReady: false });
@@ -31,7 +32,7 @@ test('Install up-to-date product with maven-dependency from Market website', asy
 
   const explorer = new FileExplorer(wsPage);
   await explorer.installProduct('excel-connector');
-  await wsPage.provideUserInput('14.0.0-SNAPSHOT');
+  await wsPage.provideUserInput(version);
   const header = wsPage.page.locator('div.quick-input-header');
   const checkbox = header.getByRole('checkbox', { name: 'Toggle all checkboxes' });
   await checkbox.check();
@@ -55,7 +56,7 @@ test('Install up-to-date product with maven-dependency from Market website', asy
   const iarProject = projectExplorer.view.getByRole('treeitem').filter({ has: wsPage.page.getByText('excel-connector', { exact: true }) });
   await projectExplorer.expandNodeExact('excel-connector');
   await expect(iarProject.locator('.codicon-lock')).toBeVisible();
-  await expect(iarProject).toContainText('14.0.0-SNAPSHOT');
+  await expect(iarProject).toContainText(version);
 
   await projectExplorer.expandNodeExact('excel-connector');
   await projectExplorer.hasNodeExact('config');
