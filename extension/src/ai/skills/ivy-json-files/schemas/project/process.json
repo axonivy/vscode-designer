@@ -31,41 +31,7 @@
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
-        "config": {
-          "anyOf": [
-            { "$ref": "#/$defs/ElementTaskEndPage" },
-            { "$ref": "#/$defs/ElementErrorEnd" },
-            { "$ref": "#/$defs/ElementTaskSwitchGateway" },
-            { "$ref": "#/$defs/ElementErrorBoundaryEvent" },
-            { "$ref": "#/$defs/ElementSubProcessCall" },
-            { "$ref": "#/$defs/ElementHtmlDialogEventStart" },
-            { "$ref": "#/$defs/ElementProgramStart" },
-            { "$ref": "#/$defs/ElementDatabase" },
-            { "$ref": "#/$defs/ElementWebServiceCall" },
-            { "$ref": "#/$defs/ElementCallSubStart" },
-            { "$ref": "#/$defs/ElementDialogCall" },
-            { "$ref": "#/$defs/ElementTriggerCall" },
-            { "$ref": "#/$defs/ElementErrorStartEvent" },
-            { "$ref": "#/$defs/ElementScript" },
-            { "$ref": "#/$defs/ElementRequestStart" },
-            { "$ref": "#/$defs/ElementAlternative" },
-            { "$ref": "#/$defs/ElementWebserviceStart" },
-            { "$ref": "#/$defs/ElementUserTask" },
-            { "$ref": "#/$defs/ElementJoin" },
-            { "$ref": "#/$defs/ElementProgramInterface" },
-            { "$ref": "#/$defs/ElementSignalBoundaryEvent" },
-            { "$ref": "#/$defs/ElementEMail" },
-            { "$ref": "#/$defs/ElementTaskSwitchEvent" },
-            { "$ref": "#/$defs/ElementHtmlDialogMethodStart" },
-            { "$ref": "#/$defs/ElementWaitEvent" },
-            { "$ref": "#/$defs/ElementHtmlDialogStart" },
-            { "$ref": "#/$defs/ElementRestClientCall" },
-            { "$ref": "#/$defs/ElementSplit" },
-            { "$ref": "#/$defs/ElementSignalStartEvent" },
-            { "$ref": "#/$defs/ProcessConfig" },
-            { "$ref": "#/$defs/WebserviceProcessConfig" }
-          ]
-        },
+        "config": { "type": "object" },
         "elements": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
         "boundaries": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
         "docs": { "$ref": "#/$defs/Map(String,String)" },
@@ -75,6 +41,71 @@
         "parentConnector": { "type": "string" },
         "connect": { "type": "array", "items": { "$ref": "#/$defs/Connector" } }
       },
+      "oneOf": [
+        { "properties": { "type": { "const": "Alternative" }, "config": { "$ref": "#/$defs/ElementAlternative" } } },
+        { "properties": { "type": { "const": "CallSubStart" }, "config": { "$ref": "#/$defs/ElementCallSubStart" } } },
+        {
+          "properties": {
+            "type": { "enum": ["CallableSubProcess", "HtmlDialogProcess", "Process"] },
+            "config": { "$ref": "#/$defs/ProcessConfig" }
+          }
+        },
+        { "properties": { "type": { "const": "Database" }, "config": { "$ref": "#/$defs/ElementDatabase" } } },
+        { "properties": { "type": { "const": "DialogCall" }, "config": { "$ref": "#/$defs/ElementDialogCall" } } },
+        { "properties": { "type": { "const": "EMail" }, "config": { "$ref": "#/$defs/ElementEMail" } } },
+        { "properties": { "type": { "const": "ErrorBoundaryEvent" }, "config": { "$ref": "#/$defs/ElementErrorBoundaryEvent" } } },
+        { "properties": { "type": { "const": "ErrorEnd" }, "config": { "$ref": "#/$defs/ElementErrorEnd" } } },
+        { "properties": { "type": { "const": "ErrorStartEvent" }, "config": { "$ref": "#/$defs/ElementErrorStartEvent" } } },
+        { "properties": { "type": { "const": "HtmlDialogEventStart" }, "config": { "$ref": "#/$defs/ElementHtmlDialogEventStart" } } },
+        { "properties": { "type": { "const": "HtmlDialogMethodStart" }, "config": { "$ref": "#/$defs/ElementHtmlDialogMethodStart" } } },
+        { "properties": { "type": { "const": "HtmlDialogStart" }, "config": { "$ref": "#/$defs/ElementHtmlDialogStart" } } },
+        { "properties": { "type": { "const": "Join" }, "config": { "$ref": "#/$defs/ElementJoin" } } },
+        { "properties": { "type": { "const": "ProgramInterface" }, "config": { "$ref": "#/$defs/ElementProgramInterface" } } },
+        { "properties": { "type": { "const": "ProgramStart" }, "config": { "$ref": "#/$defs/ElementProgramStart" } } },
+        { "properties": { "type": { "const": "RequestStart" }, "config": { "$ref": "#/$defs/ElementRequestStart" } } },
+        { "properties": { "type": { "const": "RestClientCall" }, "config": { "$ref": "#/$defs/ElementRestClientCall" } } },
+        { "properties": { "type": { "const": "Script" }, "config": { "$ref": "#/$defs/ElementScript" } } },
+        { "properties": { "type": { "const": "SignalBoundaryEvent" }, "config": { "$ref": "#/$defs/ElementSignalBoundaryEvent" } } },
+        { "properties": { "type": { "const": "SignalStartEvent" }, "config": { "$ref": "#/$defs/ElementSignalStartEvent" } } },
+        { "properties": { "type": { "const": "Split" }, "config": { "$ref": "#/$defs/ElementSplit" } } },
+        { "properties": { "type": { "const": "SubProcessCall" }, "config": { "$ref": "#/$defs/ElementSubProcessCall" } } },
+        { "properties": { "type": { "const": "TaskEndPage" }, "config": { "$ref": "#/$defs/ElementTaskEndPage" } } },
+        { "properties": { "type": { "const": "TaskSwitchEvent" }, "config": { "$ref": "#/$defs/ElementTaskSwitchEvent" } } },
+        { "properties": { "type": { "const": "TaskSwitchGateway" }, "config": { "$ref": "#/$defs/ElementTaskSwitchGateway" } } },
+        { "properties": { "type": { "const": "TriggerCall" }, "config": { "$ref": "#/$defs/ElementTriggerCall" } } },
+        { "properties": { "type": { "const": "UserTask" }, "config": { "$ref": "#/$defs/ElementUserTask" } } },
+        { "properties": { "type": { "const": "WaitEvent" }, "config": { "$ref": "#/$defs/ElementWaitEvent" } } },
+        { "properties": { "type": { "const": "WebServiceCall" }, "config": { "$ref": "#/$defs/ElementWebServiceCall" } } },
+        { "properties": { "type": { "const": "WebserviceProcess" }, "config": { "$ref": "#/$defs/WebserviceProcessConfig" } } },
+        { "properties": { "type": { "const": "WebserviceStart" }, "config": { "$ref": "#/$defs/ElementWebserviceStart" } } },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "CallSubEnd",
+                "EmbeddedEnd",
+                "EmbeddedProcess",
+                "EmbeddedStart",
+                "GenericActivity",
+                "GenericBpmnElement",
+                "HtmlDialogEnd",
+                "HtmlDialogExit",
+                "ManualBpmnElement",
+                "ProcessAnnotation",
+                "ReceiveBpmnElement",
+                "RuleBpmnElement",
+                "ScriptBpmnElement",
+                "SendBpmnElement",
+                "ServiceBpmnElement",
+                "TaskEnd",
+                "UserBpmnElement",
+                "WebserviceEnd"
+              ]
+            },
+            "config": { "maxProperties": 0 }
+          }
+        }
+      ],
       "required": ["id", "type", "visual"],
       "additionalProperties": false
     },
