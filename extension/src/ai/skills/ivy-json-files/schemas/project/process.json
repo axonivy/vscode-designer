@@ -33,7 +33,11 @@
         },
         "config": { "type": "object" },
         "elements": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
-        "boundaries": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
+        "boundaries": {
+          "type": "array",
+          "description": "Nest boundary events on the activity they handle. Put the failure path in the event's connect array and its targets alongside the activity. For REST errors, match the configured code in config.errorCode.",
+          "items": { "$ref": "#/$defs/ElementNode" }
+        },
         "docs": { "$ref": "#/$defs/Map(String,String)" },
         "tags": { "type": "array", "items": { "type": "string" } },
         "visual": { "$ref": "#/$defs/VisualNodeShape" },
@@ -122,11 +126,18 @@
         "condition": { "type": "string" },
         "id": { "$ref": "#/$defs/ElementId" },
         "label": { "$ref": "#/$defs/VisualConnectorLabel" },
-        "outVar": { "type": "string" },
+        "outVar": {
+          "type": "string",
+          "description": "Output variable on the source element."
+        },
         "to": { "type": "string" },
-        "var": { "type": "string" },
+        "var": {
+          "type": "string",
+          "description": "Input variable on the target element."
+        },
         "via": { "type": "array", "items": { "$ref": "#/$defs/VisualPoint" } }
       },
+      "examples": [{ "id": "f3", "to": "f2", "outVar": "out1", "var": "in1" }],
       "required": ["id", "to"],
       "additionalProperties": false
     },
@@ -136,7 +147,7 @@
     },
     "AlternativeConditions": {
       "type": "object",
-      "description": "Conditions map connector IDs to the logical statement that must be satisfied for that path to be taken",
+      "description": "Maps outgoing connector IDs to Boolean IvyScript expressions. The first true condition in map order wins. Put an unconditional true fallback last.",
       "additionalProperties": { "type": "string" }
     },
     "Cache": {
@@ -199,9 +210,12 @@
     },
     "DialogReference": {
       "type": "string",
-      "description": "The dialog and respective method start to invoke in the format '<dialog-namespace>.<dialog-name>:<start-method-signature>(<parameter-types>)'.",
-      "additionalProperties": false,
-      "examples": ["example.project.ExampleDialog:start(String,Number)"]
+      "description": "Use <namespace>.<dialog>:<method>(<parameter-types>) with input types in declaration order.",
+      "examples": [
+        "example.project.ExampleDialog:start(String,Number)",
+        "com.axonivy.EquipmentHandover:start(com.axonivy.EquipmentHandoverData)"
+      ],
+      "additionalProperties": false
     },
     "DialogStartGuid": {
       "type": "string",
@@ -239,6 +253,7 @@
     },
     "ElementDialogCall": {
       "type": "object",
+      "description": "Calls a User Dialog in the current task.",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -319,8 +334,11 @@
       "additionalProperties": false
     },
     "ElementHtmlDialogStart": {
+      "$ref": "#/$defs/HtmlDialogStartConfig",
+      "description": "Start method invoked by a DialogCall, UserTask, or Form Composite. Name the element <signature>(<simple parameter types>). Results are mapped at HtmlDialogExit."
+    },
+    "HtmlDialogStartConfig": {
       "type": "object",
-      "description": "Config of an HtmlDialogStart: a start method that a DialogCall, UserTask or Form Composite invokes. The element name is <signature>(<simple parameter types>).",
       "properties": {
         "result": {
           "$ref": "#/$defs/ScriptParameterizedMapCode",
@@ -341,24 +359,25 @@
             }
           ]
         },
-        "signature": {
-          "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-          "description": "Case-sensitive method name without parameter types.",
-          "examples": ["start"]
-        },
+        "signature": { "$ref": "#/$defs/MethodSignature" },
         "guid": { "$ref": "#/$defs/DialogStartGuid" }
       },
       "additionalProperties": false
     },
     "ElementId": {
       "type": "string",
-      "description": "Unique within the process; new elements and connectors take the next f<number>. Keep existing IDs.",
+      "description": "IDs are unique across the entire process file, including nested elements and connectors. Use the next f<number> for new IDs.",
       "examples": ["f3"]
     },
     "ElementJoin": {
       "type": "object",
-      "properties": { "output": { "$ref": "#/$defs/ScriptMapCode" } },
+      "properties": {
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Join has no default in variable. Set a distinct var on each incoming connector and use it to read that branch's data. Use one branch as the base record for out, then explicitly map fields from the other branches.",
+          "examples": [{ "map": { "out": "branchA", "out.countB": "branchB.countB" } }]
+        }
+      },
       "additionalProperties": false
     },
     "ElementProgramInterface": {
@@ -402,8 +421,10 @@
     },
     "ElementRestClientCall": {
       "type": "object",
+      "description": "Sends a REST request. In response.entity.map, result is the deserialized response body.",
       "properties": {
         "code": {
+          "description": "IvyScript code block",
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
@@ -422,26 +443,42 @@
       },
       "additionalProperties": false
     },
+    "SignalOutput": {
+      "$ref": "#/$defs/ScriptMapCode",
+      "description": "Receiver mappings and code expose signal as an ISignalEvent. Use signal.getSignalCode().raw() to read the code as a String. Use signal.getSignalData() to read the payload (Object, or null if none was sent). Cast it to the expected type when mapping it."
+    },
     "ElementSignalBoundaryEvent": {
       "type": "object",
+      "description": "Attach only to a User Task. Destroys the open task when a signal matches the pattern.",
       "properties": {
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "signalCode": { "type": "string" }
+        "output": { "$ref": "#/$defs/SignalOutput" },
+        "signalCode": {
+          "type": "string",
+          "description": "Signal pattern. IvyScript macros enclosed in <%= and %> are evaluated against the task's process data, for example equipment:loan:canceled:<%=in.loanId%>."
+        }
       },
       "additionalProperties": false
     },
     "ElementSignalStartEvent": {
       "type": "object",
       "properties": {
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "signalCode": { "type": "string" },
-        "attachToBusinessCase": { "type": "boolean" }
+        "output": { "$ref": "#/$defs/SignalOutput" },
+        "signalCode": {
+          "type": "string",
+          "description": "Signal Start matches a colon-separated prefix: equipment:loan:canceled also matches equipment:loan:canceled:L123. The emitter passes SignalCode.of(code) as the first argument to ivy.wf.signals().send()."
+        },
+        "attachToBusinessCase": { "type": "boolean", "default": true }
       },
       "additionalProperties": false
     },
     "ElementSplit": {
       "type": "object",
-      "properties": { "output": { "$ref": "#/$defs/ScriptMapCode" } },
+      "properties": {
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Set a distinct outVar on each outgoing connector, such as out1 and out2. Write each branch's data to its variable in the output map."
+        }
+      },
       "additionalProperties": false
     },
     "ElementSubProcessCall": {
@@ -461,6 +498,7 @@
     },
     "ElementTaskSwitchEvent": {
       "type": "object",
+      "description": "Like a Task Switch Gateway, but with one incoming and one outgoing connector.",
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
         "task": { "$ref": "#/$defs/WfTask" },
@@ -471,8 +509,12 @@
     },
     "ElementTaskSwitchGateway": {
       "type": "object",
+      "description": "Creates one parallel task per outgoing connector and waits for all incoming branches.",
       "properties": {
-        "output": { "$ref": "#/$defs/ScriptMapCode" },
+        "output": {
+          "$ref": "#/$defs/ScriptMapCode",
+          "description": "Read incoming process data using the numbered var on each connector (in1, in2, and so on), not a default in. Arbitrary aliases may validate but fail at runtime. Write to the single out, not Split-style out1 and out2. On a fork, set the incoming connector's var to in1 and map out from in1. Set each outgoing connector's condition to ivp==\"<task id>.ivp\" using config.tasks[].id, not the connector ID or task name. At a rejoin, map each branch result from its numbered input. Assign the continuation to SYSTEM if it should run without user action."
+        },
         "page": { "type": "string" },
         "case": { "$ref": "#/$defs/WfCase" },
         "tasks": { "type": "array", "items": { "$ref": "#/$defs/WfTask" } }
@@ -556,6 +598,7 @@
     },
     "ElementUserTask": {
       "type": "object",
+      "description": "Calls a User Dialog in a new task (Task Switch Event + User Dialog).",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -582,7 +625,7 @@
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
         "cache": { "$ref": "#/$defs/Cache" },
-        "clientId": { "type": "string" },
+        "clientId": { "type": "string", "description": "Client key under WebServiceClients in webservice-clients.yaml." },
         "operation": { "$ref": "#/$defs/SoapOperation" },
         "exceptionHandler": { "type": "string" },
         "properties": { "$ref": "#/$defs/ScriptMappings" }
@@ -709,6 +752,7 @@
       "type": "object",
       "properties": {
         "code": {
+          "description": "IvyScript code block",
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
@@ -720,21 +764,61 @@
     "RestResponse": {
       "type": "object",
       "properties": {
-        "clientError": { "type": "string" },
-        "entity": { "$ref": "#/$defs/RestPayloadMapping" },
-        "statusError": { "type": "string" }
+        "clientError": {
+          "type": "string",
+          "description": "Error code for connection failures or timeouts."
+        },
+        "entity": {
+          "$ref": "#/$defs/RestPayloadMapping",
+          "description": "Set type to the fully qualified response class."
+        },
+        "statusError": {
+          "type": "string",
+          "description": "Error code for non-2xx HTTP responses."
+        }
       },
       "additionalProperties": false
     },
     "RestTarget": {
       "type": "object",
       "properties": {
-        "clientId": { "type": "string" },
-        "headers": { "$ref": "#/$defs/ScriptMappings" },
+        "clientId": { "type": "string", "description": "Client key under RestClients in rest-clients.yaml." },
+        "headers": {
+          "type": "object",
+          "description": "HTTP header names, including custom names, mapped to IvyScript expressions. Quote literal values as IvyScript strings.",
+          "properties": {
+            "Accept": {
+              "type": "string",
+              "description": "IvyScript expression for the Accept header. The examples are suggestions, not a limit on allowed media types.",
+              "examples": [
+                "\"*\"",
+                "\"*/*\"",
+                "\"application/atom+xml\"",
+                "\"application/json\"",
+                "\"application/json-patch+json\"",
+                "\"application/merge-patch+json\"",
+                "\"application/octet-stream\"",
+                "\"application/svg+xml\"",
+                "\"application/x-www-form-urlencoded\"",
+                "\"application/xhtml+xml\"",
+                "\"application/xml\"",
+                "\"multipart/form-data\"",
+                "\"text/event-stream\"",
+                "\"text/html\"",
+                "\"text/plain\"",
+                "\"text/xml\""
+              ]
+            }
+          },
+          "additionalProperties": { "type": "string" }
+        },
         "path": { "type": "string" },
         "properties": { "$ref": "#/$defs/ScriptMappings" },
         "queryParams": { "$ref": "#/$defs/ScriptMappings" },
-        "templateParams": { "$ref": "#/$defs/ScriptMappings" }
+        "templateParams": {
+          "$ref": "#/$defs/ScriptMappings",
+          "description": "Map path placeholder names to IvyScript expressions evaluated against incoming process data (in)."
+        }
       },
       "additionalProperties": false
     },
@@ -768,7 +852,7 @@
       "type": "object",
       "properties": {
         "code": {
-          "description": "IvyScript statements, run after map. A string, or one string per line.",
+          "description": "IvyScript code block",
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
@@ -778,18 +862,19 @@
     },
     "ScriptMappings": {
       "type": "object",
-      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise start with \"out\": \"in\" and map only what changes. Mapped attributes must exist in the process data class.",
+      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise start with \"out\": \"in\" and map only what changes. Mapped attributes must exist in the process data class. To read a nullable Java field without auto-initializing it, use .#field.",
       "additionalProperties": { "type": "string" },
       "examples": [
         { "param.address": "in.address" },
-        { "out": "in", "out.address": "result.address" }
+        { "out": "in", "out.address": "result.address" },
+        { "out": "in", "out.expectedReturnDate": "in.#expectedReturnDate" }
       ]
     },
     "ScriptParameterizedMapCode": {
       "type": "object",
       "properties": {
         "code": {
-          "description": "IvyScript statements, run after map. A string, or one string per line.",
+          "description": "IvyScript code block",
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
@@ -807,32 +892,8 @@
           "description": "Parameter name, used as param.<name> or result.<name> in mappings and code."
         },
         "type": {
-          "type": "string",
-          "description": "List: List<type>",
-          "anyOf": [
-            {
-              "enum": [
-                "Boolean",
-                "Number",
-                "String",
-                "Binary",
-                "Date",
-                "DateTime",
-                "Duration",
-                "File",
-                "Record",
-                "Recordset",
-                "Time",
-                "Tree",
-                "Xml"
-              ],
-              "description": "Ivy Script data type"
-            },
-            {
-              "description": "Data class or Java type, fully qualified",
-              "examples": ["com.acme.Address", "java.lang.Integer"]
-            }
-          ]
+          "$ref": "./data-class.json#/$defs/DataClassFieldType",
+          "examples": ["String", "com.acme.Address", "java.lang.Integer", "List<com.acme.Address>"]
         }
       },
       "additionalProperties": false
@@ -1000,33 +1061,52 @@
         "error": { "type": "string" },
         "priority": { "$ref": "#/$defs/WfPriority" },
         "responsible": { "$ref": "#/$defs/WfResponsible" },
-        "timeout": { "type": "string" }
+        "timeout": {
+          "type": "string",
+          "description": "IvyScript expression returning a Duration until the task expires.",
+          "examples": ["new Duration(\"P2D\")", "'2D'"]
+        }
       },
       "additionalProperties": false
     },
     "WfFieldType": { "type": "string", "enum": ["STRING", "TEXT", "NUMBER", "TIMESTAMP"] },
-    "WfLevel": { "type": "string", "enum": ["EXCEPTION", "HIGH", "NORMAL", "LOW", "SCRIPT"] },
+    "WfLevel": { "type": "string", "default": "NORMAL", "enum": ["EXCEPTION", "HIGH", "NORMAL", "LOW", "SCRIPT"] },
     "WfNotification": {
       "type": "object",
-      "properties": { "suppress": { "type": "boolean" }, "template": { "type": "string" } },
+      "properties": { "suppress": { "type": "boolean", "default": false }, "template": { "type": "string" } },
       "additionalProperties": false
     },
     "WfPriority": {
       "type": "object",
-      "properties": { "level": { "$ref": "#/$defs/WfLevel" }, "script": { "type": "string" } },
+      "properties": {
+        "level": { "$ref": "#/$defs/WfLevel" },
+        "script": { "type": "string", "description": "Set only when level is SCRIPT." }
+      },
       "additionalProperties": false
     },
     "WfResponsible": {
       "type": "object",
       "properties": {
-        "roles": { "type": "array", "items": { "type": "string" } },
-        "script": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Set for ROLES. Omit for *_FROM_ATTRIBUTE types."
+        },
+        "script": {
+          "type": "string",
+          "description": "Set this IvyScript expression for *_FROM_ATTRIBUTE types. ROLE_FROM_ATTRIBUTE expects a String role ID, not a display name; USER_FROM_ATTRIBUTE expects a String username."
+        },
         "type": { "$ref": "#/$defs/WfResponsibleType" }
       },
+      "examples": [
+        { "type": "ROLE_FROM_ATTRIBUTE", "script": "in.approverRoleId" },
+        { "type": "USER_FROM_ATTRIBUTE", "script": "in.assigneeUsername" }
+      ],
       "additionalProperties": false
     },
     "WfResponsibleType": {
       "type": "string",
+      "default": "ROLES",
       "enum": [
         "ROLES",
         "ROLE_FROM_ATTRIBUTE",
@@ -1040,6 +1120,7 @@
       "properties": {
         "category": { "type": "string" },
         "code": {
+          "description": "IvyScript code block",
           "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
           "additionalProperties": false
         },
@@ -1064,7 +1145,7 @@
         "notification": { "$ref": "#/$defs/WfNotification" },
         "priority": { "$ref": "#/$defs/WfPriority" },
         "responsible": { "$ref": "#/$defs/WfResponsible" },
-        "skipTasklist": { "type": "boolean" }
+        "skipTasklist": { "type": "boolean", "default": false }
       },
       "additionalProperties": false
     },
