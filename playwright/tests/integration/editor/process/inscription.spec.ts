@@ -258,7 +258,7 @@ test('Monaco definition navigation in scripts and macros', async ({ wsPage }) =>
   const caseEditor = new TextEditor(wsPage, 'ICase.java');
   await caseEditor.tab.click();
   await caseEditor.close();
-  await editor.tab.click();
+  await returnToProcessEditor(editor);
   await inscriptionView.inputFieldFor('Name').focus();
   await replaceCode(editor, '<%= ivy.case.customFields() %>');
   await clickDefinition(editor, 'customFields', 'ICase.java');
@@ -299,7 +299,16 @@ async function expectDefinition(editor: ProcessEditor, target: string) {
   await editor.wsPage.isTabWithNameVisible(target);
   await editor.expectTabInactive();
   // Return to the same inscription for the next lookup.
+  await returnToProcessEditor(editor);
+}
+
+async function returnToProcessEditor(editor: ProcessEditor) {
   await editor.tab.click();
+  await editor.expectTabActive();
+  // Tab activation precedes the retained webview becoming visible again in the browser.
+  await editor.expectWebViewVisible();
+  await expect(editor.graph).toBeVisible();
+  await editor.inscriptionView().assertViewVisible();
 }
 
 async function goToDefinition(editor: ProcessEditor, word: string, target: string) {
