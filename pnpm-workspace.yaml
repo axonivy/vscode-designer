@@ -13,6 +13,9 @@ publicHoistPattern:
   - eslint
 registries:
   '@axonivy': 'https://npmjs-registry.ivyteam.ch/'
+# Exclude solid-js@1.9.20 per https://github.com/TanStack/query/pull/12643
+trustPolicyExclude:
+  - solid-js@1.9.20
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 43200 # minutes (30 days)
 allowBuilds:

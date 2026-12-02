@@ -30,3 +30,5 @@ mvn --batch-mode versions:set-property versions:commit -f build/openapi/pom.xml 
 if [ "$DRY_RUN" = false ]; then
   pnpm install --no-frozen-lockfile
 fi
+
+mvn --batch-mode versions:set-property versions:commit -f build/engineFetch/pom.xml -Dproperty=project.build.plugin.version -DnewVersion=${1} -DallowSnapshots=true

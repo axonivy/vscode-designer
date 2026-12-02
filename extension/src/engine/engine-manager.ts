@@ -50,11 +50,13 @@ import { engineDirFromGlobalState, engineReleaseTrain, switchEngineReleaseTrain,
 import { EngineRunner } from './engine-runner';
 import { ReleaseTrainValidator } from './release-train-validator';
 import { WebIdeWebSocketProvider } from './web-ide-ws/web-ide-websocket-provider';
+import { WorkspaceValidation } from './workspace-validation';
 
 export class IvyEngineManager {
   private static _instance: IvyEngineManager;
 
   private readonly engineRunner: EngineRunner;
+  private readonly workspaceValidation = new WorkspaceValidation();
   private ivyEngineApi?: IvyEngineApi;
   private started = false;
   private startPromise?: Promise<void>;
@@ -62,10 +64,12 @@ export class IvyEngineManager {
   private resolvedEngineUrl?: string;
   private resolvedEngineDir?: string;
   private websocketUrl?: URL;
+  private designerWsUrl?: URL;
 
   private constructor(readonly context: ExtensionContext) {
     const engineDir = this.resolveEngineDir();
     this.engineRunner = new EngineRunner(engineDir);
+    context.subscriptions.push(this.workspaceValidation);
   }
 
   static init(context: ExtensionContext) {
@@ -147,7 +151,8 @@ export class IvyEngineManager {
     let devContextPath = this.ivyEngineApi.devContextPath;
     devContextPath += devContextPath.endsWith('/') ? '' : '/';
     this.websocketUrl = new URL(devContextPath, toWebSocketUrl(this.resolvedEngineUrl));
-    WebIdeWebSocketProvider(this.websocketUrl);
+    this.designerWsUrl = new URL('designer/', toWebSocketUrl(this.resolvedEngineUrl));
+    WebIdeWebSocketProvider(this.designerWsUrl, this.ivyEngineApi.workspace.id);
     await IvyDiagnostics.instance.refresh();
   }
 
@@ -224,19 +229,31 @@ export class IvyEngineManager {
     );
   }
 
-  private async registerLanguageClients(websocketUrl: URL) {
-    const ivyLanguageClient = await IvyLanguageServerClientProvider(websocketUrl);
-    const xhtmlLanguageClient = await XhtmlLanguageClientProvider(websocketUrl);
+  showValidationLog() {
+    this.workspaceValidation.outputChannel.show();
+  }
 
-    commands.registerCommand('ivyProjects.runWorkspaceValidation', async () => {
-      await ivyLanguageClient.sendNotification(DidChangeWatchedFilesNotification.type, {
-        changes: []
-      });
-      await xhtmlLanguageClient.sendNotification(DidChangeWatchedFilesNotification.type, {
-        changes: []
-      });
-      await IvyDiagnostics.instance.refresh();
-    });
+  private registerLanguageClients(websocketUrl: URL) {
+    const ivyLanguageClient = IvyLanguageServerClientProvider(websocketUrl, this.workspaceValidation.outputChannel);
+    const xhtmlLanguageClient = XhtmlLanguageClientProvider(websocketUrl, this.workspaceValidation.outputChannel);
+    this.workspaceValidation.watch('Ivy', ivyLanguageClient);
+    this.workspaceValidation.watch('XHTML', xhtmlLanguageClient);
+
+    this.context.subscriptions.push(
+      ivyLanguageClient,
+      xhtmlLanguageClient,
+      commands.registerCommand('ivyProjects.runWorkspaceValidation', async () => {
+        await ivyLanguageClient.sendNotification(DidChangeWatchedFilesNotification.type, {
+          changes: []
+        });
+        await xhtmlLanguageClient.sendNotification(DidChangeWatchedFilesNotification.type, {
+          changes: []
+        });
+        await IvyDiagnostics.instance.refresh();
+      })
+    );
+    void ivyLanguageClient.start().catch(error => ivyLanguageClient.error(`Could not start ${ivyLanguageClient.name}.`, error, false));
+    void xhtmlLanguageClient.start().catch(error => xhtmlLanguageClient.error(`Could not start ${xhtmlLanguageClient.name}.`, error, false));
   }
 
   public async deployProjects(ivyProjectDirectory?: string | string[]) {
