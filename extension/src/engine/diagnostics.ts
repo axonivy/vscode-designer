@@ -1,21 +1,10 @@
 import fs from 'fs';
 import type { CodeActionContext, CodeActionProvider, DiagnosticCollection, ExtensionContext, Selection, TextDocument } from 'vscode';
-import {
-  CodeAction,
-  CodeActionKind,
-  Diagnostic,
-  DiagnosticSeverity,
-  EventEmitter,
-  Position,
-  Range,
-  Uri,
-  l10n,
-  languages,
-  workspace
-} from 'vscode';
+import { CodeAction, CodeActionKind, Diagnostic, DiagnosticSeverity, EventEmitter, Range, Uri, l10n, languages, workspace } from 'vscode';
 import { executeCommand } from '../base/commands';
 import { initialJavaCompileStatus, runJavaServerModeSwitch } from '../base/java-extension-api';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
+import { containsDependencyArtifactId } from '../utils/pom-utils';
 import type { ProjectBean } from './api/generated/client';
 import { IvyEngineManager } from './engine-manager';
 
@@ -101,10 +90,13 @@ export class IvyDiagnostics {
             )
           : iar.errorMessage;
         const message = l10n.t("Dependency '{0}' has error: {1}", iar.artifactId, error);
-        const range = await artifactIdRangeInPom(uri, iar.artifactId);
-        const diagnostic = new Diagnostic(range, message, DiagnosticSeverity.Error);
-        diagnostic.source = DIAGNOSTIC_SOURCE;
-        this.diagnostics.set(uri, [...(this.diagnostics.get(uri) ?? []), diagnostic]);
+        const ranges = await artifactIdRangesInPom(uri, iar.artifactId);
+        const diagnostics = ranges.map(range => {
+          const diagnostic = new Diagnostic(range, message, DiagnosticSeverity.Error);
+          diagnostic.source = DIAGNOSTIC_SOURCE;
+          return diagnostic;
+        });
+        this.diagnostics.set(uri, [...(this.diagnostics.get(uri) ?? []), ...diagnostics]);
       });
   }
 
@@ -164,18 +156,19 @@ const isConversionDiagnostic = (diagnostic: Diagnostic) =>
 
 const isConversionMessage = (message: string) => CONVERSION_PREFIXES.some(prefix => message.startsWith(prefix));
 
-export const artifactIdRangeInPom = async (uri: Uri, artifactId: string) => {
+export const artifactIdRangesInPom = async (uri: Uri, artifactId: string) => {
   const defaultRange = new Range(1, 0, 1, 0);
   try {
-    const doc = await workspace.openTextDocument(uri);
-    const searchString = '>' + artifactId + '<';
-    const offset = doc.getText().indexOf(searchString);
-    if (offset === -1) {
-      return defaultRange;
+    const offsets = await containsDependencyArtifactId(uri, artifactId);
+    if (offsets.length === 0) {
+      return [defaultRange];
     }
-    const start = doc.positionAt(offset);
-    return new Range(start, new Position(start.line, start.character + searchString.length));
+    const doc = await workspace.openTextDocument(uri);
+    return offsets.map(offset => {
+      const start = doc.positionAt(offset);
+      return new Range(start.line, start.character, start.line, start.character + artifactId.length);
+    });
   } catch {
-    return new Range(1, 0, 1, 0);
+    return [defaultRange];
   }
 };
