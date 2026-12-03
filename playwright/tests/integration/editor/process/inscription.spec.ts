@@ -259,7 +259,7 @@ test('Monaco definition navigation in scripts and macros', async ({ wsPage }) =>
   await caseEditor.tab.click();
   await caseEditor.close();
   await editor.tab.click();
-  await inscriptionView.inputFieldFor('Name').focus();
+  await inscriptionView.inputFieldFor('Name').click();
   await replaceCode(editor, '<%= ivy.case.customFields() %>');
   await clickDefinition(editor, 'customFields', 'ICase.java');
 });
@@ -287,11 +287,8 @@ async function replaceCode(editor: ProcessEditor, code: string) {
   await expect(inscriptionView.parent.locator('.monaco-editor.focused')).toBeVisible();
   await editor.wsPage.page.keyboard.press('ControlOrMeta+a');
   await editor.wsPage.page.keyboard.insertText(code);
-  await editor.wsPage.page.keyboard.press('Escape');
   // Macro typing can auto-insert closing delimiters; wait for the requested lines to render.
   await expect(monacoEditor.locator('.view-line')).toContainText(code.split('\n'));
-  // Escape can return focus to the diagram; restore it before subsequent keyboard shortcuts.
-  await monacoEditor.click();
   await expect(inscriptionView.parent.locator('.monaco-editor.focused')).toBeVisible();
 }
 
