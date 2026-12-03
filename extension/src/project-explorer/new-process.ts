@@ -16,9 +16,14 @@ import {
   type MSStateBase,
   type ProjectSelection
 } from './utils/multi-step-input';
-import { validateNamespace, validateProjectArtifactName, type ResourceDirectoryTarget } from './utils/util';
+import { validateDotSeparatedName, validateProjectArtifactName, type ResourceDirectoryTarget } from './utils/util';
 
 export type ProcessKind = 'Business Process' | 'Callable Sub Process' | 'Web Service Process' | '';
+
+// Backend only accepts namespaces separated by slashes ("/")
+const sanitizeNamespaceForPath = (namespace: string) => {
+  return namespace.replaceAll('.', '/');
+};
 
 interface NewProcessState extends MSStateBase {
   project?: ProjectSelection | undefined;
@@ -29,13 +34,15 @@ interface NewProcessState extends MSStateBase {
 
 export const addNewProcess = async (selectionContext: AddCommandSelectionContext, kind: ProcessKind = 'Business Process', pid?: string) => {
   const validateFinal = async (typedProcessNamespace: string): Promise<string | undefined> => {
-    return validateNamespace(typedProcessNamespace) ?? (await validateNotExisting(typedProcessNamespace));
+    return validateDotSeparatedName(typedProcessNamespace) ?? (await validateNotExisting(typedProcessNamespace));
   };
 
   const validateNotExisting = async (typedProcessNamespace: string): Promise<string | undefined> => {
     const projectPath = newProcessData.project?.path ?? '';
     const name = newProcessData.name ?? '';
-    const absPathProcessFile = Uri.file(path.join(projectPath, resourceDirectoryTarget, typedProcessNamespace, `${name}.p.json`)).fsPath;
+    const absPathProcessFile = Uri.file(
+      path.join(projectPath, resourceDirectoryTarget, sanitizeNamespaceForPath(typedProcessNamespace), `${name}.p.json`)
+    ).fsPath;
     if (fs.existsSync(absPathProcessFile)) {
       return l10n.t('A process with this name and namespace already exists in this project.');
     }
@@ -69,7 +76,7 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
           };
         })
       });
-      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateNamespace);
+      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateDotSeparatedName);
     }
   };
 
@@ -130,7 +137,7 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
   if (newProcessData.project != undefined && newProcessData.name !== undefined && newProcessData.namespace !== undefined) {
     const createProcessInput: CreateProcessParams = {
       name: newProcessData.name,
-      namespace: newProcessData.namespace,
+      namespace: sanitizeNamespaceForPath(newProcessData.namespace),
       path: newProcessData.project.path,
       kind,
       pid

@@ -14,7 +14,7 @@ import {
   type ProjectSelection,
   resolveAddCommandSelectionContext
 } from './utils/multi-step-input';
-import { type ResourceDirectoryTarget, validateNamespace, validateProjectArtifactName } from './utils/util';
+import { type ResourceDirectoryTarget, validateDotSeparatedName, validateProjectArtifactName } from './utils/util';
 
 interface NewCaseMapState extends MSStateBase {
   project?: ProjectSelection;
@@ -23,15 +23,22 @@ interface NewCaseMapState extends MSStateBase {
   projectFromSelection?: ProjectSelection;
 }
 
+// Backend only accepts namespaces separated by slashes ("/")
+const sanitizeNamespaceForPath = (namespace: string) => {
+  return namespace.replaceAll('.', '/');
+};
+
 export const addNewCaseMap = async (selectionContext: AddCommandSelectionContext) => {
   const validateFinal = async (typedNamespace: string): Promise<string | undefined> => {
-    return validateNamespace(typedNamespace) ?? (await validateNotExisting(typedNamespace));
+    return validateDotSeparatedName(typedNamespace) ?? (await validateNotExisting(typedNamespace));
   };
 
   const validateNotExisting = async (typedNamespace: string): Promise<string | undefined> => {
     const projectPath = newCaseMapData.project?.path ?? '';
     const name = newCaseMapData.name ?? '';
-    const absPathCaseMapFile = Uri.file(path.join(projectPath, resourceDirectoryTarget, typedNamespace, `${name}.m.json`)).fsPath;
+    const absPathCaseMapFile = Uri.file(
+      path.join(projectPath, resourceDirectoryTarget, sanitizeNamespaceForPath(typedNamespace), `${name}.m.json`)
+    ).fsPath;
     if (fs.existsSync(absPathCaseMapFile)) {
       return l10n.t('A case map with this name and namespace already exists in this project.');
     }
@@ -65,7 +72,7 @@ export const addNewCaseMap = async (selectionContext: AddCommandSelectionContext
           };
         })
       });
-      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateNamespace);
+      await overrideProjectDefaultNamespaceIfAllowed(state, previousProject, resourceDirectoryTarget, validateDotSeparatedName);
     }
   };
 
@@ -123,10 +130,11 @@ export const addNewCaseMap = async (selectionContext: AddCommandSelectionContext
   }
 
   if (newCaseMapData.name !== undefined && newCaseMapData.namespace !== undefined && newCaseMapData.project !== undefined) {
+    // sanitize namespace for path usage
     const createCaseMapInput = {
       projectDir: newCaseMapData.project.path,
       name: newCaseMapData.name,
-      namespace: newCaseMapData.namespace
+      namespace: sanitizeNamespaceForPath(newCaseMapData.namespace)
     };
 
     await IvyEngineManager.instance.createCaseMap(createCaseMapInput);

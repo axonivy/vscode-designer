@@ -38,7 +38,7 @@ test('Add business process, execute, edit and refresh rdm', { tag: '@serial' }, 
 
 test('Add nested business process', async ({ wsPage }) => {
   const explorer = new FileExplorer(wsPage);
-  await explorer.addProcess(processName, 'Business Process', 'parent1/parent2');
+  await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await explorer.hasNodeExact('parent1');
   await explorer.hasNodeExact('parent2');
   await explorer.hasNodeExact(`${processName}.p.json`);
@@ -71,14 +71,9 @@ test('Process validation', async ({ wsPage }) => {
   await explorer.addProcess('default', 'Business Process');
   await expect(wsPage.toasts.first()).toContainText("Error validating Artifact Name: The input 'default' is not allowed (Java keywords are not allowed)");
 
-  // Validate duplicate empty namespace
-  await explorer.addProcess('Actions', 'Business Process', '');
-  await expect(wsPage.quickInputMessage).toBeVisible();
-  await expect(wsPage.quickInputMessage).toHaveText('A process with this name and namespace already exists in this project.');
-
   // Validate duplicate nested namespace
-  await explorer.addProcess(processName, 'Business Process', 'parent1/parent2');
-  await explorer.addProcess(processName, 'Business Process', 'parent1/parent2');
+  await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
+  await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await expect(wsPage.quickInputMessage).toBeVisible();
   await expect(wsPage.quickInputMessage).toHaveText('A process with this name and namespace already exists in this project.');
 });

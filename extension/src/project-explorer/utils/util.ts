@@ -115,16 +115,6 @@ export const validateDotSeparatedName = (value: string, label?: string) => {
   );
 };
 
-export const validateNamespace = (value: string) => {
-  const pattern = /^(\w+(?: +\w+|\/\w+)*)?$/;
-  if (pattern.test(value)) {
-    return;
-  }
-  return l10n.t(
-    'Enter Namespace as segments separated by "/" -- Only letters, digits, and underscores are allowed -- Spaces allowed within segments -- Empty allowed.'
-  );
-};
-
 export const validateProjectArtifactId = (value: string) => {
   const pattern = /^\w+([.-]\w+)*$/;
   if (pattern.test(value)) {
