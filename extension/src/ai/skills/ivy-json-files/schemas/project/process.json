@@ -1048,24 +1048,37 @@
       "type": "object",
       "properties": {
         "level": { "$ref": "#/$defs/WfLevel" },
-        "script": { "type": "string", "description": "Set only when level is SCRIPT." }
+        "script": { "type": "string" }
       },
+      "if": { "properties": { "level": { "const": "SCRIPT" } }, "required": ["level"] },
+      "then": { "required": ["script"] },
+      "else": { "properties": { "script": false } },
       "additionalProperties": false
     },
     "WfResponsible": {
       "type": "object",
       "properties": {
-        "roles": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "Set for ROLES. Omit for *_FROM_ATTRIBUTE types."
-        },
+        "roles": { "type": "array", "items": { "type": "string" } },
         "script": {
           "type": "string",
-          "description": "Set this IvyScript expression for *_FROM_ATTRIBUTE types. ROLE_FROM_ATTRIBUTE expects a String role ID, not a display name; USER_FROM_ATTRIBUTE expects a String username."
+          "description": "IvyScript expression. ROLE_FROM_ATTRIBUTE expects a String role ID, not a display name; USER_FROM_ATTRIBUTE expects a String username."
         },
         "type": { "$ref": "#/$defs/WfResponsibleType" }
       },
+      "oneOf": [
+        { "properties": { "type": { "const": "ROLES" }, "script": false } },
+        {
+          "properties": {
+            "type": { "enum": ["ROLE_FROM_ATTRIBUTE", "USER_FROM_ATTRIBUTE", "MEMBERS_FROM_ATTRIBUTE"] },
+            "roles": false
+          },
+          "required": ["type", "script"]
+        },
+        {
+          "properties": { "type": { "const": "DELETE_TASK" }, "roles": false, "script": false },
+          "required": ["type"]
+        }
+      ],
       "examples": [
         { "type": "ROLE_FROM_ATTRIBUTE", "script": "in.approverRoleId" },
         { "type": "USER_FROM_ATTRIBUTE", "script": "in.assigneeUsername" }
