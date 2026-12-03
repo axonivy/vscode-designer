@@ -24,11 +24,10 @@ test.describe('Status Bar', () => {
     await output.clearOutput();
 
     await wsPage.executeCommand('Run Workspace Validation');
-    await expect(wsPage.ivyStatusBar).toContainText(/Validation successful \((Ivy|XHTML)\)/);
-    for (const validator of ['Ivy', 'XHTML']) {
-      await output.expectLogEntry(`${validator} Workspace validation started.`);
-      await output.expectLogEntry(new RegExp(String.raw`${validator}\s+Workspace\s+validation\s+finished\s+in\s+\d+\s+ms\.`));
-    }
+    await expect(wsPage.ivyStatusBar).toContainText('Axon Ivy: Workspace Validation successful');
+    await output.expectLogEntry(
+      /\[info\]\s+\[([0-9a-f]{6})\]\s+Axon\s+Ivy\s+Workspace\s+validation\s+started\.[\s\S]*\[info\]\s+\[\1\]\s+Axon\s+Ivy\s+Workspace\s+validation\s+finished\s+in\s+\d+\s+ms\./
+    );
     await wsPage.hasReadyStatusMessage();
   });
 });

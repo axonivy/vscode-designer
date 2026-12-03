@@ -1,7 +1,6 @@
 import path from 'path';
 import type { ExtensionContext } from 'vscode';
 import { commands, l10n, Uri, window } from 'vscode';
-import { DidChangeWatchedFilesNotification } from 'vscode-languageserver-protocol';
 import { executeCommand } from '../base/commands';
 import { config } from '../base/configurations';
 import { JavaClassPathReader } from '../base/java-class-path-reader';
@@ -234,8 +233,16 @@ export class IvyEngineManager {
   }
 
   private registerLanguageClients(websocketUrl: URL) {
-    const ivyLanguageClient = IvyLanguageServerClientProvider(websocketUrl, this.workspaceValidation.outputChannel);
-    const xhtmlLanguageClient = XhtmlLanguageClientProvider(websocketUrl, this.workspaceValidation.outputChannel);
+    const ivyLanguageClient = IvyLanguageServerClientProvider(
+      websocketUrl,
+      this.workspaceValidation.outputChannel,
+      this.workspaceValidation.middleware('Ivy')
+    );
+    const xhtmlLanguageClient = XhtmlLanguageClientProvider(
+      websocketUrl,
+      this.workspaceValidation.outputChannel,
+      this.workspaceValidation.middleware('XHTML')
+    );
     this.workspaceValidation.watch('Ivy', ivyLanguageClient);
     this.workspaceValidation.watch('XHTML', xhtmlLanguageClient);
 
@@ -243,17 +250,11 @@ export class IvyEngineManager {
       ivyLanguageClient,
       xhtmlLanguageClient,
       commands.registerCommand('ivyProjects.runWorkspaceValidation', async () => {
-        await ivyLanguageClient.sendNotification(DidChangeWatchedFilesNotification.type, {
-          changes: []
-        });
-        await xhtmlLanguageClient.sendNotification(DidChangeWatchedFilesNotification.type, {
-          changes: []
-        });
+        this.workspaceValidation.run();
         await IvyDiagnostics.instance.refresh();
       })
     );
-    void ivyLanguageClient.start().catch(error => ivyLanguageClient.error(`Could not start ${ivyLanguageClient.name}.`, error, false));
-    void xhtmlLanguageClient.start().catch(error => xhtmlLanguageClient.error(`Could not start ${xhtmlLanguageClient.name}.`, error, false));
+    this.workspaceValidation.start();
   }
 
   public async deployProjects(ivyProjectDirectory?: string | string[]) {
