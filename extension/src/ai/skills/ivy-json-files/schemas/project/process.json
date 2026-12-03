@@ -439,8 +439,9 @@
       "properties": {
         "output": { "$ref": "#/$defs/SignalOutput" },
         "signalCode": {
-          "type": "string",
-          "description": "Signal pattern. IvyScript macros enclosed in <%= and %> are evaluated against the task's process data, for example equipment:loan:canceled:<%=in.loanId%>."
+          "$ref": "#/$defs/ScriptMacro",
+          "description": "Colon-separated signal pattern. Macros are evaluated against the task's process data.",
+          "examples": ["equipment:loan:canceled:<%=in.loanId%>"]
         }
       },
       "additionalProperties": false
