@@ -258,7 +258,7 @@ test('Monaco definition navigation in scripts and macros', async ({ wsPage }) =>
   const caseEditor = new TextEditor(wsPage, 'ICase.java');
   await caseEditor.tab.click();
   await caseEditor.close();
-  await editor.tab.click();
+  await activateEditor(editor);
   await inscriptionView.inputFieldFor('Name').click();
   await replaceCode(editor, '<%= ivy.case.customFields() %>');
   await clickDefinition(editor, 'customFields', 'ICase.java');
@@ -281,8 +281,10 @@ test('Monaco process-data definition navigation', async ({ wsPage }) => {
 });
 
 async function replaceCode(editor: ProcessEditor, code: string) {
+  await activateEditor(editor);
   const inscriptionView = editor.inscriptionView();
   const monacoEditor = inscriptionView.monacoEditor;
+  await expect(monacoEditor).toBeVisible();
   await monacoEditor.click();
   await expect(inscriptionView.parent.locator('.monaco-editor.focused')).toBeVisible();
   await editor.wsPage.page.keyboard.press('ControlOrMeta+a');
@@ -298,8 +300,13 @@ async function replaceCode(editor: ProcessEditor, code: string) {
 async function expectDefinition(editor: ProcessEditor, target: string) {
   await editor.wsPage.isTabWithNameVisible(target);
   await editor.expectTabInactive();
-  // Return to the same inscription for the next lookup.
+  await activateEditor(editor);
+}
+
+async function activateEditor(editor: ProcessEditor) {
   await editor.tab.click();
+  await editor.expectTabActive();
+  await editor.expectWebViewVisible();
 }
 
 async function goToDefinition(editor: ProcessEditor, word: string, target: string) {

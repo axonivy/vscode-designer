@@ -24,7 +24,9 @@ export class ProcessEditor extends WebViewEditor {
   }
 
   async openInscriptionView(pid: string) {
-    await this.elementByPID(pid).click();
+    const element = this.elementByPID(pid);
+    await element.click();
+    await this.assertSelected(element);
     const view = this.inscriptionView();
     if (await view.parent.isHidden()) {
       await this.webViewFrame.locator('#btn_inscription_toggle').click();
