@@ -24,7 +24,7 @@ import { logErrorMessageWithActions } from './logging-util';
 
 const DEFAULT_PREFIX = 'Axon Ivy';
 const DEFAULT_PRIORITY = 1;
-export const DEFAULT_SUCCESS_MESSAGE_DURATION = 3_000;
+export const DEFAULT_STATUS_MESSAGE_DURATION = 3_000;
 const DEFAULT_TOOLTIP_DIVIDER = '============================================================';
 const DEFAULT_TRUSTED_COMMANDS_MARKDOWN = [
   'ivyPanelView.openRuntimeLog',
@@ -120,7 +120,7 @@ const QUICK_PICK_OPTIONS = [
 
 export type QuickPickOptionId = Extract<(typeof QUICK_PICK_OPTIONS)[number], { id: string }>['id'];
 
-type StatusBarIcon = '$(loading~spin)' | '$(error)' | '$(check)' | '$(plug)' | '$(debug-disconnect)' | '';
+type StatusBarIcon = '$(loading~spin)' | '$(error)' | '$(check)' | '$(circle-slash)' | '$(plug)' | '$(debug-disconnect)' | '';
 
 interface OverrideStatusBar {
   text: string;
@@ -153,18 +153,21 @@ export class StatusBar {
   private static instance: StatusBar | undefined;
 
   private statusBarItem: StatusBarItem;
+  private foregroundStatus?: OverrideStatusBar;
+  private backgroundStatus?: OverrideStatusBar;
+  private displayedStatus?: OverrideStatusBar;
   private temporaryTimeout: ReturnType<typeof setTimeout> | undefined;
   private refreshVersion = 0;
   private listenersSubscribed = false;
   private readyState: WebSocketReadyState = WebSocket.CLOSED;
 
-  private constructor(context: ExtensionContext) {
+  private constructor(context: Pick<ExtensionContext, 'subscriptions'>) {
     this.statusBarItem = window.createStatusBarItem('ivyStatusBarItem', StatusBarAlignment.Left, DEFAULT_PRIORITY);
     this.subscribeToReadyStatus();
     context.subscriptions.push(this.statusBarItem);
   }
 
-  public static init(context: ExtensionContext) {
+  public static init(context: Pick<ExtensionContext, 'subscriptions'>) {
     if (!StatusBar.instance) {
       StatusBar.instance = new StatusBar(context);
     }
@@ -175,6 +178,12 @@ export class StatusBar {
 
   public static overrideStatusBar(opt: OverrideStatusBar) {
     StatusBar.getInstance().overrideStatusBar(opt);
+  }
+
+  public static setBackgroundStatus(status: OverrideStatusBar | undefined) {
+    const instance = StatusBar.getInstance();
+    instance.backgroundStatus = status;
+    void instance.renderStatusBar();
   }
 
   public static refreshStatusBar() {
@@ -209,10 +218,41 @@ export class StatusBar {
     this.listenersSubscribed = true;
   }
 
-  private async refreshStatusBar() {
+  private refreshStatusBar() {
+    this.foregroundStatus = undefined;
+    return this.renderStatusBar();
+  }
+
+  private async renderStatusBar() {
+    const isTransitioning = this.readyState === WebSocket.CONNECTING || this.readyState === WebSocket.CLOSING;
+    const status = this.foregroundStatus ?? (isTransitioning ? undefined : this.backgroundStatus);
+    if (status && status === this.displayedStatus) {
+      return;
+    }
+
+    // Keep deferred results, but don't replay a temporary result that was already shown.
+    if (this.backgroundStatus === this.displayedStatus && this.backgroundStatus?.resetAfterMs !== undefined) {
+      this.backgroundStatus = undefined;
+    }
+    this.displayedStatus = status;
     ++this.refreshVersion;
     clearTimeout(this.temporaryTimeout);
     this.temporaryTimeout = undefined;
+
+    if (status) {
+      this.showOverride(status);
+      if (status.resetAfterMs !== undefined) {
+        this.temporaryTimeout = setTimeout(() => {
+          if (this.foregroundStatus === status) {
+            this.foregroundStatus = undefined;
+          } else {
+            this.backgroundStatus = undefined;
+          }
+          void this.renderStatusBar();
+        }, status.resetAfterMs);
+      }
+      return;
+    }
 
     let statusLabel: string = '';
     let statusIcon: StatusBarIcon = '';
@@ -261,17 +301,17 @@ export class StatusBar {
   }
 
   private async refreshTooltip() {
-    if (!this.statusBarItem) {
+    if (this.displayedStatus) {
       return;
     }
     const refreshVersion = ++this.refreshVersion;
-    await this.buildTooltip(refreshVersion);
+    const tooltip = await this.buildTooltip();
+    if (refreshVersion === this.refreshVersion) {
+      this.statusBarItem.tooltip = tooltip;
+    }
   }
 
-  private async buildTooltip(refreshVersion = ++this.refreshVersion) {
-    if (!this.statusBarItem) {
-      return;
-    }
+  private async buildTooltip() {
     let statusLabel: string = '';
     switch (this.readyState) {
       case WebSocket.CONNECTING:
@@ -299,9 +339,7 @@ export class StatusBar {
     markdown.appendMarkdown(
       `\n\n${l10n.t('Extension Version - {0}', extensions.getExtension('axonivy.vscode-designer-14')?.packageJSON.version ?? '')}`
     );
-    if (refreshVersion === this.refreshVersion) {
-      this.statusBarItem.tooltip = markdown;
-    }
+    return markdown;
   }
 
   private async buildProjectCountString() {
@@ -365,13 +403,15 @@ export class StatusBar {
   }
 
   private overrideStatusBar(opt: OverrideStatusBar) {
+    this.foregroundStatus = opt;
+    void this.renderStatusBar();
+  }
+
+  private showOverride(opt: OverrideStatusBar) {
     const item = this.statusBarItem;
     const isError = opt.isError ?? false;
     const isClickable = opt.isClickable ?? true;
 
-    clearTimeout(this.temporaryTimeout);
-    this.temporaryTimeout = undefined;
-    ++this.refreshVersion;
     item.text = `${opt.icon} ${DEFAULT_PREFIX}: ${opt.text}`;
     item.tooltip = opt.tooltip;
     item.backgroundColor = isError ? new ThemeColor('statusBarItem.errorBackground') : undefined;
@@ -379,9 +419,6 @@ export class StatusBar {
       ? { title: l10n.t('Show Axon Ivy actions'), command: 'ivy.showStatusBarQuickPick', arguments: [opt.visibleOptions] }
       : undefined;
     item.show();
-    if (opt.resetAfterMs !== undefined) {
-      this.temporaryTimeout = setTimeout(() => this.refreshStatusBar(), opt.resetAfterMs);
-    }
   }
 
   private showStatusBarQuickPick(visibleOptions?: QuickPickOptionId[]) {
@@ -403,14 +440,9 @@ export class StatusBar {
     const tooltip = newMarkdownString(options.tooltip ?? textDuring);
     const textSuccess = options.textSuccess ?? l10n.t('Success - {0}', textDuring);
     const textError = options.textError ?? l10n.t('Error - {0}', textDuring);
-    const successMsgDuration = options.successMsgDuration ?? DEFAULT_SUCCESS_MESSAGE_DURATION;
+    const successMsgDuration = options.successMsgDuration ?? DEFAULT_STATUS_MESSAGE_DURATION;
 
-    clearTimeout(this.temporaryTimeout);
-    this.temporaryTimeout = undefined;
-
-    await this.refreshTooltip();
-    const currentTooltip = this.statusBarItem.tooltip;
-    const previousTooltip = currentTooltip instanceof MarkdownString ? currentTooltip : newMarkdownString('');
+    const previousTooltip = await this.buildTooltip();
 
     this.overrideStatusBar({
       text: textDuring,
