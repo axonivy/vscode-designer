@@ -51,6 +51,9 @@ export const handleActionLocal = (msg: unknown, sendInscriptionNotification: Sen
       case 'newProgram':
         logWarningMessage(l10n.t("Action '{0}' is not yet implemented.", msg.params.actionId));
         break;
+      case 'runAction':
+        logWarningMessage(`Action '${msg.params.actionId}' is not yet implemented. Dominic will do the implementation soon :).`);
+        break;
       default:
         noUnknownAction(msg.params.actionId);
     }
