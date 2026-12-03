@@ -1,8 +1,18 @@
 diff --git a/esm/external/monaco-lsp-client/out/index.js b/esm/external/monaco-lsp-client/out/index.js
-index 6f98ad23..3f473435 100644
+index 6f98ad23b28d37b4d29cfa541790b16980e61cfd..37efc53403a7949822a32b95d85a17da4c38bf7d 100644
 --- a/esm/external/monaco-lsp-client/out/index.js
 +++ b/esm/external/monaco-lsp-client/out/index.js
-@@ -2933,7 +2933,7 @@ var TextDocumentSynchronizer = class extends Disposable {
+@@ -2061,7 +2061,8 @@ var LspCodeActionProvider = class {
+         diagnostics: context.markers.map((marker) => ({
+           range: this._client.bridge.translateRange(model, Range.lift(marker)),
+           message: marker.message,
+-          severity: toLspDiagnosticSeverity(marker.severity)
++          severity: toLspDiagnosticSeverity(marker.severity),
++          code: typeof marker.code === "object" ? marker.code.value : marker.code
+         })),
+         triggerKind: toLspCodeActionTriggerKind(context.trigger)
+       }
+@@ -2933,7 +2934,7 @@ var TextDocumentSynchronizer = class extends Disposable {
    }
    _getOrCreateManagedModel(m) {
      if (!this._started) throw new Error("Not started");
@@ -11,7 +21,7 @@ index 6f98ad23..3f473435 100644
      let mm = this._managedModels.get(m);
      if (!mm) {
        mm = new ManagedModel(m, this._server);
-@@ -2948,7 +2948,7 @@ var TextDocumentSynchronizer = class extends Disposable {
+@@ -2948,7 +2949,7 @@ var TextDocumentSynchronizer = class extends Disposable {
      return mm;
    }
    translateBack(textDocument, position) {
@@ -20,7 +30,7 @@ index 6f98ad23..3f473435 100644
      const textModel = this._managedModelsReverse.get(uri);
      if (!textModel) throw new Error(`No text model for uri ${uri}`);
      return {
-@@ -2957,7 +2957,7 @@ var TextDocumentSynchronizer = class extends Disposable {
+@@ -2957,7 +2958,7 @@ var TextDocumentSynchronizer = class extends Disposable {
      };
    }
    translateBackRange(textDocument, range) {
@@ -29,7 +39,7 @@ index 6f98ad23..3f473435 100644
      const textModel = this._managedModelsReverse.get(uri);
      if (!textModel) throw new Error(`No text model for uri ${uri}`);
      return {
-@@ -2992,7 +2992,7 @@ var ManagedModel = class extends Disposable {
+@@ -2992,7 +2993,7 @@ var ManagedModel = class extends Disposable {
      super();
      this._textModel = _textModel;
      this._api = _api;
