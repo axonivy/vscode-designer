@@ -92,7 +92,7 @@ pipeline {
       }
     }
 
-    stage('Publish to GitHub') {
+    stage('Tag Release and Prepare Next Dev Cycle') {
       when {
         expression { params.publishToMarket && !params.milestone }
       }
