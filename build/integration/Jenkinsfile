@@ -17,9 +17,6 @@ pipeline {
   stages {
 
     stage('Integration Test') {
-      when {
-        expression { false }
-      }
       steps {
         script {
           docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {
