@@ -413,11 +413,7 @@
       "type": "object",
       "description": "Sends a REST request. In response.entity.map, result is the deserialized response body.",
       "properties": {
-        "code": {
-          "description": "IvyScript code block",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "method": { "$ref": "#/$defs/HttpMethod" },
         "response": { "$ref": "#/$defs/RestResponse" },
         "body": { "$ref": "#/$defs/RestBody" },
@@ -736,11 +732,7 @@
     "RestPayloadMapping": {
       "type": "object",
       "properties": {
-        "code": {
-          "description": "IvyScript code block",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "map": { "$ref": "#/$defs/ScriptMappings" },
         "type": { "type": "string" }
       },
@@ -811,6 +803,11 @@
       "properties": { "allowed": { "type": "boolean", "default": true } },
       "additionalProperties": false
     },
+    "ScriptCode": {
+      "description": "IvyScript code block",
+      "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
+      "additionalProperties": false
+    },
     "ScriptMacro": {
       "type": "string",
       "description": "Supports macros for dynamic content.\nMacros are IvyScript expressions enclosed in '<%=' and '%>', enabling the embedding of dynamic values such as data class attributes.\nFor example, to interpolate an attribute of a data class use '<%=in.attribute%>'.",
@@ -819,11 +816,7 @@
     "ScriptMapCode": {
       "type": "object",
       "properties": {
-        "code": {
-          "description": "IvyScript code block",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "map": { "$ref": "#/$defs/ScriptMappings" }
       },
       "additionalProperties": false
@@ -841,11 +834,7 @@
     "ScriptParameterizedMapCode": {
       "type": "object",
       "properties": {
-        "code": {
-          "description": "IvyScript code block",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "map": { "$ref": "#/$defs/ScriptMappings" },
         "params": { "type": "array", "items": { "$ref": "#/$defs/ScriptVariable" } }
       },
@@ -1100,11 +1089,7 @@
       "type": "object",
       "properties": {
         "category": { "type": "string" },
-        "code": {
-          "description": "IvyScript code block",
-          "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }],
-          "additionalProperties": false
-        },
+        "code": { "$ref": "#/$defs/ScriptCode" },
         "customFields": { "type": "array", "items": { "$ref": "#/$defs/WfCustomField" } },
         "delay": { "type": "string" },
         "description": {
