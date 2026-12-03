@@ -259,7 +259,7 @@ test('Monaco definition navigation in scripts and macros', async ({ wsPage }) =>
   await caseEditor.tab.click();
   await caseEditor.close();
   await editor.tab.click();
-  await inscriptionView.inputFieldFor('Name').focus();
+  await inscriptionView.inputFieldFor('Name').click();
   await replaceCode(editor, '<%= ivy.case.customFields() %>');
   await clickDefinition(editor, 'customFields', 'ICase.java');
 });
