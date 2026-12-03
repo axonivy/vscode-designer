@@ -431,7 +431,7 @@
     },
     "SignalOutput": {
       "$ref": "#/$defs/ScriptMapCode",
-      "description": "Receiver mappings and code expose signal as an ISignalEvent. Use signal.getSignalCode().raw() to read the code as a String. Use signal.getSignalData() to read the payload (Object, or null if none was sent). Cast it to the expected type when mapping it."
+      "description": "The signal variable is available in output mappings and code."
     },
     "ElementSignalBoundaryEvent": {
       "type": "object",
@@ -452,7 +452,7 @@
         "output": { "$ref": "#/$defs/SignalOutput" },
         "signalCode": {
           "type": "string",
-          "description": "Signal Start matches a colon-separated prefix: equipment:loan:canceled also matches equipment:loan:canceled:L123. The emitter passes SignalCode.of(code) as the first argument to ivy.wf.signals().send()."
+          "description": "Signal Start matches a colon-separated prefix: equipment:loan:canceled also matches equipment:loan:canceled:L123."
         },
         "attachToBusinessCase": { "type": "boolean", "default": true }
       },
@@ -519,8 +519,7 @@
         },
         "output": {
           "$ref": "#/$defs/ScriptMapCode",
-          "description": "In output.map and output.code, use triggeredTask (ITask), not result. To keep a reference, map triggeredTask.uuid() to a String field. It identifies the task created for the target Request Start, not the case or any later User Task in the flow.",
-          "examples": [{ "map": { "out": "in", "out.triggeredTaskUuid": "triggeredTask.uuid()" } }]
+          "description": "The triggeredTask variable is available in output mappings and code."
         },
         "processCall": { "$ref": "#/$defs/ProcessReference" }
       },
