@@ -8,6 +8,7 @@ type ValidationEvent = { runId: string } & (
   | { phase: 'STARTED' }
   | { phase: 'DETAIL' | 'WARNING'; message: string }
   | { phase: 'SKIPPED'; durationMs: number; message: string }
+  | { phase: 'DISABLED'; durationMs: number }
   | { phase: 'FINISHED'; durationMs: number }
   | { phase: 'FAILED'; durationMs: number; message: string }
 );
@@ -190,6 +191,9 @@ export class WorkspaceValidation {
       case 'SKIPPED':
         this.finishParticipant(batch, validator, 'SKIPPED', event.message, event.durationMs);
         return;
+      case 'DISABLED':
+        this.finishParticipant(batch, validator, 'FINISHED', undefined, event.durationMs, true);
+        return;
       case 'FINISHED':
         this.finishParticipant(batch, validator, 'FINISHED', undefined, event.durationMs);
         return;
@@ -198,16 +202,25 @@ export class WorkspaceValidation {
     }
   }
 
-  private finishParticipant(batch: ValidationBatch, validator: Validator, outcome: ValidationOutcome, reason?: string, durationMs?: number) {
+  private finishParticipant(
+    batch: ValidationBatch,
+    validator: Validator,
+    outcome: ValidationOutcome,
+    reason?: string,
+    durationMs?: number,
+    silent = false
+  ) {
     if (!batch.requests.delete(validator)) {
       return;
     }
     const prefix = `${batchPrefix(batch)} ${validator} Workspace validation`;
-    if (outcome === 'FINISHED' && validator === 'XHTML') {
-      this.outputChannel.debug(`${prefix} finished in ${durationMs} ms.`);
-    } else if (outcome !== 'FINISHED') {
-      const duration = durationMs === undefined ? '' : ` after ${durationMs} ms`;
-      this.outputChannel.debug(`${prefix} ${outcome === 'SKIPPED' ? 'skipped' : 'failed'}${duration}: ${reason}`);
+    if (!silent) {
+      if (outcome === 'FINISHED' && validator === 'XHTML') {
+        this.outputChannel.debug(`${prefix} finished in ${durationMs} ms.`);
+      } else if (outcome !== 'FINISHED') {
+        const duration = durationMs === undefined ? '' : ` after ${durationMs} ms`;
+        this.outputChannel.debug(`${prefix} ${outcome === 'SKIPPED' ? 'skipped' : 'failed'}${duration}: ${reason}`);
+      }
     }
     if (outcomePriority[outcome] >= outcomePriority[batch.outcome]) {
       batch.outcome = outcome;
