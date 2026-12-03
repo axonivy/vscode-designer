@@ -452,7 +452,8 @@
         "output": { "$ref": "#/$defs/SignalOutput" },
         "signalCode": {
           "type": "string",
-          "description": "Signal Start matches a colon-separated prefix: equipment:loan:canceled also matches equipment:loan:canceled:L123."
+          "description": "Colon-separated prefix. Also matches signal codes with additional segments.",
+          "examples": ["equipment:loan:canceled"]
         },
         "attachToBusinessCase": { "type": "boolean", "default": true }
       },
@@ -463,7 +464,8 @@
       "properties": {
         "output": {
           "$ref": "#/$defs/ScriptMapCode",
-          "description": "Set a distinct outVar on each outgoing connector, such as out1 and out2. Write each branch's data to its variable in the output map."
+          "description": "Set a distinct outVar on each outgoing connector. Write each branch's data to its variable in the output map.",
+          "examples": [{ "map": { "out1": "in", "out2": "in" } }]
         }
       },
       "additionalProperties": false
@@ -500,7 +502,8 @@
       "properties": {
         "output": {
           "$ref": "#/$defs/ScriptMapCode",
-          "description": "Read incoming process data using the numbered var on each connector (in1, in2, and so on), not a default in. Arbitrary aliases may validate but fail at runtime. Write to the single out, not Split-style out1 and out2. On a fork, set the incoming connector's var to in1 and map out from in1. Set each outgoing connector's condition to ivp==\"<task id>.ivp\" using config.tasks[].id, not the connector ID or task name. At a rejoin, map each branch result from its numbered input. Assign the continuation to SYSTEM if it should run without user action."
+          "description": "Read incoming process data using the numbered var on each connector (in1, in2, and so on), not a default in. Arbitrary aliases may validate but fail at runtime. Write to the single out, not separate branch outputs. On a fork, set the incoming connector's var to in1 and map out from it. Set each outgoing connector's condition to ivp==\"<task id>.ivp\" using config.tasks[].id, not the connector ID or task name. At a rejoin, map each branch result from its numbered input. Assign the continuation to SYSTEM if it should run without user action.",
+          "examples": [{ "map": { "out": "in1" } }, { "map": { "out": "in1", "out.countB": "in2.countB" } }]
         },
         "page": { "type": "string" },
         "case": { "$ref": "#/$defs/WfCase" },
@@ -810,7 +813,8 @@
     },
     "ScriptMacro": {
       "type": "string",
-      "description": "Supports macros for dynamic content.\nMacros are IvyScript expressions enclosed in '<%=' and '%>', enabling the embedding of dynamic values such as data class attributes.\nFor example, to interpolate an attribute of a data class use '<%=in.attribute%>'.",
+      "description": "Embed dynamic values using IvyScript expressions enclosed in '<%=' and '%>'.",
+      "examples": ["<%=in.attribute%>"],
       "additionalProperties": false
     },
     "ScriptMapCode": {
@@ -823,7 +827,7 @@
     },
     "ScriptMappings": {
       "type": "object",
-      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise start with \"out\": \"in\" and map only what changes. Mapped attributes must exist in the process data class. To read a nullable Java field without auto-initializing it, use .#field.",
+      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise initialize out from in and map only what changes. Mapped attributes must exist in the process data class. To read a nullable Java field without auto-initializing it, use .#field.",
       "additionalProperties": { "type": "string" },
       "examples": [
         { "param.address": "in.address" },
