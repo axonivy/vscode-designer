@@ -849,8 +849,8 @@
           "description": "Parameter name, used as param.<name> or result.<name> in mappings and code."
         },
         "type": {
-          "$ref": "./data-class.json#/$defs/DataClassFieldType",
-          "examples": ["String", "com.acme.Address", "java.lang.Integer", "List<com.acme.Address>"]
+          "type": "string",
+          "description": "Same type syntax as DataClassFieldType in data-class.json."
         }
       },
       "additionalProperties": false
