@@ -42,6 +42,7 @@ pipeline {
     }
 
     stage('Protocol:OpenAPI') {
+      // TODO: Remove
       // when {
       //   expression { isReleasingBranch() }
       // }
@@ -63,6 +64,7 @@ pipeline {
     }
 
     stage('Protocol:Market') {
+      // TODO: Remove
       // when {
       //   expression { isReleasingBranch() }
       // }
@@ -71,7 +73,9 @@ pipeline {
           docker.image('node-webtest').inside {
             catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
               def branchName = env.BRANCH_NAME.replace("/", "%252F")
-              def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
+              def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/release%252F14.0/lastSuccessfulBuild/artifact"
+              // TODO: Remove
+              // def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
               sh 'pnpm run market:generate clean'
               sh "curl --fail --location --globoff -o product.zip '${artifacts}/workspace/ch.ivyteam.ivy.market.schema/target/schema/*/market/product.json/*zip*/product.zip'"
               sh 'unzip -o product.zip'
@@ -88,6 +92,7 @@ pipeline {
     }
 
     stage('Protocol:RuntimeLog') {
+      // TODO: Remove
       // when {
       //   expression { isReleasingBranch() }
       // }
@@ -96,7 +101,9 @@ pipeline {
           docker.image('node-webtest').inside {
             catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
               def branchName = env.BRANCH_NAME.replace("/", "%252F")
-              def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
+              def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/release%252F14.0/lastSuccessfulBuild/artifact"
+              // TODO: Remove
+              // def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
               sh 'pnpm run runtimelog:generate clean'
               sh "curl --fail --location --globoff -o schema.zip '${artifacts}/build/schema/target/editor-ts/*/runtime-log-tsgen.json/*zip*/schema.zip'"
               sh 'unzip -o schema.zip'
