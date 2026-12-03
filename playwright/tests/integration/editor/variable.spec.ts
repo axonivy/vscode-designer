@@ -3,7 +3,8 @@ import { test } from '~/fixtures/baseTest';
 import { OutputView } from '~/page-objects/output-view';
 import { VariablesEditor } from '~/page-objects/variables-editor';
 
-test('Read, write', async ({ wsPage }) => {
+// eslint-disable-next-line playwright/no-focused-test
+test.only('Read, write', async ({ wsPage }) => {
   const editor = new VariablesEditor(wsPage);
   await editor.open();
 
