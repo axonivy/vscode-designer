@@ -78,12 +78,12 @@ test('custom template is listed', async ({ wsPage }) => {
   const explorer = new FileExplorer(wsPage);
   await explorer.selectNodeExact('webContent');
   await wsPage.executeCommand('Axon Ivy: New Html Dialog (JSF)');
-  await wsPage.provideUserInput('prebuiltProject');
-  await wsPage.provideUserInput(userDialogName);
-  await wsPage.provideUserInput('ch.ivyteam.test.custom');
+  await wsPage.selectWizardItem('prebuiltProject');
+  await wsPage.provideUserInput(userDialogName, 'Choose namespace');
+  await wsPage.provideUserInput('ch.ivyteam.test.custom', 'Choose layout');
 
   await expect(wsPage.quickInputList.getByRole('option').first()).toContainText('Page Responsive Grid 2 Columns');
-  await wsPage.provideUserInput();
+  await wsPage.provideUserInput(undefined, 'Choose template');
 
   const templates = wsPage.quickInputList.getByRole('option');
   await expect(templates.first()).toContainText('frame-10');
