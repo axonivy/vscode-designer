@@ -232,12 +232,7 @@
       "properties": {
         "result": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
-        "signature": {
-          "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-          "description": "Case-sensitive method name without parameter types.",
-          "examples": ["start"]
-        }
+        "signature": { "$ref": "#/$defs/MethodSignature" }
       },
       "additionalProperties": false
     },
@@ -406,12 +401,7 @@
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "request": { "$ref": "#/$defs/StartRequest" },
         "task": { "$ref": "#/$defs/WfTask" },
-        "signature": {
-          "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-          "description": "Case-sensitive method name without parameter types.",
-          "examples": ["start"]
-        },
+        "signature": { "$ref": "#/$defs/MethodSignature" },
         "permission": { "$ref": "#/$defs/StartPermission" },
         "triggerable": { "type": "boolean", "default": false },
         "case": { "$ref": "#/$defs/WfCase" },
@@ -639,12 +629,7 @@
         "exception": { "$ref": "#/$defs/SoapWsProcessException" },
         "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "task": { "$ref": "#/$defs/WfTask" },
-        "signature": {
-          "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-          "description": "Case-sensitive method name without parameter types.",
-          "examples": ["start"]
-        },
+        "signature": { "$ref": "#/$defs/MethodSignature" },
         "permission": { "$ref": "#/$defs/StartPermission" },
         "case": { "$ref": "#/$defs/WfCase" }
       },
@@ -709,7 +694,7 @@
     "MethodSignature": {
       "type": "string",
       "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-      "description": "Method name, case-sensitive. With the input parameter types it forms the signature callers reference.",
+      "description": "Case-sensitive method name without parameter types.",
       "examples": ["start"]
     },
     "ProcessConfig": {
