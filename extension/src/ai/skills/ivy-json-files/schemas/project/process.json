@@ -775,24 +775,7 @@
             "Accept": {
               "type": "string",
               "description": "IvyScript expression for the Accept header. The examples are suggestions, not a limit on allowed media types.",
-              "examples": [
-                "\"*\"",
-                "\"*/*\"",
-                "\"application/atom+xml\"",
-                "\"application/json\"",
-                "\"application/json-patch+json\"",
-                "\"application/merge-patch+json\"",
-                "\"application/octet-stream\"",
-                "\"application/svg+xml\"",
-                "\"application/x-www-form-urlencoded\"",
-                "\"application/xhtml+xml\"",
-                "\"application/xml\"",
-                "\"multipart/form-data\"",
-                "\"text/event-stream\"",
-                "\"text/html\"",
-                "\"text/plain\"",
-                "\"text/xml\""
-              ]
+              "examples": ["\"*/*\"", "\"application/json\"", "\"application/xml\"", "\"text/html\"", "\"text/plain\""]
             }
           },
           "additionalProperties": { "type": "string" }
