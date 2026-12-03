@@ -11,6 +11,9 @@ type ValidationEvent = { runId: string } & (
   | { phase: 'FAILED'; durationMs: number; message: string }
 );
 const validationNotification = new NotificationType<ValidationEvent>('ivy/workspaceValidation');
+type ValidationClient = Pick<LanguageClient, 'onDidChangeState'> & {
+  onNotification(type: typeof validationNotification, handler: (event: ValidationEvent) => void): Disposable;
+};
 type Validator = 'Ivy' | 'XHTML';
 const validationLogPrefix = (runId: string, validator: Validator) => `[${runId}] ${validator} Workspace validation`;
 
@@ -19,7 +22,7 @@ export class WorkspaceValidation {
   private readonly subscriptions: Disposable[] = [];
   private readonly active = new Map<string, Validator>();
 
-  watch(validator: Validator, client: Pick<LanguageClient, 'onNotification' | 'onDidChangeState'>) {
+  watch(validator: Validator, client: ValidationClient) {
     this.subscriptions.push(
       client.onNotification(validationNotification, event => this.onValidationEvent(validator, event)),
       client.onDidChangeState(({ oldState, newState }) => {
@@ -36,7 +39,7 @@ export class WorkspaceValidation {
       case 'STARTED':
         this.active.set(event.runId, validator);
         this.outputChannel.info(`${prefix} started.`);
-        this.showRunning();
+        this.updateStatus();
         return;
       case 'WARNING':
         this.outputChannel.warn(`${prefix}: ${event.message}`);
@@ -44,17 +47,17 @@ export class WorkspaceValidation {
       case 'SKIPPED':
         this.active.delete(event.runId);
         this.outputChannel.warn(`${prefix} skipped after ${event.durationMs} ms: ${event.message}`);
-        this.finishSkipped();
+        this.updateStatus();
         return;
       case 'FINISHED':
         this.active.delete(event.runId);
         this.outputChannel.info(`${prefix} finished in ${event.durationMs} ms.`);
-        this.finish(validator, true);
+        this.updateStatus(validator);
         return;
       case 'FAILED':
         this.active.delete(event.runId);
         this.outputChannel.error(`${prefix} failed after ${event.durationMs} ms: ${event.message}`);
-        this.finish(validator, false);
+        this.fail(validator);
     }
   }
 
@@ -69,29 +72,30 @@ export class WorkspaceValidation {
       interrupted = true;
     }
     if (interrupted) {
-      this.finish(validator, false);
+      this.fail(validator);
     }
   }
 
-  private showRunning() {
-    const validators = [...new Set(this.active.values())].join(', ');
-    const text = `${l10n.t('Validating workspace...')} (${validators})`;
-    StatusBar.overrideStatusBar({ text, tooltip: newMarkdownString(text), icon: '$(loading~spin)' });
-  }
-
-  private finish(validator: Validator, succeeded: boolean) {
+  private updateStatus(successfulValidator?: Validator) {
     if (this.active.size) {
-      this.showRunning();
-    } else if (succeeded) {
-      const text = `${l10n.t('Validation successful')} (${validator})`;
-      StatusBar.overrideStatusBar({ text, tooltip: newMarkdownString(text), icon: '$(check)', resetAfterMs: DEFAULT_SUCCESS_MESSAGE_DURATION });
+      const validators = [...new Set(this.active.values())].join(', ');
+      const text = `${l10n.t('Validating workspace...')} (${validators})`;
+      StatusBar.setBackgroundStatus({ text, tooltip: newMarkdownString(text), icon: '$(loading~spin)' });
+    } else if (successfulValidator) {
+      const text = `${l10n.t('Validation successful')} (${successfulValidator})`;
+      StatusBar.setBackgroundStatus({
+        text,
+        tooltip: newMarkdownString(text),
+        icon: '$(check)',
+        resetAfterMs: DEFAULT_SUCCESS_MESSAGE_DURATION
+      });
     } else {
-      StatusBar.refreshStatusBar();
+      StatusBar.setBackgroundStatus(undefined);
     }
+  }
 
-    if (succeeded) {
-      return;
-    }
+  private fail(validator: Validator) {
+    this.updateStatus();
     const openOutput = l10n.t('Open Validation Output');
     const message = `${l10n.t('Workspace validation did not complete')} (${validator})`;
     void window.showErrorMessage(message, openOutput).then(selection => {
@@ -99,14 +103,6 @@ export class WorkspaceValidation {
         this.outputChannel.show();
       }
     });
-  }
-
-  private finishSkipped() {
-    if (this.active.size) {
-      this.showRunning();
-    } else {
-      StatusBar.refreshStatusBar();
-    }
   }
 
   dispose() {
