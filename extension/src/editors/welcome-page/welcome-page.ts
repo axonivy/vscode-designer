@@ -54,7 +54,7 @@ export const showWelcomePage = async (context: ExtensionContext) => {
 };
 
 const showWelcomePageState = (context: ExtensionContext) => {
-  return context.workspaceState.get<boolean>(showWelcomePageKey, true);
+  return context.globalState.get<boolean>(showWelcomePageKey, true);
 };
 
 const initializeMessenger = (context: ExtensionContext) => {
@@ -68,7 +68,7 @@ const initializeMessenger = (context: ExtensionContext) => {
   });
   messenger.onRequest(toggleShowWelcomePageType, () => {
     const newShowWelcomePageState = !showWelcomePageState(context);
-    context.workspaceState.update(showWelcomePageKey, newShowWelcomePageState);
+    context.globalState.update(showWelcomePageKey, newShowWelcomePageState);
     return newShowWelcomePageState;
   });
   return messenger;
