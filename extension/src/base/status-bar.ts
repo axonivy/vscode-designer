@@ -24,7 +24,7 @@ import { logErrorMessageWithActions } from './logging-util';
 
 const DEFAULT_PREFIX = 'Axon Ivy';
 const DEFAULT_PRIORITY = 1;
-export const DEFAULT_SUCCESS_MESSAGE_DURATION = 3_000;
+export const DEFAULT_STATUS_MESSAGE_DURATION = 3_000;
 const DEFAULT_TOOLTIP_DIVIDER = '============================================================';
 const DEFAULT_TRUSTED_COMMANDS_MARKDOWN = [
   'ivyPanelView.openRuntimeLog',
@@ -120,7 +120,7 @@ const QUICK_PICK_OPTIONS = [
 
 export type QuickPickOptionId = Extract<(typeof QUICK_PICK_OPTIONS)[number], { id: string }>['id'];
 
-type StatusBarIcon = '$(loading~spin)' | '$(error)' | '$(check)' | '$(plug)' | '$(debug-disconnect)' | '';
+type StatusBarIcon = '$(loading~spin)' | '$(error)' | '$(check)' | '$(circle-slash)' | '$(plug)' | '$(debug-disconnect)' | '';
 
 interface OverrideStatusBar {
   text: string;
@@ -440,7 +440,7 @@ export class StatusBar {
     const tooltip = newMarkdownString(options.tooltip ?? textDuring);
     const textSuccess = options.textSuccess ?? l10n.t('Success - {0}', textDuring);
     const textError = options.textError ?? l10n.t('Error - {0}', textDuring);
-    const successMsgDuration = options.successMsgDuration ?? DEFAULT_SUCCESS_MESSAGE_DURATION;
+    const successMsgDuration = options.successMsgDuration ?? DEFAULT_STATUS_MESSAGE_DURATION;
 
     const previousTooltip = await this.buildTooltip();
 
