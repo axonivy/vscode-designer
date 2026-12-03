@@ -5,7 +5,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 RUN npm install -g pnpm@12.20.0
 
 RUN apt-get update &&\
-  apt-get install software-properties-common -y &&\
+  apt-get install software-properties-common unzip -y &&\
   apt-add-repository universe -y &&\
   apt-get update &&\
   apt-get install openjdk-25-jdk -y
