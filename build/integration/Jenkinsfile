@@ -15,6 +15,7 @@ pipeline {
   }
 
   stages {
+
     stage('Integration Test') {
       steps {
         script {
@@ -35,6 +36,77 @@ pipeline {
           archiveArtifacts artifacts: 'ivy-engine-console.out', allowEmptyArchive: true
           withChecks('Linux Integration Tests') {
             junit testDataPublishers: [[$class: 'StabilityTestDataPublisher']], testResults: '**/node_modules/**/report.xml'
+          }
+        }
+      }
+    }
+
+    stage('Protocol:OpenAPI') {
+      when {
+        expression { isReleasingBranch() }
+      }
+      steps {
+        script {
+          docker.image('node-webtest').inside {
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              sh 'pnpm run openapi:download'
+              sh 'pnpm run openapi:codegen'
+              sh 'pnpm run type'
+              sh 'pnpm run lint:ci'
+            }
+          }
+          withChecks('Integration Protocol ESLint') {
+            recordIssues enabledForFailure: true, publishAllIssues: true, aggregatingResults: true, tools: [esLint(id: 'openapi', pattern: 'eslint.xml', skipSymbolicLinks: true)], qualityGates: [[threshold: 1, type: 'TOTAL', unstable: true]]
+          }
+        }
+      }
+    }
+
+    stage('Protocol:Market') {
+      when {
+        expression { isReleasingBranch() }
+      }
+      steps {
+        script {
+          docker.image('node-webtest').inside {
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              def branchName = env.BRANCH_NAME.replace("/", "%252F")
+              def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
+              sh 'pnpm run market:generate clean'
+              sh "curl --fail --location --globoff -o product.zip '${artifacts}/workspace/ch.ivyteam.ivy.market.schema/target/schema/*/market/product.json/*zip*/product.zip'"
+              sh 'unzip -o product.zip'
+              sh 'mv 14.0/market/product.json marketProduct.json'
+              sh 'pnpm run market:generate "$PWD/marketProduct.json"'
+              sh 'pnpm run type && pnpm run lint:ci'
+            }
+            withChecks('Integration Protocol ESLint') {
+              recordIssues enabledForFailure: true, publishAllIssues: true, aggregatingResults: true, tools: [esLint(id: 'market', pattern: 'eslint.xml', skipSymbolicLinks: true)], qualityGates: [[threshold: 1, type: 'TOTAL', unstable: true]]
+            }
+          }
+        }
+      }
+    }
+
+    stage('Protocol:RuntimeLog') {
+      when {
+        expression { isReleasingBranch() }
+      }
+      steps {
+        script {
+          docker.image('node-webtest').inside {
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              def branchName = env.BRANCH_NAME.replace("/", "%252F")
+              def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
+              sh 'pnpm run runtimelog:generate clean'
+              sh "curl --fail --location --globoff -o schema.zip '${artifacts}/build/schema/target/editor-ts/*/runtime-log-tsgen.json/*zip*/schema.zip'"
+              sh 'unzip -o schema.zip'
+              sh 'mv 14.0/runtime-log-tsgen.json runtime-log.json'
+              sh 'pnpm run runtimelog:generate "$PWD/runtime-log.json"'
+              sh 'pnpm run type && pnpm run lint:ci'
+            }
+            withChecks('Integration Protocol ESLint') {
+              recordIssues enabledForFailure: true, publishAllIssues: true, aggregatingResults: true, tools: [esLint(id: 'runtimeLog', pattern: 'eslint.xml', skipSymbolicLinks: true)], qualityGates: [[threshold: 1, type: 'TOTAL', unstable: true]]
+            }
           }
         }
       }
