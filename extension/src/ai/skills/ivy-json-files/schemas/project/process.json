@@ -35,8 +35,11 @@
         "elements": { "type": "array", "items": { "$ref": "#/$defs/ElementNode" } },
         "boundaries": {
           "type": "array",
-          "description": "Nest boundary events on the activity they handle. Put the failure path in the event's connect array and its targets alongside the activity. For REST errors, match the configured code in config.errorCode.",
-          "items": { "$ref": "#/$defs/ElementNode" }
+          "description": "Only attached boundary events belong here. Put the continuation nodes in the same elements array as the owning activity, and link to them from the boundary's connect array. For errors, match the thrown code in config.errorCode.",
+          "items": {
+            "$ref": "#/$defs/ElementNode",
+            "properties": { "type": { "enum": ["ErrorBoundaryEvent", "SignalBoundaryEvent"] } }
+          }
         },
         "docs": { "$ref": "#/$defs/Map(String,String)" },
         "tags": { "type": "array", "items": { "type": "string" } },
@@ -60,10 +63,7 @@
         { "properties": { "type": { "const": "Database" }, "config": { "$ref": "#/$defs/ElementDatabase" } } },
         { "properties": { "type": { "const": "DialogCall" }, "config": { "$ref": "#/$defs/ElementDialogCall" } } },
         { "properties": { "type": { "const": "EMail" }, "config": { "$ref": "#/$defs/ElementEMail" } } },
-        {
-          "description": "Folds part of a process into one box. Uses the parent's data.",
-          "properties": { "type": { "const": "EmbeddedProcess" }, "config": { "maxProperties": 0 } }
-        },
+        { "properties": { "type": { "const": "EmbeddedProcess" }, "config": { "maxProperties": 0 } } },
         { "properties": { "type": { "const": "ErrorBoundaryEvent" }, "config": { "$ref": "#/$defs/ElementErrorBoundaryEvent" } } },
         { "properties": { "type": { "const": "ErrorEnd" }, "config": { "$ref": "#/$defs/ElementErrorEnd" } } },
         { "properties": { "type": { "const": "ErrorStartEvent" }, "config": { "$ref": "#/$defs/ElementErrorStartEvent" } } },
@@ -147,7 +147,7 @@
     },
     "AlternativeConditions": {
       "type": "object",
-      "description": "Maps outgoing connector IDs to Boolean IvyScript expressions. The first true condition in map order wins. Put an unconditional true fallback last.",
+      "description": "Maps outgoing connector IDs to Boolean IvyScript expressions, in evaluation order.",
       "additionalProperties": { "type": "string" }
     },
     "Cache": {
@@ -210,7 +210,7 @@
     },
     "DialogReference": {
       "type": "string",
-      "description": "Use <namespace>.<dialog>:<method>(<parameter-types>) with input types in declaration order.",
+      "description": "Use <dialog-namespace>:<method>(<parameter-types>) with input types in declaration order. Take the dialog folder path relative to dialog/ and replace slashes with dots. That namespace already includes the dialog name; do not append it again.",
       "examples": [
         "example.project.ExampleDialog:start(String,Number)",
         "com.axonivy.EquipmentHandover:start(com.axonivy.EquipmentHandoverData)"
@@ -248,7 +248,6 @@
     },
     "ElementDialogCall": {
       "type": "object",
-      "description": "Calls a User Dialog in the current task.",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -297,7 +296,6 @@
     },
     "ElementHtmlDialogEventStart": {
       "type": "object",
-      "description": "Config of an HtmlDialogEventStart: an event without parameters. The element name is the event name the view calls as #{logic.<name>}.",
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
         "guid": { "$ref": "#/$defs/DialogStartGuid" }
@@ -308,56 +306,19 @@
       "type": "object",
       "description": "Config of an HtmlDialogMethodStart: a method the view calls as #{logic.<signature>(<args>)}. The element name is <signature>(<simple parameter types>).",
       "properties": {
-        "result": {
-          "$ref": "#/$defs/ScriptParameterizedMapCode",
-          "description": "Applied when the flow reaches an HtmlDialogEnd.",
-          "examples": [
-            {
-              "params": [{ "name": "address", "type": "com.acme.Address" }],
-              "map": { "result.address": "in.address" }
-            }
-          ]
-        },
-        "input": {
-          "$ref": "#/$defs/ScriptParameterizedMapCode",
-          "examples": [
-            {
-              "params": [{ "name": "address", "type": "com.acme.Address" }],
-              "map": { "out.address": "param.address" }
-            }
-          ]
-        },
+        "result": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
+        "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "signature": { "$ref": "#/$defs/MethodSignature" },
         "guid": { "$ref": "#/$defs/DialogStartGuid" }
       },
       "additionalProperties": false
     },
-    "ElementHtmlDialogStart": {
-      "$ref": "#/$defs/HtmlDialogStartConfig",
-      "description": "Start method invoked by a DialogCall, UserTask, or Form Composite. Name the element <signature>(<simple parameter types>). Results are mapped at HtmlDialogExit."
-    },
+    "ElementHtmlDialogStart": { "$ref": "#/$defs/HtmlDialogStartConfig" },
     "HtmlDialogStartConfig": {
       "type": "object",
       "properties": {
-        "result": {
-          "$ref": "#/$defs/ScriptParameterizedMapCode",
-          "description": "Applied when the flow reaches an HtmlDialogExit.",
-          "examples": [
-            {
-              "params": [{ "name": "address", "type": "com.acme.Address" }],
-              "map": { "result.address": "in.address" }
-            }
-          ]
-        },
-        "input": {
-          "$ref": "#/$defs/ScriptParameterizedMapCode",
-          "examples": [
-            {
-              "params": [{ "name": "address", "type": "com.acme.Address" }],
-              "map": { "out.address": "param.address" }
-            }
-          ]
-        },
+        "result": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
+        "input": { "$ref": "#/$defs/ScriptParameterizedMapCode" },
         "signature": { "$ref": "#/$defs/MethodSignature" },
         "guid": { "$ref": "#/$defs/DialogStartGuid" }
       },
@@ -372,11 +333,7 @@
       "type": "object",
       "description": "Use with Split to wait for all automatic parallel paths.",
       "properties": {
-        "output": {
-          "$ref": "#/$defs/ScriptMapCode",
-          "description": "Join has no default in variable. Set a distinct var on each incoming connector and use it to read that branch's data. Use one branch as the base record for out, then explicitly map fields from the other branches.",
-          "examples": [{ "map": { "out": "branchA", "out.countB": "branchB.countB" } }]
-        }
+        "output": { "$ref": "#/$defs/ScriptMapCode" }
       },
       "additionalProperties": false
     },
@@ -416,7 +373,6 @@
     },
     "ElementRestClientCall": {
       "type": "object",
-      "description": "Sends a REST request. In response.entity.map, result is the deserialized response body.",
       "properties": {
         "code": { "$ref": "#/$defs/ScriptCode", "description": "Request code for JAX_RS. Put response code in response.entity.code." },
         "method": { "$ref": "#/$defs/HttpMethod" },
@@ -434,10 +390,7 @@
       },
       "additionalProperties": false
     },
-    "SignalOutput": {
-      "$ref": "#/$defs/ScriptMapCode",
-      "description": "The signal variable is available in output mappings and code."
-    },
+    "SignalOutput": { "$ref": "#/$defs/ScriptMapCode" },
     "ElementSignalBoundaryEvent": {
       "type": "object",
       "description": "Attach to a User Task. A matching signal destroys it only while it is SUSPENDED, not while it is running.",
@@ -446,7 +399,6 @@
         "signalCode": {
           "$ref": "#/$defs/ScriptMacro",
           "pattern": "^(?:(?:[A-Za-z][A-Za-z0-9]*|\\*|<%=(?:(?!%>).)+%>)(?::(?:[A-Za-z0-9]+|\\*|<%=(?:(?!%>).)+%>))*)?$",
-          "description": "Colon-separated signal pattern. Use * as a wildcard segment. Also matches signal codes with additional segments.",
           "examples": ["equipment:loan:canceled:<%=in.loanId%>"]
         }
       },
@@ -459,7 +411,6 @@
         "signalCode": {
           "type": "string",
           "pattern": "^(?:(?:[A-Za-z][A-Za-z0-9]*|\\*)(?::(?:[A-Za-z0-9]+|\\*))*)?$",
-          "description": "Colon-separated prefix. Use * as a wildcard segment. Also matches signal codes with additional segments.",
           "examples": ["equipment:loan:canceled"]
         },
         "attachToBusinessCase": { "type": "boolean", "default": true }
@@ -470,17 +421,12 @@
       "type": "object",
       "description": "Use with Join to run automatic paths in parallel.",
       "properties": {
-        "output": {
-          "$ref": "#/$defs/ScriptMapCode",
-          "description": "Set a distinct outVar on each outgoing connector. Write each branch's data to its variable in the output map.",
-          "examples": [{ "map": { "out1": "in", "out2": "in" } }]
-        }
+        "output": { "$ref": "#/$defs/ScriptMapCode" }
       },
       "additionalProperties": false
     },
     "ElementSubProcessCall": {
       "type": "object",
-      "description": "Call Sub: runs a callable sub process and returns to the caller. Map inputs to param; returned values are available in result.",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -495,10 +441,9 @@
     },
     "ElementTaskSwitchEvent": {
       "type": "object",
-      "description": "Like a Task Switch Gateway, but with one incoming and one outgoing connector.",
       "properties": {
         "output": { "$ref": "#/$defs/ScriptMapCode" },
-        "task": { "$ref": "#/$defs/WfTask", "description": "Set the responsible role to SYSTEM to run the new task without user action." },
+        "task": { "$ref": "#/$defs/WfTask" },
         "page": { "type": "string" },
         "case": { "$ref": "#/$defs/WfCase" }
       },
@@ -506,13 +451,8 @@
     },
     "ElementTaskSwitchGateway": {
       "type": "object",
-      "description": "Creates one parallel task per outgoing connector and waits for all incoming branches. Only persistent data class fields survive the task switch.",
       "properties": {
-        "output": {
-          "$ref": "#/$defs/ScriptMapCode",
-          "description": "Read incoming process data using the numbered var on each connector (in1, in2, and so on), not a default in. Arbitrary aliases may validate but fail at runtime. Write to the single out, not separate branch outputs. On a fork, set the incoming connector's var to in1 and map out from it. Set each outgoing connector's condition to ivp==\"<task id>.ivp\" using config.tasks[].id, not the connector ID or task name. At a rejoin, map each branch result from its numbered input. Assign the continuation to SYSTEM if it should run without user action.",
-          "examples": [{ "map": { "out": "in1" } }, { "map": { "out": "in1", "out.countB": "in2.countB" } }]
-        },
+        "output": { "$ref": "#/$defs/ScriptMapCode" },
         "page": { "type": "string" },
         "case": { "$ref": "#/$defs/WfCase" },
         "tasks": { "type": "array", "items": { "$ref": "#/$defs/WfTask" } }
@@ -521,21 +461,15 @@
     },
     "ElementTriggerCall": {
       "type": "object",
-      "description": "Trigger Step: starts a new workflow. Creates a new case and task at a Request Start with triggering enabled, then continues without waiting for that task to run. Returns the created task, not the target's process result.",
       "properties": {
-        "call": {
-          "$ref": "#/$defs/ScriptMapCode",
-          "description": "Map caller data to the target Request Start's declared param.<name> inputs.",
-          "examples": [{ "map": { "param.workItemId": "in.workItemId", "param.roleId": "in.roleId" } }]
-        },
-        "output": { "$ref": "#/$defs/ScriptMapCode", "description": "Use triggeredTask for the created task." },
+        "call": { "$ref": "#/$defs/ScriptMapCode" },
+        "output": { "$ref": "#/$defs/ScriptMapCode" },
         "processCall": { "$ref": "#/$defs/ProcessReference" }
       },
       "additionalProperties": false
     },
     "ElementTypes": {
       "type": "string",
-      "description": "Element type. In HTML_DIALOG processes: HtmlDialogStart is a start method of the dialog; HtmlDialogMethodStart is a method the view calls as #{logic.<signature>(<args>)}; HtmlDialogEventStart is an event the view calls as #{logic.<name>}; HtmlDialogEnd ends that flow and the dialog stays open; HtmlDialogExit closes the dialog and returns the start result to the caller.",
       "enum": [
         "Alternative",
         "CallSubEnd",
@@ -592,7 +526,6 @@
     },
     "ElementUserTask": {
       "type": "object",
-      "description": "Calls a User Dialog in a new task (Task Switch Event + User Dialog).",
       "properties": {
         "call": { "$ref": "#/$defs/ScriptMapCode" },
         "output": { "$ref": "#/$defs/ScriptMapCode" },
@@ -832,13 +765,7 @@
     },
     "ScriptMappings": {
       "type": "object",
-      "description": "Target to IvyScript expression. call maps pass caller data into param.<name>; input maps take param.<name> into out.<attr>; result maps set result.<name>; output maps take data back into out.<attr>. Without an output map the data stays unchanged; otherwise initialize out from in and map only what changes. Mapped attributes must exist in the process data class. To read a nullable Java field without auto-initializing it, use .#field.",
-      "additionalProperties": { "type": "string" },
-      "examples": [
-        { "param.address": "in.address" },
-        { "out": "in", "out.address": "result.address" },
-        { "out": "in", "out.expectedReturnDate": "in.#expectedReturnDate" }
-      ]
+      "additionalProperties": { "type": "string" }
     },
     "ScriptParameterizedMapCode": {
       "type": "object",
@@ -853,10 +780,7 @@
       "type": "object",
       "properties": {
         "desc": { "type": "string" },
-        "name": {
-          "type": "string",
-          "description": "Parameter name, used as param.<name> or result.<name> in mappings and code."
-        },
+        "name": { "type": "string" },
         "type": {
           "type": "string",
           "description": "Same type syntax as DataClassFieldType in data-class.json."
