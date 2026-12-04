@@ -1,4 +1,6 @@
 import { expect } from '@playwright/test';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { test } from '~/fixtures/baseTest';
 import { FileExplorer } from '~/page-objects/explorer-view';
 import { OutputView } from '~/page-objects/output-view';
@@ -75,5 +77,28 @@ test('Process validation', async ({ wsPage }) => {
   await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await expect(wsPage.quickInputMessage).toBeVisible();
-  await expect(wsPage.toasts.first()).toContainText(`A process with name '${processName}' and namespace 'parent1.parent2' already exists in project prebuiltProject`);
+  await expect(wsPage.quickInputMessage).toHaveText('A process with this name and namespace already exists in this project.');
+});
+
+test('Process data class is created in the same namespace', async ({ wsPage, tmpWorkspace }) => {
+  const explorer = new FileExplorer(wsPage);
+  await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
+  await explorer.hasNodeExact(`${processName}.p.json`);
+
+  const projectPath = tmpWorkspace!.tmpWorkspacePath;
+  expect(existsSync(path.join(projectPath, 'process', 'parent1', 'parent2', `${processName}.p.json`))).toBe(true);
+  const dataClass = path.join(projectPath, 'dataclass', 'parent1', 'parent2', `${processName}Data.d.json`);
+  await expect.poll(() => existsSync(dataClass), { message: `Missing data class at ${dataClass}` }).toBe(true);
+});
+
+test('Warn when process reuses an existing data class', async ({ wsPage }) => {
+  const explorer = new FileExplorer(wsPage);
+  await explorer.addDataClass(`${processName}Data`, 'parent1.parent2');
+  await explorer.hasNodeExact(`${processName}Data.d.json`);
+
+  await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
+  await expect(wsPage.quickInputMessage).toBeVisible();
+  await expect(wsPage.quickInputMessage).toHaveText(
+    'A data class with this name and namespace already exists in this project. Continue to use the existing data class, or choose a different namespace to create a new one.'
+  );
 });
