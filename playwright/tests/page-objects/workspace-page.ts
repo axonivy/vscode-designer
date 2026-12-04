@@ -24,17 +24,33 @@ export class WorkspacePage {
     }
   }
 
+  async fillUserInput(input: string) {
+    const textBox = this.quickInputBox.getByRole('textbox');
+    await expect(textBox).toBeFocused();
+    await textBox.fill(input);
+    await expect(textBox).toHaveValue(input);
+  }
+
   async provideUserInput(input?: string) {
     if (input !== undefined) {
-      const textBox = this.quickInputBox.getByRole('textbox');
-      await expect(textBox).toBeFocused();
-      await textBox.fill(input);
-      await expect(textBox).toHaveValue(input);
-      await textBox.press('Enter', { delay: 100 });
-      return;
+      await this.fillUserInput(input);
+      await this.quickInputBox.getByRole('textbox').press('Enter', { delay: 100 });
+    } else {
+      await this.quickInputBox.click();
+      await this.quickInputBox.press('Enter', { delay: 100 });
     }
-    await this.quickInputBox.click({ delay: 100 });
-    await this.quickInputBox.press('Enter', { delay: 100 });
+  }
+
+  async selectFolderFromQuickPick(folderPath: string) {
+    expect(path.isAbsolute(folderPath), 'Folder picker selection requires an absolute path').toBe(true);
+    // Wait for the directory listing to catch up with the path before confirming it.
+    // The picker can rewrite the input while initializing, so retry filling as well.
+    await expect(async () => {
+      await this.fillUserInput(folderPath);
+      await expect(this.quickInputList.getByText(path.basename(folderPath), { exact: true })).toBeVisible({ timeout: 1_000 });
+      await expect(this.quickInputBox.getByRole('textbox')).toHaveValue(folderPath, { timeout: 1_000 });
+    }).toPass({ timeout: 10_000 });
+    await this.page.getByRole('button', { name: 'Select folder', exact: true }).click();
   }
 
   async selectItemFromQuickPick(label: string) {

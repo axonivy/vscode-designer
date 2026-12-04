@@ -10,7 +10,9 @@ test('Export Ivy Project .iar', async ({ wsPage, tmpWorkspace }) => {
   await explorer.addFolder(exportFolderName);
 
   await wsPage.executeCommand('Axon Ivy: Export Project Archive (.iar)', 'prebuiltProject');
-  await wsPage.provideUserInput(path.join(tmpWorkspace!.tmpWorkspacePath, 'target', exportFolderName));
+  await expect(wsPage.quickInputTitle).toContainText('Target folder for .iar file');
+  await wsPage.selectFolderFromQuickPick(path.join(tmpWorkspace!.tmpWorkspacePath, 'target', exportFolderName));
+  await expect(wsPage.quickInputTitle).toContainText('Choose name of export file (without extension .iar)');
   await wsPage.provideUserInput('testExportIar');
   await expect(wsPage.toasts.filter({ hasText: new RegExp('Project archive testExportIar has been exported to') })).toHaveCount(1);
 
