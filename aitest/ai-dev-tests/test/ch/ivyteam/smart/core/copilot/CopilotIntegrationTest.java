@@ -2,7 +2,6 @@ package ch.ivyteam.smart.core.copilot;
 
 import static ch.ivyteam.smart.core.assertion.AspireSpansAssert.assertThat;
 import static org.assertj.core.api.Assertions.assertThat;
-import static ch.ivyteam.smart.core.copilot.AiUtils.findFile;
 import static ch.ivyteam.smart.core.copilot.AiUtils.readJson;
 
 import org.junit.jupiter.api.MethodOrderer;
@@ -68,8 +67,8 @@ public class CopilotIntegrationTest {
         """);
 
     var purchase = rt.ivyWorkspace().path().resolve("purchase");
-    var processDir = purchase.resolve("process");
-    var plantProcess = findFile(processDir, "treePlanting.p.json");
+    var plantProcess = purchase.resolve("process/com/acme/demo/treePlanting.p.json");
+    assertThat(plantProcess).as("process created in the project's default namespace").exists();
     var procJson = readJson(plantProcess);
     assertThat(procJson.get("$schema").asString())
         .as("valid $schema was set by new_process_tool")

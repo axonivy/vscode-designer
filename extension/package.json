@@ -888,8 +888,7 @@
             },
             "namespace": {
               "type": "string",
-              "default": "",
-              "description": "Usually omit: default path is `{projectPath}/process/{name}.p.json`. Only set when explicitly requested, use a namespace that fits into {namespace} of `{projectPath}/process/{namespace}/{name}.p.json`."
+              "description": "Slash-separated namespace. Only set it if the user explicitly requests one. Otherwise, omit it to use the project's default namespace."
             },
             "projectPath": {
               "type": "string",
@@ -897,13 +896,21 @@
             },
             "type": {
               "type": "string",
-              "enum": [
-                "Business Process",
-                "Callable Sub Process",
-                "Web Service Process"
+              "oneOf": [
+                {
+                  "const": "Business Process",
+                  "description": "Use to implement a business case, such as a workflow users can start from their workflow list."
+                },
+                {
+                  "const": "Callable Sub Process",
+                  "description": "Use to reuse logic across processes. Call it with a Call Sub step and map inputs and results."
+                },
+                {
+                  "const": "Web Service Process",
+                  "description": "Use to expose SOAP operations to other applications or processes. No direct user interaction is allowed."
+                }
               ],
-              "default": "Business Process",
-              "description": "Type of the Process to create"
+              "default": "Business Process"
             }
           },
           "required": [

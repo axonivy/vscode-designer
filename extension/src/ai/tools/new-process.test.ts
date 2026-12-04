@@ -1,6 +1,9 @@
 import { expect, test, vi } from 'vitest';
 
-const createProcess = vi.fn().mockResolvedValue(undefined);
+const { createProcess, resolveDefaultNamespace } = vi.hoisted(() => ({
+  createProcess: vi.fn(),
+  resolveDefaultNamespace: vi.fn().mockResolvedValue('com/acme/corp')
+}));
 
 vi.mock('../../engine/engine-manager', () => ({
   IvyEngineManager: {
@@ -13,6 +16,8 @@ vi.mock('../../engine/engine-manager', () => ({
 vi.mock('../../project-explorer/ivy-project-manager', () => ({
   IvyProjectManager: { instance: { getIvyProjects: async () => ['/workspace/purchase'] } }
 }));
+
+vi.mock('../../project-explorer/utils/util', () => ({ resolveDefaultNamespace }));
 
 vi.mock('vscode', () => ({
   l10n: {
@@ -29,14 +34,13 @@ vi.mock('vscode', () => ({
     constructor(public value: string) {}
   },
   Uri: {
-    parse: vi.fn(),
     file: (fsPath: string) => ({ fsPath })
   }
 }));
 
 import { createNewProcess } from './new-process';
 
-test('defaults an omitted namespace to an empty string', async () => {
+test('defaults an omitted namespace to the project namespace', async () => {
   const input = {
     name: 'treePlanting',
     projectPath: '/workspace/purchase',
@@ -46,7 +50,7 @@ test('defaults an omitted namespace to an empty string', async () => {
   await createNewProcess(input);
   expect(createProcess).toHaveBeenCalledWith({
     name: 'treePlanting',
-    namespace: '',
+    namespace: 'com/acme/corp',
     path: '/workspace/purchase',
     kind: 'Business Process'
   });
