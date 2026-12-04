@@ -56,3 +56,68 @@ Make sure that an Engine is running on localhost:8080. It will be used as the ba
 
 - `pnpm run test:playwright:download:vscode`: download latest VSCode Insiders
 - `pnpm run test:playwright`: run all tests against electron app
+
+### Run Playwright tests against code-server in Docker
+
+The Playwright Docker image includes the browsers, Java, Maven, and (when enabled) code-server. These steps start code-server with this checkout and its packaged Designer extension, so Playwright tests can be run from the host, including from the VS Code Playwright Test Explorer.
+
+Build/package the extension first so there is a `.vsix` to install:
+
+```sh
+pnpm install
+pnpm run build
+pnpm run package
+```
+
+Build the image from the repository root:
+
+```sh
+docker build \
+  --file build/Dockerfile.playwright \
+  --build-arg INSTALL_CODE_SERVER=true \
+  --tag vscode-designer-playwright:local \
+  .
+```
+
+Start code-server on port 3000:
+
+```sh
+# Playwright creates temporary workspaces under this directory on the host.
+# Mount it at the same path so code-server in Docker can open those workspaces.
+TMP_DIR="$(node -e 'process.stdout.write(require("fs").realpathSync(require("os").tmpdir()))')"
+
+docker run --detach \
+  --name playwright-code-server \
+  --publish 127.0.0.1:3000:3000 \
+  --volume "$PWD:/workspace" \
+  --volume "$TMP_DIR:$TMP_DIR" \
+  --workdir /workspace \
+  -e VSCODE_PROXY_URI= \
+  vscode-designer-playwright:local \
+  sh -lc 'code-server --install-extension vscjava.vscode-java-pack && \
+    code-server --install-extension "$(ls -t /workspace/extension/*.vsix | head -n 1)" && \
+    exec code-server /workspace --bind-addr 0.0.0.0:3000 --auth none \
+      --disable-telemetry --disable-update-check --disable-workspace-trust'
+```
+
+The temporary-directory mount is important when tests run on the host: they copy fixture projects into the host temp directory and pass that path to code-server. Without the matching mount, code-server reports that the workspace does not exist. Port 3000 is bound to localhost and code-server authentication is disabled, so do not change the port binding to a public interface unless you configure authentication.
+
+Check startup with `docker logs -f playwright-code-server`, then open `http://localhost:3000`. To stop and remove the container:
+
+```sh
+docker rm --force playwright-code-server
+```
+
+To use the VS Code Playwright Test Explorer, close the current VS Code instance and launch it with the flag so the test runner inherits it:
+
+```sh
+RUN_IN_BROWSER=true code .
+```
+
+Then run tests from the Playwright Test Explorer. You can also run them from a terminal in the repository root:
+
+```sh
+RUN_IN_BROWSER=true pnpm run test:playwright:browser
+```
+
+The tests connect to the host-published code-server at `localhost:3000`. From inside the container, `localhost` refers to the container; use `host.docker.internal` to connect to a service running on the host (for example, an Engine on port 8080).
