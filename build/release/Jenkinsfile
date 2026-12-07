@@ -49,8 +49,7 @@ pipeline {
           env.VSIX_PACKAGE_NAME = build.getExtensionName()
           env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${params.milestone ?: sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
           env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
-          def preview = params.milestone || !params.publishToMarket
-          withEnv(["MILESTONE=${params.milestone}", "PREVIEW=${preview}"]) {
+          withEnv(["MILESTONE=${params.milestone}"]) {
             sh 'node scripts/update-package-json.mts'
           }
           sh 'pnpm run package'
