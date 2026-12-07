@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { l10n, window, workspace, type Disposable, type Uri } from 'vscode';
 import { State, type LanguageClient, type Middleware } from 'vscode-languageclient/node';
-import { DidChangeWatchedFilesNotification, FileChangeType, NotificationType, type FileEvent } from 'vscode-languageserver-protocol';
+import { DidChangeWatchedFilesNotification, FileChangeType, type FileEvent } from 'vscode-languageserver-protocol';
 import { DEFAULT_STATUS_MESSAGE_DURATION, newMarkdownString, StatusBar } from '../base/status-bar';
 
 type ValidationEvent = { runId: string } & (
@@ -12,10 +12,10 @@ type ValidationEvent = { runId: string } & (
   | { phase: 'FINISHED'; durationMs: number }
   | { phase: 'FAILED'; durationMs: number; message: string }
 );
-const validationNotification = new NotificationType<ValidationEvent>('ivy/workspaceValidation');
-type ValidationClient = Pick<LanguageClient, 'onDidChangeState' | 'sendNotification' | 'start' | 'initializeResult' | 'name' | 'error'> & {
-  onNotification(type: typeof validationNotification, handler: (event: ValidationEvent) => void): Disposable;
-};
+type ValidationClient = Pick<
+  LanguageClient,
+  'onDidChangeState' | 'onNotification' | 'sendNotification' | 'start' | 'initializeResult' | 'name' | 'error'
+>;
 type Validator = 'Ivy' | 'XHTML';
 type ValidationOutcome = 'FINISHED' | 'SKIPPED' | 'FAILED';
 type ValidationBatch = {
@@ -49,7 +49,7 @@ export class WorkspaceValidation {
   watch(validator: Validator, client: ValidationClient) {
     this.clients.set(validator, client);
     this.subscriptions.push(
-      client.onNotification(validationNotification, event => this.onValidationEvent(validator, event)),
+      client.onNotification('ivy/workspaceValidation', (event: ValidationEvent) => this.onValidationEvent(validator, event)),
       client.onDidChangeState(({ oldState, newState }) => {
         if (oldState === State.Running && newState !== State.Running) {
           this.markUnavailable(validator, 'Language server disconnected.');
@@ -146,7 +146,7 @@ export class WorkspaceValidation {
     this.pulls.set(validator, pull);
     try {
       // Keep diagnostic publishing in the LSP client; only dispatch a pull for a selected participant.
-      await client.sendNotification(DidChangeWatchedFilesNotification.type, { changes: [...changes.values()] });
+      await client.sendNotification(DidChangeWatchedFilesNotification.method, { changes: [...changes.values()] });
       return await next();
     } catch (error) {
       this.finishParticipant(batch, validator, 'FAILED', error instanceof Error ? error.message : String(error));
