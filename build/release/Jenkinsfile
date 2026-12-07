@@ -26,7 +26,11 @@ pipeline {
           }
           env.RELEASE_VERSION = version
           if (params.publishToMarket) {
-            assertReleaseBranch(env.BRANCH_NAME)
+            if (params.milestone) {
+              assertMasterBranch(env.BRANCH_NAME)
+            } else {
+              assertReleaseBranch(env.BRANCH_NAME)
+            }
           }
           assertReleaseVersionFormat(version)
           assertReleaseVersionMatchesExtensionVersion(version, build.getExtensionVersion())
@@ -125,6 +129,12 @@ pipeline {
 def assertReleaseBranch(def branch) {
   if (!isReleasingBranch(branchName: branch)) {
     error 'Releasing is only possible from a release branch.'
+  }
+}
+
+def assertMasterBranch(def branch) {
+  if (branch != 'master') {
+    error 'Releasing Milestones is only possible from the master branch.'
   }
 }
 
