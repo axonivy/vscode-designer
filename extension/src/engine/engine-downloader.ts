@@ -7,7 +7,7 @@ import { askToReloadWindow } from '../base/reload-window';
 import { extensionVersion } from '../version/extension-version';
 import { downloadEngine } from './download';
 import { engineOutputChannel } from './engine-output-channel';
-import { permalinkVersionFromReleaseTrain, pinCurrentReleaseTrain, updateGlobalStateEngineDir } from './engine-release-train';
+import { pinCurrentReleaseTrain, updateGlobalStateEngineDir } from './engine-release-train';
 
 export class EngineDownloader {
   private readonly globalEngieStoragePath: string;
@@ -60,9 +60,10 @@ export class EngineDownloader {
         path.basename(globalStateEngineDir),
         zipName
       );
-      const selection = extensionVersion.isPreview
-        ? await logInformationMessage(message, downloadLabel, cancelLabel)
-        : await logInformationMessage(message, downloadLabel, pinVerionLabel, cancelLabel);
+      const selection =
+        extensionVersion.isFinalRelease || extensionVersion.isMilestone
+          ? await logInformationMessage(message, downloadLabel, pinVerionLabel, cancelLabel)
+          : await logInformationMessage(message, downloadLabel, cancelLabel);
       if (selection === pinVerionLabel) {
         await pinCurrentReleaseTrain(engineVersion?.split('.').slice(0, 3).join('.'));
         return;
@@ -80,7 +81,6 @@ export class EngineDownloader {
   };
 
   private downloadUrl = (releaseTrain: string) => {
-    const permalinkVersion = permalinkVersionFromReleaseTrain(releaseTrain);
-    return `https://developer.axonivy.com/permalink/${permalinkVersion}/axonivy-engine.zip`;
+    return `https://developer.axonivy.com/permalink/${releaseTrain}/axonivy-engine.zip`;
   };
 }

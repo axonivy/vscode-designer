@@ -1,17 +1,24 @@
 import type { ExtensionContext } from 'vscode';
 
-export type ExtensionVersion = { major: number; minor: number; patch: number; isPreview: boolean; isMilestone: boolean; milestone: number };
+export type ExtensionVersion = {
+  major: number;
+  minor: number;
+  patch: number;
+  isFinalRelease: boolean;
+  isMilestone: boolean;
+  milestone: number;
+};
 export let extensionVersion: ExtensionVersion;
 
 export const resolveExtensionVersion = (context: ExtensionContext) => {
-  const isPreview = context.extension.packageJSON.preview === true;
   const rawVersion = context.extension.packageJSON.version;
   if (rawVersion == undefined || typeof rawVersion !== 'string') {
     throw new Error(`Invalid extension version ${rawVersion}`);
   }
+  const isFinalRelease = context.extension.packageJSON.finalRelease === true;
   const milestonePackageJson = context.extension.packageJSON.milestone;
   extensionVersion = {
-    isPreview,
+    isFinalRelease,
     ...parseMilestone(milestonePackageJson),
     ...toVersion(rawVersion)
   };

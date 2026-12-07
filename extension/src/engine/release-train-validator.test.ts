@@ -9,7 +9,7 @@ vi.mock('vscode', () => ({
   }
 }));
 
-const extensionVersion = { major: 13, minor: 2, patch: 999, rawVersion: '13.2.999', isPreview: true, isMilestone: true, milestone: 999 };
+const extensionVersion = { major: 13, minor: 2, patch: 999, rawVersion: '13.2.999', isFinalRelease: false, isMilestone: true, milestone: 999 };
 const validator = new ReleaseTrainValidator(extensionVersion);
 
 const testDir = (engineDir: string) => path.join(__dirname, 'release-train-validator-test', engineDir);
@@ -23,7 +23,7 @@ test('wrong major', async () => {
   expect(await customValidator.validate(testDir('engine'))).toEqual({
     valid: false,
     isDirectory: true,
-    reason: `Engine major version '13.2.10.123' does not match expected major version '14.2.${MIN_PATCH_VERSION}'.`,
+    reason: `Engine major version '13.2.10' does not match expected major version '14.2.${MIN_PATCH_VERSION}'.`,
     engineVersion: '13.2.10.123'
   });
 });
@@ -33,7 +33,7 @@ test('wrong minor', async () => {
   expect(await customValidator.validate(testDir('engine'))).toEqual({
     valid: false,
     isDirectory: true,
-    reason: `Engine minor version '13.2.10.123' does not match expected minor version '13.3.${MIN_PATCH_VERSION}'.`,
+    reason: `Engine minor version '13.2.10' does not match expected minor version '13.3.${MIN_PATCH_VERSION}'.`,
     engineVersion: '13.2.10.123'
   });
 });
@@ -44,83 +44,51 @@ test('wrong patch', async () => {
   expect(await customValidator.validate(testDir('engine'))).toEqual({
     valid: false,
     isDirectory: true,
-    reason: "Engine patch version '13.2.10.123' is older than expected version '13.2.999'.",
+    reason: "Engine patch version '13.2.10' is older than expected version '13.2.999'.",
     engineVersion: '13.2.10.123'
   });
 });
 
-test('invalid when engine directory is does not exist', async () => {
+test('invalid when engine directory does not exist', async () => {
   expect(await validator.validate('path/to/nowhere')).toEqual({
     valid: false,
-    reason: "Invalid release train tag or engine directory 'path/to/nowhere'"
+    reason: "Engine version validation failed, unexpected engine version 'path/to/nowhere'."
   });
 });
 
 test('invalid when util lib is missing', async () => {
-  const result = await validator.validate(testDir('no-util-lib'));
-  expect(result.valid).toBeFalsy();
+  const dir = testDir('no-util-lib');
+  const result = await validator.validate(dir);
+  expect(result).toEqual({
+    valid: false,
+    reason: `Invalid engine directory '${dir}'.`
+  });
 });
 
-test('preview train', async () => {
-  expect(await validator.validate('nightly-14')).toEqual({
-    valid: false,
-    reason:
-      'Release train setting mismatch. Extension Version is a milestone release, but there is a Workspace or User VS Code setting "axonivy.engine.releaseTrain": "nightly-14". Switch the releaseTrain to \'milestone\' or install a non-milestone version of the extension.'
-  });
-  expect((await validator.validate('milestone')).valid).toBeTruthy();
+test('pinned version', async () => {
+  expect((await validator.validate('13.2.999-m999')).valid).toBeTruthy();
+  expect((await validator.validate('13.2.999')).valid).toBeTruthy();
 
-  expect(await validator.validate('Dev')).toEqual({
-    valid: false,
-    reason: "Invalid release train tag or engine directory 'Dev'"
-  });
+  expect((await validator.validate('milestone')).valid).toBeFalsy();
+  expect((await validator.validate('nightly-13')).valid).toBeFalsy();
+  expect((await validator.validate('dev')).valid).toBeFalsy();
   expect((await validator.validate('13')).valid).toBeFalsy();
   expect((await validator.validate('13.2')).valid).toBeFalsy();
-  expect((await validator.validate('13.2.0')).valid).toBeFalsy();
-});
+  expect((await validator.validate('13.2.x')).valid).toBeFalsy();
+  expect((await validator.validate('13.2.999.1')).valid).toBeFalsy();
 
-test('non-milestone preview train', async () => {
-  const validatorNotMilestone = new ReleaseTrainValidator({ ...extensionVersion, isMilestone: false, milestone: 0 });
-  expect((await validatorNotMilestone.validate('nightly-14')).valid).toBeTruthy();
-  expect(await validatorNotMilestone.validate('dev')).toEqual({
+  expect(await validator.validate('12.0.0')).toEqual({
     valid: false,
-    reason: "Invalid release train tag or engine directory 'dev'"
+    reason: `Engine major version '12.0.0' does not match expected major version '13.2.${MIN_PATCH_VERSION}'.`
   });
-  expect(await validatorNotMilestone.validate('nightly')).toEqual({
+  expect(await validator.validate('13.1.0')).toEqual({
     valid: false,
-    reason: "Invalid release train tag or engine directory 'nightly'"
+    reason: `Engine minor version '13.1.0' does not match expected minor version '13.2.${MIN_PATCH_VERSION}'.`
   });
-  expect(await validatorNotMilestone.validate('milestone')).toEqual({
+  const customValidator = new ReleaseTrainValidator(extensionVersion);
+  customValidator.setMinPatchVersion(999);
+  expect(await customValidator.validate('13.2.10')).toEqual({
     valid: false,
-    reason:
-      'Release train setting mismatch. Extension Version is not a milestone release, but there is a Workspace or User VS Code setting "axonivy.engine.releaseTrain": "milestone". Switch the releaseTrain to \'nightly\' or \'dev\', or install a milestone version of the extension.'
+    reason: "Engine patch version '13.2.10' is older than expected version '13.2.999'."
   });
-  expect(await validatorNotMilestone.validate('path/to/nowhere')).toEqual({
-    valid: false,
-    reason: "Invalid release train tag or engine directory 'path/to/nowhere'"
-  });
-});
-
-test('lts train', async () => {
-  const customValidator = new ReleaseTrainValidator({ ...extensionVersion, major: 14, minor: 0, patch: 10, isPreview: false });
-  expect((await customValidator.validate('nightly-14')).valid).toBeTruthy();
-  expect((await customValidator.validate('14')).valid).toBeTruthy();
-  expect((await customValidator.validate(`14.0.${MIN_PATCH_VERSION}`)).valid).toBeTruthy();
-  expect((await customValidator.validate('14.0.999')).valid).toBeTruthy();
-
-  expect(await customValidator.validate('14.b')).toEqual({
-    valid: false,
-    reason: "Invalid release train tag or engine directory '14.b'"
-  });
-  expect((await customValidator.validate('14.0')).valid).toBeFalsy();
-  expect((await customValidator.validate(`14.0.${MIN_PATCH_VERSION - 1}`)).valid).toBeFalsy();
-  expect((await customValidator.validate('14.0.0.')).valid).toBeFalsy();
-  expect((await customValidator.validate('14.1')).valid).toBeFalsy();
-  expect((await customValidator.validate('14.')).valid).toBeFalsy();
-  expect((await customValidator.validate('nightly-14.0')).valid).toBeFalsy();
-  expect((await customValidator.validate('dev')).valid).toBeFalsy();
-  expect((await customValidator.validate('nightly')).valid).toBeFalsy();
-  expect((await customValidator.validate('milestone')).valid).toBeFalsy();
-  expect((await customValidator.validate('Dev')).valid).toBeFalsy();
-  expect((await customValidator.validate('13')).valid).toBeFalsy();
-  expect((await customValidator.validate('13.2')).valid).toBeFalsy();
 });

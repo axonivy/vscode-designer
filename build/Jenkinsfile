@@ -46,7 +46,8 @@ pipeline {
           def versionTimestamp = sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()
           env.VSIX_VERSION = "${extensionVersion.replaceFirst(/\./, '')}.${versionTimestamp}"
           env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
-          sh 'pnpm run package'
+          sh 'node scripts/update-package-json.mts'
+          sh 'pnpm run package --pre-release'
           archiveArtifacts artifacts: "extension/${env.VSIX_FILE_NAME}"
         }
       }

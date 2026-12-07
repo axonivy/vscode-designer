@@ -12,7 +12,7 @@ pipeline {
   parameters {
     string(name: 'version', defaultValue: '', description: 'Version to release (e.g. \'14.0.2\').')
     booleanParam(name: 'publishToMarket', defaultValue: false, description: 'Publish to VS Code Marketplace?')
-    string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Unset or empty publishes as a normal non-milestone release with the date timestamp.")
+    string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Milestone releases are only possible from the master branch. Unset or empty publishes as a normal non-milestone release.")
   }
 
   stages {
@@ -51,9 +51,9 @@ pipeline {
         script {
           def build = load 'build/build.groovy'
           env.VSIX_PACKAGE_NAME = build.getExtensionName()
-          env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${params.milestone ?: sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
+          env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
           env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
-          withEnv(["MILESTONE=${params.milestone}"]) {
+          withEnv(["MILESTONE=${params.milestone}", "FINAL_RELEASE=true"]) {
             sh 'node scripts/update-package-json.mts'
           }
           sh 'pnpm run package'

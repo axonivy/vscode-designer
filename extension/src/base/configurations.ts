@@ -30,7 +30,7 @@ export const config = {
     await configs().update('axonivy.process.animation.animate', animate);
   },
 
-  setReleaseTrainOnWorkspaceLevel: async (releaseTrain: string) => {
+  setReleaseTrainOnWorkspaceLevel: async (releaseTrain?: string) => {
     await configs().update('axonivy.engine.releaseTrain', releaseTrain, false);
   }
 };
