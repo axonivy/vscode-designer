@@ -64,7 +64,7 @@ export default class ProcessEditorProvider extends GlspEditorProvider {
       new ProcessEditorProvider(context, ivyVscodeConnector, websocketUrl),
       {
         webviewOptions: { retainContextWhenHidden: true },
-        supportsMultipleEditorsPerDocument: false
+        supportsMultipleEditorsPerDocument: true
       }
     );
 
