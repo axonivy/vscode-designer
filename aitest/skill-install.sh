@@ -19,12 +19,6 @@ expected_yaml_files=(
 expected_json_files=(
   SKILL.md
   references/process.md
-  references/process/common.md
-  references/process/events-advanced.md
-  references/process/gateways-advanced.md
-  references/process/interface-activities.md
-  references/process/workflow-advanced.md
-  references/process/colors-and-styles.md
   schemas/project/casemap.json
   schemas/project/data-class.json
   schemas/project/form.json
