@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { l10n, Uri } from 'vscode';
+import { InputBoxValidationSeverity, l10n, Uri, type InputBoxValidationMessage } from 'vscode';
 import { localizeProcessKind } from '../base/localized-labels';
 import { logErrorMessage } from '../base/logging-util';
 import type { CreateProcessParams } from '../engine/api/engine-api';
@@ -33,8 +33,12 @@ interface NewProcessState extends MSStateBase {
 }
 
 export const addNewProcess = async (selectionContext: AddCommandSelectionContext, kind: ProcessKind = 'Business Process', pid?: string) => {
-  const validateFinal = async (typedProcessNamespace: string): Promise<string | undefined> => {
-    return validateDotSeparatedName(typedProcessNamespace) ?? (await validateNotExisting(typedProcessNamespace));
+  const validateFinal = async (typedProcessNamespace: string): Promise<string | InputBoxValidationMessage | undefined> => {
+    return (
+      validateDotSeparatedName(typedProcessNamespace) ??
+      (await validateNotExisting(typedProcessNamespace)) ??
+      (await validateNotExistingDataClass(typedProcessNamespace))
+    );
   };
 
   const validateNotExisting = async (typedProcessNamespace: string): Promise<string | undefined> => {
@@ -45,6 +49,22 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
     ).fsPath;
     if (fs.existsSync(absPathProcessFile)) {
       return l10n.t('A process with this name and namespace already exists in this project.');
+    }
+  };
+
+  const validateNotExistingDataClass = async (typedProcessNamespace: string): Promise<InputBoxValidationMessage | undefined> => {
+    const projectPath = newProcessData.project?.path ?? '';
+    const name = newProcessData.name ?? '';
+    const absPathDataClassFile = Uri.file(
+      path.join(projectPath, 'dataclass', sanitizeNamespaceForPath(typedProcessNamespace), `${name}Data.d.json`)
+    ).fsPath;
+    if (fs.existsSync(absPathDataClassFile)) {
+      return {
+        message: l10n.t(
+          'A data class with this name and namespace already exists in this project. Continue to use the existing data class, or choose a different namespace to create a new one.'
+        ),
+        severity: InputBoxValidationSeverity.Warning
+      };
     }
   };
 
