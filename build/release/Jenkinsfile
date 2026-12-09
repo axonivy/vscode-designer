@@ -107,7 +107,8 @@ pipeline {
               sh "git push -u origin ${targetBranch}"
 
               def title = "Prepare for next development cycle (${env.BRANCH_NAME})"
-              def message = ":warning: merge this PR only if you verified the Designer is available on [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=axonivy.vscode-designer-${env.RELEASE_VERSION.tokenize('.')[0]})."
+              def build = load 'build/build.groovy'
+              def message = ":warning: merge this PR only if you verified the Designer is available on [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=axonivy.${build.getExtensionName()})."
               withCredentials([file(credentialsId: 'github-ivyteam-token-repo-manager', variable: 'tokenFile')]) {
                 sh "gh auth login --with-token < ${tokenFile}"
                 sh "gh pr create --title '${title}' --body '${message}' --head ${targetBranch} --base ${env.BRANCH_NAME}"

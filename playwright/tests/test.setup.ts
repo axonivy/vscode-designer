@@ -3,6 +3,7 @@ import { resolveCliArgsFromVSCodeExecutablePath } from '@vscode/test-electron';
 import { exec, execFileSync, type ExecException } from 'child_process';
 import { promisify } from 'node:util';
 import path from 'path';
+import extensionPackage from '../../extension/package.json' with { type: 'json' };
 import { runDownloadAndUnzipVSCode } from './utils/download-vscode';
 
 const execAsync = promisify(exec);
@@ -56,7 +57,7 @@ setup('Setup', async ({}) => {
       '--install-extension',
       'vscjava.vscode-java-pack',
       '--install-extension',
-      'axonivy.vscode-designer-14',
+      `axonivy.${extensionPackage.name}`,
       '--extensions-dir',
       extensionDir
     ];

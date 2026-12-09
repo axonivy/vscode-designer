@@ -64,9 +64,10 @@ if [[ -z "${DESIGNER_VSIX_NAME}" ]]; then
 	exit 1
 fi
 echo "Installing ${DESIGNER_VSIX_NAME}"
+DESIGNER_EXTENSION_ID="$(node -p "'axonivy.' + require('/extension/package.json').name")"
 run_code --install-extension "/extension/${DESIGNER_VSIX_NAME}" --extensions-dir "${EXTENSIONS_DIR}"
-if ! run_code --list-extensions --extensions-dir "${EXTENSIONS_DIR}" | grep -q '^axonivy.vscode-designer-14$'; then
-	echo "Expected extension axonivy.vscode-designer-14 is not installed in ${EXTENSIONS_DIR}" >&2
+if ! run_code --list-extensions --extensions-dir "${EXTENSIONS_DIR}" | grep -Fqx "${DESIGNER_EXTENSION_ID}"; then
+	echo "Expected extension ${DESIGNER_EXTENSION_ID} is not installed in ${EXTENSIONS_DIR}" >&2
 	exit 1
 fi
 
