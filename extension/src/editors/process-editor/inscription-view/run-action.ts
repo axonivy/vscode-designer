@@ -23,7 +23,6 @@ export const handleRunAction = async (args: InscriptionActionArgs) => {
       l10n.t('Installing extension {0}...', payload.extensionId)
     );
     if (!extensionInstalled) {
-      logErrorMessage(l10n.t('Installation of extension {0} failed, command will not be executed.', payload.extensionId));
       return;
     }
   }
@@ -37,11 +36,11 @@ export const handleRunAction = async (args: InscriptionActionArgs) => {
 };
 
 const parseRunActionPayload = (value: string): RunActionPayload | undefined => {
-  const [protocol, extensionId, commandId, rawArgs] = value.split(':');
+  const [protocol, extensionId, commandId, ...argParts] = value.split(':');
+  const rawArgs = argParts.join(':');
   if (protocol !== 'vscode' || !commandId || commandId === 'null') {
     return;
   }
-
   const args = rawArgs ? rawArgs.split(',').filter(arg => arg !== '') : [];
   return {
     extensionId: extensionId && extensionId !== 'null' ? extensionId : undefined,

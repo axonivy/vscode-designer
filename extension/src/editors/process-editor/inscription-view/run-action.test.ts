@@ -41,6 +41,13 @@ test('skips extension installation when no extension id is set', async () => {
   expect(mocks.executeCommand).toHaveBeenCalledExactlyOnceWith('extension.run', 'first');
 });
 
+test('preserves colons in URL arguments while splitting comma-separated arguments', async () => {
+  await handleRunAction(actionArgs('vscode::extension.run:https://example.com:8443/path,second'));
+
+  expect(mocks.ensureExtensionInstalled).not.toHaveBeenCalled();
+  expect(mocks.executeCommand).toHaveBeenCalledExactlyOnceWith('extension.run', 'https://example.com:8443/path', 'second');
+});
+
 test('skips extension installation when extension id is the string null', async () => {
   await handleRunAction(actionArgs('vscode:null:extension.run:first'));
 
