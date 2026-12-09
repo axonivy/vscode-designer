@@ -668,6 +668,7 @@
               "dataclass": true,
               "form": true,
               "java-index": true,
+              "library": true,
               "process": true,
               "restclient": true,
               "role": true,
@@ -692,6 +693,10 @@
               "java-index": {
                 "type": "boolean",
                 "description": "%setting.validation.java%"
+              },
+              "library": {
+                "type": "boolean",
+                "description": "%setting.validation.library%"
               },
               "process": {
                 "type": "boolean",

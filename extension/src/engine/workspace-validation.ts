@@ -33,6 +33,8 @@ const fileTriggers = [
   { pattern: '**/jandex.idx', participants: validators },
   { pattern: '**/*.f.json', participants: ['Ivy'] },
   { pattern: '**/config/*.yaml', participants: ['Ivy'] },
+  { pattern: '**/pom.xml', participants: ['Ivy'] },
+  { pattern: '**/target/ivy-deps/ivy-version.txt', participants: ['Ivy'] },
   { pattern: '**/*.xhtml', participants: ['XHTML'] }
 ] as const;
 const batchPrefix = (batch: ValidationBatch) => `[${batch.id.slice(-6)}]`;
