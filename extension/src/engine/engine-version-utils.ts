@@ -1,13 +1,13 @@
 import type { ExtensionVersion } from '../version/extension-version';
 
-export const defaultReleaseTrain = (version: ExtensionVersion) => {
+export const defaultEngineVersion = (version: ExtensionVersion) => {
   if (version.isFinalRelease || version.isMilestone) {
-    return exactReleaseTrain(version);
+    return exactEngineVersion(version);
   }
-  return nightlyTrain(version.major);
+  return nightlyEngineVersion(version.major);
 };
 
-export const exactReleaseTrain = (version: ExtensionVersion) => {
+export const exactEngineVersion = (version: ExtensionVersion) => {
   const release = `${version.major}.${version.minor}.${version.patch}`;
   if (version.isMilestone) {
     return `${release}-m${version.milestone}`;
@@ -15,4 +15,4 @@ export const exactReleaseTrain = (version: ExtensionVersion) => {
   return release;
 };
 
-const nightlyTrain = (major: number) => `nightly-${major}`;
+const nightlyEngineVersion = (major: number) => `nightly-${major}`;

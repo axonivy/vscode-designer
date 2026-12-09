@@ -1,6 +1,6 @@
 import path from 'path';
 import { expect, test, vi } from 'vitest';
-import { MIN_PATCH_VERSION, ReleaseTrainValidator } from './release-train-validator';
+import { MIN_PATCH_VERSION, EngineVersionValidator } from './engine-version-validator';
 
 vi.mock('vscode', () => ({
   l10n: {
@@ -10,16 +10,16 @@ vi.mock('vscode', () => ({
 }));
 
 const extensionVersion = { major: 13, minor: 2, patch: 999, rawVersion: '13.2.999', isFinalRelease: false, isMilestone: true, milestone: 999 };
-const validator = new ReleaseTrainValidator(extensionVersion);
+const validator = new EngineVersionValidator(extensionVersion);
 
-const testDir = (engineDir: string) => path.join(__dirname, 'release-train-validator-test', engineDir);
+const testDir = (engineDir: string) => path.join(__dirname, 'engine-version-validator-test', engineDir);
 
 test('valid sample', async () => {
   expect(await validator.validate(testDir('engine'))).toEqual({ valid: true, isDirectory: true, engineVersion: '13.2.10.123' });
 });
 
 test('wrong major', async () => {
-  const customValidator = new ReleaseTrainValidator({ ...extensionVersion, major: 14 });
+  const customValidator = new EngineVersionValidator({ ...extensionVersion, major: 14 });
   expect(await customValidator.validate(testDir('engine'))).toEqual({
     valid: false,
     isDirectory: true,
@@ -29,7 +29,7 @@ test('wrong major', async () => {
 });
 
 test('wrong minor', async () => {
-  const customValidator = new ReleaseTrainValidator({ ...extensionVersion, minor: 3 });
+  const customValidator = new EngineVersionValidator({ ...extensionVersion, minor: 3 });
   expect(await customValidator.validate(testDir('engine'))).toEqual({
     valid: false,
     isDirectory: true,
@@ -39,7 +39,7 @@ test('wrong minor', async () => {
 });
 
 test('wrong patch', async () => {
-  const customValidator = new ReleaseTrainValidator(extensionVersion);
+  const customValidator = new EngineVersionValidator(extensionVersion);
   customValidator.setMinPatchVersion(999);
   expect(await customValidator.validate(testDir('engine'))).toEqual({
     valid: false,
@@ -52,7 +52,7 @@ test('wrong patch', async () => {
 test('invalid when engine directory does not exist', async () => {
   expect(await validator.validate('path/to/nowhere')).toEqual({
     valid: false,
-    reason: "Engine version validation failed, unexpected engine version 'path/to/nowhere'."
+    reason: "Engine version validation failed, unexpected Engine version or path 'path/to/nowhere'."
   });
 });
 
@@ -85,7 +85,7 @@ test('pinned version', async () => {
     valid: false,
     reason: `Engine minor version '13.1.0' does not match expected minor version '13.2.${MIN_PATCH_VERSION}'.`
   });
-  const customValidator = new ReleaseTrainValidator(extensionVersion);
+  const customValidator = new EngineVersionValidator(extensionVersion);
   customValidator.setMinPatchVersion(999);
   expect(await customValidator.validate('13.2.10')).toEqual({
     valid: false,

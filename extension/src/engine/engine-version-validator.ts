@@ -5,7 +5,7 @@ import { type ExtensionVersion } from '../version/extension-version';
 
 export const MIN_PATCH_VERSION = 3; // to be maintained manually
 
-export class ReleaseTrainValidator {
+export class EngineVersionValidator {
   private minPatchVersion = MIN_PATCH_VERSION;
 
   constructor(private readonly extensionVersion: ExtensionVersion) {}
@@ -14,11 +14,11 @@ export class ReleaseTrainValidator {
     this.minPatchVersion = min;
   };
 
-  public validate = async (releaseTrain: string): Promise<{ valid: boolean; isDirectory?: boolean; reason?: string }> => {
-    if (this.isDirectory(releaseTrain)) {
-      return await this.isValidEngineDir(releaseTrain);
+  public validate = async (engineVersion: string): Promise<{ valid: boolean; isDirectory?: boolean; reason?: string }> => {
+    if (this.isDirectory(engineVersion)) {
+      return await this.isValidEngineDir(engineVersion);
     }
-    return this.isValidEngineVersion(releaseTrain);
+    return this.isValidEngineVersion(engineVersion);
   };
 
   private isDirectory = (engineDir: string) => {
@@ -65,7 +65,7 @@ export class ReleaseTrainValidator {
     if (!versionParts) {
       return {
         valid: false,
-        reason: l10n.t("Engine version validation failed, unexpected engine version '{0}'.", engineVersion)
+        reason: l10n.t("Engine version validation failed, unexpected Engine version or path '{0}'.", engineVersion)
       };
     }
     const minEngineVersion = `${this.extensionVersion.major}.${this.extensionVersion.minor}.${this.minPatchVersion}`;

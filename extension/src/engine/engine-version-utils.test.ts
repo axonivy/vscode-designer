@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest';
-import { defaultReleaseTrain } from './release-train-utils';
+import { defaultEngineVersion } from './engine-version-utils';
 
-describe('defaultReleaseTrain', () => {
+describe('defaultEngineVersion', () => {
   test('nightly', () => {
     expect(
-      defaultReleaseTrain({
+      defaultEngineVersion({
         major: 14,
         minor: 0,
         patch: 2,
@@ -14,7 +14,7 @@ describe('defaultReleaseTrain', () => {
       })
     ).toEqual('nightly-14');
     expect(
-      defaultReleaseTrain({
+      defaultEngineVersion({
         major: 15,
         minor: 1,
         patch: 0,
@@ -28,7 +28,7 @@ describe('defaultReleaseTrain', () => {
   describe('exact', () => {
     test('milestone', () => {
       expect(
-        defaultReleaseTrain({
+        defaultEngineVersion({
           major: 15,
           minor: 1,
           patch: 0,
@@ -38,7 +38,7 @@ describe('defaultReleaseTrain', () => {
         })
       ).toEqual('15.1.0-m1');
       expect(
-        defaultReleaseTrain({
+        defaultEngineVersion({
           major: 17,
           minor: 2,
           patch: 1,
@@ -51,7 +51,7 @@ describe('defaultReleaseTrain', () => {
 
     test('finalRelease', () => {
       expect(
-        defaultReleaseTrain({
+        defaultEngineVersion({
           major: 14,
           minor: 0,
           patch: 3,
@@ -61,7 +61,7 @@ describe('defaultReleaseTrain', () => {
         })
       ).toEqual('14.0.3');
       expect(
-        defaultReleaseTrain({
+        defaultEngineVersion({
           major: 16,
           minor: 0,
           patch: 7,

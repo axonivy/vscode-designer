@@ -45,9 +45,9 @@ import type { ImportProjectsBody, ProductInstallParams } from './api/generated/c
 import { IvyDiagnostics } from './diagnostics';
 import { EngineDownloader } from './engine-downloader';
 import { engineOutputChannel } from './engine-output-channel';
-import { engineDirFromGlobalState, engineReleaseTrain, switchEngineReleaseTrain, updateGlobalStateEngineDir } from './engine-release-train';
+import { configureEngineVersion, engineDirFromGlobalState, engineVersion, updateGlobalStateEngineDir } from './engine-version';
 import { EngineRunner } from './engine-runner';
-import { ReleaseTrainValidator } from './release-train-validator';
+import { EngineVersionValidator } from './engine-version-validator';
 import { WebIdeWebSocketProvider } from './web-ide-ws/web-ide-websocket-provider';
 import { WorkspaceValidation } from './workspace-validation';
 
@@ -82,50 +82,50 @@ export class IvyEngineManager {
     if (!config.engineRunByExtension()) {
       return; // ok to be undefined, e.g. in cloud setup
     }
-    const releaseTrain = engineReleaseTrain();
-    const releaseTrainValidator = new ReleaseTrainValidator(extensionVersion);
-    if (config.engineReleaseTrain()) {
-      const validationResult = await releaseTrainValidator.validate(releaseTrain);
+    const selectedEngineVersion = engineVersion();
+    const engineVersionValidator = new EngineVersionValidator(extensionVersion);
+    if (config.engineVersion()) {
+      const validationResult = await engineVersionValidator.validate(selectedEngineVersion);
       if (!validationResult.valid) {
-        return this.handleInvalidReleaseTrain(validationResult.reason);
+        return this.handleInvalidEngineVersion(validationResult.reason);
       }
       if (validationResult.isDirectory) {
-        this.resolvedEngineDir = releaseTrain;
-        return releaseTrain;
+        this.resolvedEngineDir = selectedEngineVersion;
+        return selectedEngineVersion;
       }
     }
     const engineDownloader = new EngineDownloader(this.context);
-    const globalStateEngineDir = engineDirFromGlobalState(this.context, releaseTrain);
+    const globalStateEngineDir = engineDirFromGlobalState(this.context, selectedEngineVersion);
     if (globalStateEngineDir) {
-      const result = await releaseTrainValidator.isValidEngineDir(globalStateEngineDir);
+      const result = await engineVersionValidator.isValidEngineDir(globalStateEngineDir);
       if (result.valid) {
-        engineDownloader.tryToUpdateDevEngine(releaseTrain, globalStateEngineDir, result.engineVersion);
+        engineDownloader.tryToUpdateDevEngine(selectedEngineVersion, globalStateEngineDir, result.engineVersion);
         this.resolvedEngineDir = globalStateEngineDir;
         return globalStateEngineDir;
       }
     }
-    const newEngineDir = await engineDownloader.loadReleaseTrain(releaseTrain);
-    if ((await releaseTrainValidator.isValidEngineDir(newEngineDir)).valid) {
-      await updateGlobalStateEngineDir(this.context, releaseTrain, newEngineDir);
+    const newEngineDir = await engineDownloader.loadEngineVersion(selectedEngineVersion);
+    if ((await engineVersionValidator.isValidEngineDir(newEngineDir)).valid) {
+      await updateGlobalStateEngineDir(this.context, selectedEngineVersion, newEngineDir);
       this.resolvedEngineDir = newEngineDir;
       return newEngineDir;
     }
     logErrorMessage(l10n.t('Downloaded engine is invalid: {0}', newEngineDir));
   }
 
-  private async handleInvalidReleaseTrain(reason?: string) {
+  private async handleInvalidEngineVersion(reason?: string) {
     const errorMessage = l10n.t('Engine version pin validation failed: {0}', reason ?? '');
     engineOutputChannel.appendLine(errorMessage);
-    const newTrain = await switchEngineReleaseTrain(errorMessage);
-    if (!newTrain) {
-      return logErrorMessage(l10n.t('No engine release train selected.'));
+    const selectedEngineVersion = await configureEngineVersion(errorMessage);
+    if (!selectedEngineVersion) {
+      return logErrorMessage(l10n.t('No Engine version selected.'));
     }
     return await this.resolveEngineDir();
   }
 
-  async switchEngineReleaseTrain() {
-    if (await switchEngineReleaseTrain()) {
-      await askToReloadWindow(l10n.t('Engine release train switched'));
+  async configureEngineVersion() {
+    if (await configureEngineVersion()) {
+      await askToReloadWindow(l10n.t('Engine version changed'));
     }
   }
 
