@@ -11,6 +11,7 @@ import org.testcontainers.DockerClientFactory;
 import org.testcontainers.containers.GenericContainer;
 
 import com.github.dockerjava.api.exception.NotFoundException;
+import tools.jackson.databind.ObjectMapper;
 
 import ch.ivyteam.smart.core.aspire.AspireAPI;
 import ch.ivyteam.smart.core.aspire.AspireContainer;
@@ -27,6 +28,7 @@ import ch.ivyteam.smart.core.report.SysoutReporter;
 
 public class AgentRuntime {
   private static final String NETWORK_NAME = "smart-test-network";
+  private static final ObjectMapper JSON = new ObjectMapper();
 
   /*
    * Reuse containers between test runs to speed up development.
@@ -43,6 +45,7 @@ public class AgentRuntime {
   private Path ivyWorkspace;
   private IvyWorkspaceSetup workspaceSetup;
   private Path userData;
+  private String designerExtensionId;
 
   private final AiTestReport reporter = new AiTestReport();
   private MarkdownReporter markdown;
@@ -58,6 +61,7 @@ public class AgentRuntime {
 
     Path workspaceRoot = findWorkspaceRoot();
     Path extensionDir = workspaceRoot.resolve("extension");
+    designerExtensionId = readDesignerExtensionId(extensionDir.resolve("package.json"));
     workspaceSetup = new IvyWorkspaceSetup(workspaceRoot);
     ivyWorkspace = workspaceSetup.initialize(reuseContainers);
     Path mcp = workspaceRoot.resolve("aitest/mcp.sh");
@@ -163,8 +167,7 @@ public class AgentRuntime {
     if (ivyEngine != null) {
       return ivyEngine;
     }
-    Path engines = userData.resolve("User").resolve("globalStorage").resolve("axonivy.vscode-designer-14")
-        .resolve("engines");
+    Path engines = userData.resolve("User").resolve("globalStorage").resolve(designerExtensionId).resolve("engines");
     var engineDirs = engines.toFile().listFiles();
     if (engineDirs == null || engineDirs.length == 0) {
       throw new IllegalStateException("No Ivy engines found under " + engines);
@@ -173,6 +176,17 @@ public class AgentRuntime {
     ivyEngine = new IvyEngine(firstEngine);
     return ivyEngine;
   }
+
+  private static String readDesignerExtensionId(Path extensionManifest) {
+    try {
+      var manifest = JSON.readValue(Files.readString(extensionManifest), ExtensionManifest.class);
+      return "axonivy." + manifest.name();
+    } catch (IOException ex) {
+      throw new UncheckedIOException("Failed to read Designer extension manifest " + extensionManifest, ex);
+    }
+  }
+
+  private record ExtensionManifest(String name) {}
 
   private static void ensureNetworkExists() {
     var dockerClient = DockerClientFactory.instance().client();
