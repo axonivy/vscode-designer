@@ -33,19 +33,13 @@ test('Install up-to-date product with maven-dependency from Market website', asy
   const explorer = new FileExplorer(wsPage);
   await explorer.installProduct('excel-connector');
   await wsPage.provideUserInput(version);
-  const header = wsPage.page.locator('div.quick-input-header');
-  const checkbox = header.getByRole('checkbox', { name: 'Toggle all checkboxes' });
-  await checkbox.check();
   await wsPage.provideUserInput();
   await expect(wsPage.quickInputBox).toBeVisible();
   await wsPage.provideUserInput(prebuiltProjectName);
   await output.expectLogEntry('Success - Deploying IAR dependencies');
   await output.expectLogEntry('Success - Invalidating class loader');
 
-  // Ask ivy-lmu
-  // Why should this be true? Installing a demo will put it into our workspace?
-  // await explorer.hasNoNodeExact('excel-connector-demo');
-
+  await explorer.hasNodeExact('excel-connector-demo');
   await explorer.hasNoNodeExact('excel-connector');
 
   const projectExplorer = new ProjectExplorerView(wsPage);
