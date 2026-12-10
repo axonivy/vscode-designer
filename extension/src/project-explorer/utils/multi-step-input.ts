@@ -3,7 +3,7 @@ import type { InputBox, InputBoxValidationMessage, QuickInput, QuickPickItem } f
 import { Disposable, InputBoxValidationSeverity, l10n, QuickInputButtons, Uri, window } from 'vscode';
 import { logErrorMessage } from '../../base/logging-util';
 import { type AddCommandSelectionContext } from '../ivy-project-explorer';
-import { resolveNamespaceFromPath, type ResourceDirectoryTarget } from './util';
+import { resolveDotSeparatedNamespaceFromPath, type ResourceDirectoryTarget } from './util';
 
 export class MultiStepCancelledError extends Error {
   constructor(message?: string) {
@@ -70,7 +70,11 @@ export const resolveAddCommandSelectionContext = async (
   if (!uriFromSelection) {
     return { projectFromSelection: projectFromSelection, namespaceFromSelection: undefined };
   }
-  const namespaceFromSelection = await resolveNamespaceFromPath(uriFromSelection, projectPathFromSelection, resourceDirectoryTarget);
+  const namespaceFromSelection = await resolveDotSeparatedNamespaceFromPath(
+    uriFromSelection,
+    projectPathFromSelection,
+    resourceDirectoryTarget
+  );
   return { projectFromSelection, namespaceFromSelection };
 };
 
@@ -93,7 +97,7 @@ export const overrideProjectDefaultNamespaceIfAllowed = async <S extends MSState
     return;
   }
   if (previousProject === undefined || state.project.path !== previousProject.path) {
-    const projectDefaultNamespace = await resolveNamespaceFromPath(
+    const projectDefaultNamespace = await resolveDotSeparatedNamespaceFromPath(
       Uri.file(state.project.path),
       state.project.path,
       resourceDirectoryTarget

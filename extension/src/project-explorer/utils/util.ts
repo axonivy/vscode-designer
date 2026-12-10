@@ -21,8 +21,7 @@ const defaultNamespaceOf = (projecDir: string) => {
   );
 };
 
-// Returns the namespace dot-separated (e.g. "a.b") for all targets, as expected by the input wizards
-export const resolveNamespaceFromPath = async (selectedUri: Uri, projectDir: string, target: ResourceDirectoryTarget) => {
+export const resolveDotSeparatedNamespaceFromPath = async (selectedUri: Uri, projectDir: string, target: ResourceDirectoryTarget) => {
   let fileStat: FileStat;
   try {
     fileStat = await workspace.fs.stat(selectedUri);

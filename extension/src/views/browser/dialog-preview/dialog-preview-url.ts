@@ -4,7 +4,7 @@ import { logErrorMessage } from '../../../base/logging-util';
 import { IvyEngineManager } from '../../../engine/engine-manager';
 import { IvyProjectManager } from '../../../project-explorer/ivy-project-manager';
 import { treeUriToProjectPath } from '../../../project-explorer/tree-selection';
-import { resolveNamespaceFromPath } from '../../../project-explorer/utils/util';
+import { resolveDotSeparatedNamespaceFromPath } from '../../../project-explorer/utils/util';
 import { stripTrailingSeparator } from '../../../utils/path-utils';
 import { getActiveDialogPreviewDocument } from './active-dialog-preview-document';
 import { buildDialogPreviewUrl } from './dialog-preview-url-builder';
@@ -35,7 +35,7 @@ export const dialogPreviewUrl = async (devContextPath: string) => {
     return undefined;
   }
 
-  const namespace = await resolveNamespaceFromPath(document.uri, projectPath, 'dialog');
+  const namespace = await resolveDotSeparatedNamespaceFromPath(document.uri, projectPath, 'dialog');
   if (!namespace || !dialogName) {
     logErrorMessage(l10n.t('Failed to derive preview information from the active dialog file.'));
     return undefined;
