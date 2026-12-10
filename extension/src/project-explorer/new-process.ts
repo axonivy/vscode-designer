@@ -119,7 +119,7 @@ export const addNewProcess = async (selectionContext: AddCommandSelectionContext
     state.namespace = await input.showTextInput({
       title: state.dialogTitle,
       titleSuffix: l10n.t('Choose namespace'),
-      placeholder: l10n.t('Enter Namespace separated by "/". Allowed characters: a-z, A-Z, 0-9, _, /'),
+      placeholder: l10n.t('Enter Namespace separated by ".". Allowed characters: a-z, A-Z, 0-9, _, .'),
       currentStep: state.currentStep,
       totalSteps: state.totalSteps,
       value: state.namespace,
