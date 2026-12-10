@@ -60,7 +60,7 @@ test.describe('Engine not started by extension', () => {
 
     await wsPage.fillUserInput('invalid');
     await expect(wsPage.quickInputMessage).toBeVisible();
-    await expect(wsPage.quickInputMessage).toHaveText("Engine version validation failed, unexpected engine version 'invalid'.");
+    await expect(wsPage.quickInputMessage).toHaveText("Engine version validation failed, unexpected Engine version or path 'invalid'.");
 
     const validVersion = `${extensionPackage.version.split('.').slice(0, 2).join('.')}.999`;
     await wsPage.provideUserInput(validVersion);
