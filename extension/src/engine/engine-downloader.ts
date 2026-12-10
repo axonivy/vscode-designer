@@ -7,7 +7,7 @@ import { askToReloadWindow } from '../base/reload-window';
 import { extensionVersion } from '../version/extension-version';
 import { downloadEngine } from './download';
 import { engineOutputChannel } from './engine-output-channel';
-import { pinCurrentReleaseTrain, updateGlobalStateEngineDir } from './engine-release-train';
+import { pinCurrentEngineVersion, updateGlobalStateEngineDir } from './engine-version';
 
 export class EngineDownloader {
   private readonly globalEngieStoragePath: string;
@@ -15,7 +15,7 @@ export class EngineDownloader {
   constructor(readonly context: ExtensionContext) {
     this.globalEngieStoragePath = Uri.joinPath(context.globalStorageUri, 'engines').fsPath;
   }
-  loadReleaseTrain = async (releaseTrain: string) => {
+  loadEngineVersion = async (engineVersion: string) => {
     return await window.withProgress(
       { location: ProgressLocation.Notification, title: l10n.t('Downloading Axon Ivy Engine'), cancellable: false },
       async progress => {
@@ -23,7 +23,7 @@ export class EngineDownloader {
           progress.report({ message });
           engineOutputChannel.appendLine(message);
         };
-        const url = this.downloadUrl(releaseTrain);
+        const url = this.downloadUrl(engineVersion);
         try {
           return await downloadEngine(url, this.globalEngieStoragePath, logger);
         } catch (error) {
@@ -34,9 +34,9 @@ export class EngineDownloader {
     );
   };
 
-  tryToUpdateDevEngine = async (releaseTrain: string, globalStateEngineDir: string, engineVersion?: string) => {
+  tryToUpdateDevEngine = async (engineVersion: string, globalStateEngineDir: string, currentEngineVersion?: string) => {
     try {
-      const url = this.downloadUrl(releaseTrain);
+      const url = this.downloadUrl(engineVersion);
       const response = await fetch(url);
       if (!response.ok) {
         return;
@@ -46,7 +46,7 @@ export class EngineDownloader {
       if (fs.existsSync(enginePath)) {
         if (globalStateEngineDir !== enginePath) {
           engineOutputChannel.appendLine(`New Axon Ivy Engine version available locally, updating Engine path to ${enginePath}`);
-          await updateGlobalStateEngineDir(this.context, releaseTrain, enginePath);
+          await updateGlobalStateEngineDir(this.context, engineVersion, enginePath);
           await askToReloadWindow(l10n.t('Axon Ivy Engine updated'));
         }
         return;
@@ -55,8 +55,8 @@ export class EngineDownloader {
       const pinVerionLabel = l10n.t('Pin current version');
       const cancelLabel = l10n.t('Cancel');
       const message = l10n.t(
-        'There is a new Axon Ivy Engine version available for release train {0}, switch from {1} to {2}',
-        releaseTrain,
+        "A newer Axon Ivy Engine is available for '{0}': switch from {1} to {2}",
+        engineVersion,
         path.basename(globalStateEngineDir),
         zipName
       );
@@ -65,7 +65,7 @@ export class EngineDownloader {
           ? await logInformationMessage(message, downloadLabel, pinVerionLabel, cancelLabel)
           : await logInformationMessage(message, downloadLabel, cancelLabel);
       if (selection === pinVerionLabel) {
-        await pinCurrentReleaseTrain(engineVersion?.split('.').slice(0, 3).join('.'));
+        await pinCurrentEngineVersion(currentEngineVersion?.split('.').slice(0, 3).join('.'));
         return;
       }
       if (selection !== downloadLabel) {
@@ -75,12 +75,12 @@ export class EngineDownloader {
       engineOutputChannel.appendLine(`Failed to check for engine update: ${error}`);
       return;
     }
-    const newEngineDir = await this.loadReleaseTrain(releaseTrain);
-    await updateGlobalStateEngineDir(this.context, releaseTrain, newEngineDir);
+    const newEngineDir = await this.loadEngineVersion(engineVersion);
+    await updateGlobalStateEngineDir(this.context, engineVersion, newEngineDir);
     await askToReloadWindow(l10n.t('Axon Ivy Engine updated'));
   };
 
-  private downloadUrl = (releaseTrain: string) => {
-    return `https://developer.axonivy.com/permalink/${releaseTrain}/axonivy-engine.zip`;
+  private downloadUrl = (engineVersion: string) => {
+    return `https://developer.axonivy.com/permalink/${engineVersion}/axonivy-engine.zip`;
   };
 }

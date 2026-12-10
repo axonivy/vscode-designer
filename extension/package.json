@@ -378,8 +378,8 @@
         "icon": "$(cloud-upload)"
       },
       {
-        "command": "engine.switchEngineReleaseTrain",
-        "title": "%command.switchEngineReleaseTrain%",
+        "command": "engine.configureEngineVersion",
+        "title": "%command.configureEngineVersion%",
         "category": "%category.axonIvy%"
       },
       {
@@ -560,10 +560,10 @@
             "markdownDescription": "%setting.engine.runByExtension%",
             "order": 1000
           },
-          "axonivy.engine.releaseTrain": {
+          "axonivy.engine.version": {
             "type": "string",
             "default": "",
-            "markdownDescription": "%setting.engine.releaseTrain%",
+            "markdownDescription": "%setting.engine.version%",
             "order": 1100
           },
           "axonivy.engine.url": {

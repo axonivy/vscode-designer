@@ -36,7 +36,7 @@ type VSCodeCommand =
   | 'workbench.action.browser.closeAll';
 type EngineCommand =
   | 'engine.deployProjects'
-  | 'engine.switchEngineReleaseTrain'
+  | 'engine.configureEngineVersion'
   | 'engine.deactivateAnimation'
   | 'engine.activateAnimation';
 type DebugCommand = 'ivy.debug.attachProcess';

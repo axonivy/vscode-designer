@@ -49,7 +49,7 @@ export async function activate(context: ExtensionContext): Promise<MessengerDiag
     ivyEngineManager = IvyEngineManager.init(context);
     registerCommand('engine.deployProjects', context, () => ivyEngineManager.deployProjects());
     registerCommand('ivyProjects.migrateProgramConfigs', context, () => ivyEngineManager.migrateProgramConfigs());
-    registerCommand('engine.switchEngineReleaseTrain', context, () => ivyEngineManager.switchEngineReleaseTrain());
+    registerCommand('engine.configureEngineVersion', context, () => ivyEngineManager.configureEngineVersion());
     registerCommand('engine.activateAnimation', context, async () => await config.setProcessAnimationAnimate(true));
     registerCommand('engine.deactivateAnimation', context, async () => await config.setProcessAnimationAnimate(false));
     registerCommand('ivyPanelView.openRuntimeLog', context, () => showRuntimeLog());

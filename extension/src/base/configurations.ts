@@ -15,7 +15,7 @@ const localMcpConfig = (): McpOptions => ({
 
 export const config = {
   engineRunByExtension: () => configs().get<boolean>('axonivy.engine.runByExtension'),
-  engineReleaseTrain: () => configs().get<string>('axonivy.engine.releaseTrain'),
+  engineVersion: () => configs().get<string>('axonivy.engine.version'),
   engineUrl: () => configs().get<string>('axonivy.engine.url'),
   engineVmArgs: () => configs().get<string>('axonivy.engine.vmArgs'),
   localMcp: () => localMcpConfig(),
@@ -30,8 +30,8 @@ export const config = {
     await configs().update('axonivy.process.animation.animate', animate);
   },
 
-  setReleaseTrainOnWorkspaceLevel: async (releaseTrain?: string) => {
-    await configs().update('axonivy.engine.releaseTrain', releaseTrain, false);
+  setEngineVersionOnWorkspaceLevel: async (engineVersion?: string) => {
+    await configs().update('axonivy.engine.version', engineVersion, false);
   }
 };
 

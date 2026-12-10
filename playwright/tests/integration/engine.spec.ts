@@ -26,7 +26,7 @@ test.describe('Engine started by extension', () => {
     const settingsView = new SettingsView(wsPage);
     await settingsView.openDefaultSettings();
     await settingsView.containsSetting('"axonivy.engine.runByExtension": true');
-    await settingsView.containsSetting('"axonivy.engine.releaseTrain": ""');
+    await settingsView.containsSetting('"axonivy.engine.version": ""');
     await settingsView.containsSetting('"axonivy.engine.url": "http://localhost:8080/"');
     await settingsView.containsSetting('"axonivy.project.excludePattern": "**/{target,bin}/**"');
     await settingsView.containsSetting('"axonivy.process.animation.animate": true');
@@ -51,24 +51,24 @@ test.describe('Engine not started by extension', () => {
     await expect(outputview.view).toBeHidden();
   });
 
-  test('switch release train', async ({ wsPage }) => {
+  test('configure Engine version', async ({ wsPage }) => {
     const settingsView = new SettingsView(wsPage);
     await settingsView.openWorkspaceSettings();
-    await settingsView.doesNotContainSetting('"axonivy.engine.releaseTrain":');
+    await settingsView.doesNotContainSetting('"axonivy.engine.version":');
     await wsPage.executeCommand('Axon Ivy: Configure Engine version');
     await wsPage.selectItemFromQuickPick('Pin specific Engine version or directory');
 
     await wsPage.fillUserInput('invalid');
     await expect(wsPage.quickInputMessage).toBeVisible();
-    await expect(wsPage.quickInputMessage).toHaveText("Engine version validation failed, unexpected engine version 'invalid'.");
+    await expect(wsPage.quickInputMessage).toHaveText("Engine version validation failed, unexpected Engine version or path 'invalid'.");
 
     const validVersion = `${extensionPackage.version.split('.').slice(0, 2).join('.')}.999`;
     await wsPage.provideUserInput(validVersion);
-    await settingsView.containsSetting(`"axonivy.engine.releaseTrain": "${validVersion}"`);
-    await expect(wsPage.page.locator('div.quick-input-widget')).toContainText('Engine release train switched - reload window to apply new settings and restart the engine');
+    await settingsView.containsSetting(`"axonivy.engine.version": "${validVersion}"`);
+    await expect(wsPage.page.locator('div.quick-input-widget')).toContainText('Engine version changed - reload window to apply new settings and restart the engine');
 
     await wsPage.executeCommand('Axon Ivy: Configure Engine version');
     await wsPage.selectItemFromQuickPick('Use extension default');
-    await settingsView.doesNotContainSetting('"axonivy.engine.releaseTrain":');
+    await settingsView.doesNotContainSetting('"axonivy.engine.version":');
   });
 });
