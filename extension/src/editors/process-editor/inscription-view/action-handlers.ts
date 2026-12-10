@@ -7,6 +7,7 @@ import { handleNewHtmlDialog } from './new-user-dialog';
 import { handleNewAction, handleOpenAction } from './open-action';
 import { handleOpenEndPage, handleOpenPage } from './open-page';
 import { handleOpenProgram } from './open-program';
+import { handleRunAction } from './run-action';
 
 export type SendInscriptionNotification = (type: keyof InscriptionNotificationTypes) => void;
 
@@ -52,7 +53,7 @@ export const handleActionLocal = (msg: unknown, sendInscriptionNotification: Sen
         logWarningMessage(l10n.t("Action '{0}' is not yet implemented.", msg.params.actionId));
         break;
       case 'runAction':
-        logWarningMessage(`Action '${msg.params.actionId}' is not yet implemented. Dominic will do the implementation soon :).`);
+        handleRunAction(msg.params);
         break;
       default:
         noUnknownAction(msg.params.actionId);

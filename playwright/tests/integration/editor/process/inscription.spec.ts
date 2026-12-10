@@ -577,7 +577,7 @@ test.describe('Open config actions', () => {
     await cmsEditor.expectTabActive();
   });
 
-  test('Open Java Class config', async ({ wsPage }) => {
+  test('Open Java Class config and RunAction', async ({ wsPage }) => {
     await wsPage.activateExpensiveJavaStandardMode();
 
     const programPid = `${actionsProcessPID}-f12`;
@@ -595,6 +595,20 @@ test.describe('Open config actions', () => {
     await processEditor.webViewFrame.getByRole('option', { name: 'Wait' }).click();
     await inscriptionView.clickButton('Open Java Class config');
     await new TextEditor(wsPage, 'Wait.java').expectTabActive();
+
+    await processEditor.open();
+    await inscriptionView.parent.getByRole('combobox').click();
+    await processEditor.webViewFrame.getByRole('option', { name: 'TestProgramExecutor' }).click();
+    await inscriptionView.openInscriptionTab('Configuration');
+    await expect(inscriptionView.inputFieldFor('Dummy Test Run Action')).toBeVisible();
+
+    const runActionButton = inscriptionView.parent.getByRole('button', { name: 'Dummy Test Run Action Button' });
+    await expect(runActionButton).toBeVisible();
+    await runActionButton.click();
+
+    const extensionRequest = wsPage.toasts.filter({ hasText: 'Extension Dummy Extension is requested to run this action.' });
+    await expect(extensionRequest).toBeVisible();
+    await expect(extensionRequest.getByRole('button', { name: 'Install' })).toBeVisible();
   });
 
   test('Open End Page', async ({ wsPage }) => {

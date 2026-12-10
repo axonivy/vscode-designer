@@ -1,7 +1,8 @@
-import { commands, extensions, l10n, Uri, window, workspace, type Event } from 'vscode';
+import { extensions, l10n, Uri, window, workspace, type Event } from 'vscode';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
 import { executeCommand, type JavaCommand } from './commands';
-import { logInformationMessage, logWarningMessage } from './logging-util';
+import { ensureExtensionInstalled } from './extension-util';
+import { logWarningMessage } from './logging-util';
 import { StatusBar } from './status-bar';
 
 const JAVA_EXTENSION_ID = 'redhat.java';
@@ -89,16 +90,11 @@ export const ensureJavaLightWeightMode = async (task: string) => {
 };
 
 export const ensureJavaExtensionInstalled = () => {
-  if (extensions.getExtension(JAVA_EXTENSION_ID)) {
-    return;
-  }
-  const installLabel = l10n.t('Install');
-  logWarningMessage(l10n.t('Language Support for Java by Red Hat extension is not installed.'), installLabel).then(selection => {
-    if (selection === installLabel) {
-      logInformationMessage(l10n.t('Installing Language Support for Java by Red Hat extension...'));
-      commands.executeCommand('workbench.extensions.installExtension', JAVA_EXTENSION_ID);
-    }
-  });
+  ensureExtensionInstalled(
+    JAVA_EXTENSION_ID,
+    l10n.t('Language Support for Java by Red Hat extension is not installed.'),
+    l10n.t('Installing Language Support for Java by Red Hat extension...')
+  );
 };
 
 // from redhat.java
