@@ -24,12 +24,6 @@ Reuse an entry when its text and context match:
 Create a new key only when no suitable entry exists.
 If a CMS entry lacks translation, add that translation.
 
-Prefer:
-
-```xml
-<p:commandButton value="#{ivy.cms.co('/Labels/Submit')}" />
-```
-
 Avoid creating CMS entry when there is existing CMS entry for the same purpose.
 
 Do not reuse text solely because the English wording matches; its meaning must also match.
@@ -91,7 +85,7 @@ Example `cms_de.yaml`:
     subject: 'Neues Onboarding: {0}'
 ```
 
-### YAML safeguards
+## 5. YAML safeguards
 
 Follow `ivy-yaml-files` for general YAML rules.
 
@@ -138,7 +132,7 @@ String greeting = Ivy.cms().co(
 String label = ivy.cms.co("/Labels/Submit");
 ```
 
-### Process template expressions
+### Ivy macro
 
 ```text
 <%=ivy.cms.co('/Labels/Submit')%>
