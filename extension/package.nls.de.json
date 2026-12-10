@@ -74,7 +74,7 @@
   "setting.title": "Axon Ivy",
   "setting.engine.runByExtension": "Legt fest, ob diese Erweiterung eine lokale Axon Ivy Engine startet. Bei Aktivierung können Sie mit `#axonivy.engine.releaseTrain#` eine Engine-Version festlegen. Bei Deaktivierung müssen Sie `#axonivy.engine.url#` festlegen.",
   "setting.engine.releaseTrain": "Legt eine bestimmte Engine-Version (z. B. '14.0.2') oder einen absoluten Pfad zu einer vorhandenen Engine fest. Leer lassen, um die zur Version der Erweiterung passende Version zu verwenden.",
-  "setting.engine.url": "URL der Axon Ivy Engine, die als Backend verwendet wird. Nur relevant, wenn `#axonivy.engine.runByExtension#` deaktiviert ist.",
+  "setting.engine.url": "URL der Axon Ivy Engine, die als Backend verwendet wird. Nur relevant, wenn `#axonivy.engine.runByExtension#` deaktiviert ist. Die verwendete Engine muss mit aktiviertem `-Ddev.mode=true` in ihrer `configuration/jvm.options` gestartet werden.",
   "setting.engine.vmArgs": "Zusätzliche VM-Argumente zum Starten der Axon Ivy Engine. Verwenden Sie beispielsweise `-agentlib:jdwp=transport=dt_socket,server=y,address=*:8000,suspend=n`, um Remote-Debugging zu aktivieren.",
   "setting.localMcp.enabled": "Aktiviert lokale MCP-Endpunkte für Automatisierungsclients von Drittanbietern. Nur auf vertrauenswürdigen Rechnern verwenden.",
   "setting.localMcp.host": "Netzwerkschnittstelle für den lokalen MCP-Server. Aus Sicherheitsgründen auf Loopback beschränken.",

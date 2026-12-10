@@ -74,7 +74,7 @@
   "setting.title": "Axon Ivy",
   "setting.engine.runByExtension": "この拡張機能がローカルの Axon Ivy Engine を起動するかどうかを設定します。有効にすると `#axonivy.engine.releaseTrain#` で Engine バージョンを固定できます。無効にすると `#axonivy.engine.url#` を設定する必要があります。",
   "setting.engine.releaseTrain": "特定の Engine バージョン（例: '14.0.5'）または既存 Engine への絶対パスを固定します。空欄の場合、この拡張機能に対応するバージョンを使用します。",
-  "setting.engine.url": "バックエンドとして使用する Axon Ivy Engine の URL。`#axonivy.engine.runByExtension#` が無効の場合にのみ使用されます。",
+  "setting.engine.url": "バックエンドとして使用する Axon Ivy Engine の URL。`#axonivy.engine.runByExtension#` が無効の場合にのみ使用されます。実行する Engine の `configuration/jvm.options` で `-Ddev.mode=true` を有効にしておく必要があります。",
   "setting.engine.vmArgs": "Axon Ivy Engine の起動時に使用する追加の VM 引数。リモートデバッグを有効にするには、`-agentlib:jdwp=transport=dt_socket,server=y,address=*:8000,suspend=n` などを使用します。",
   "setting.localMcp.enabled": "サードパーティの自動化クライアント向けに、ローカルループバック MCP エンドポイントを有効にします。信頼できるマシンでのみ使用してください。",
   "setting.localMcp.host": "ローカル MCP サーバーのホストインターフェース。セキュリティのためループバックに設定してください。",
