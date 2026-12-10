@@ -21,25 +21,27 @@ const defaultNamespaceOf = (projecDir: string) => {
   );
 };
 
+// Returns the namespace dot-separated (e.g. "a.b") for all targets, as expected by the input wizards
 export const resolveNamespaceFromPath = async (selectedUri: Uri, projectDir: string, target: ResourceDirectoryTarget) => {
   let fileStat: FileStat;
   try {
     fileStat = await workspace.fs.stat(selectedUri);
   } catch {
-    return resolveDefaultNamespace(projectDir, target);
+    return defaultDotNamespace(projectDir);
   }
   const selectedPath = fileStat.type === FileType.File ? getDirectory(selectedUri.fsPath, target) : selectedUri.fsPath;
   const targetDir = path.join(projectDir, target);
   if (!selectedPath.includes(targetDir)) {
-    return resolveDefaultNamespace(projectDir, target);
+    return defaultDotNamespace(projectDir);
   }
 
-  const pattern = target === 'process' ? /(^\/*|\/*$)/g : /(^\.*|\.*$)/g;
   return selectedPath
     .replaceAll(targetDir, '')
-    .replaceAll(path.sep, target === 'process' ? '/' : '.')
-    .replaceAll(pattern, '');
+    .replaceAll(path.sep, '.')
+    .replaceAll(/(^\.*|\.*$)/g, '');
 };
+
+const defaultDotNamespace = async (projectDir: string) => (await defaultNamespaceOf(projectDir)).replaceAll('-', '.');
 
 const getDirectory = (filePath: string, target: ResourceDirectoryTarget) => {
   let directory = path.dirname(filePath);
@@ -49,8 +51,9 @@ const getDirectory = (filePath: string, target: ResourceDirectoryTarget) => {
   return directory;
 };
 
+// Process namespaces are slash-separated (e.g. "a/b") because the engine only accepts those
 export const resolveDefaultNamespace = async (projectDir: string, target: ResourceDirectoryTarget) => {
-  const defaultNamespace = (await defaultNamespaceOf(projectDir)).replaceAll('-', '.');
+  const defaultNamespace = await defaultDotNamespace(projectDir);
   return target === 'process' ? defaultNamespace.replaceAll('.', '/') : defaultNamespace;
 };
 
