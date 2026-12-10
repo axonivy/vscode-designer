@@ -1,7 +1,7 @@
 pipeline {
   agent {
     dockerfile {
-      filename 'build/Dockerfile.release'
+      filename 'build/Dockerfile.node'
     }
   }
 
@@ -9,7 +9,12 @@ pipeline {
     buildDiscarder(logRotator(numToKeepStr: '60', artifactNumToKeepStr: '2'))
   }
 
+  parameters {
+    booleanParam(name: 'publishPreRelease', defaultValue: false, description: 'Publish pre-release to VS Code Marketplace? (Only possible on release branches.)')
+  }
+
   triggers {
+    cron '@midnight'
     upstream(upstreamProjects: "core_product/${java.net.URLEncoder.encode(env.BRANCH_NAME, 'UTF-8')},process-editor-client/${java.net.URLEncoder.encode(env.BRANCH_NAME, 'UTF-8')}", threshold: hudson.model.Result.UNSTABLE)
   }
 
@@ -34,8 +39,33 @@ pipeline {
 
     stage('Package') {
       steps {
-        sh 'pnpm run package'
-        archiveArtifacts artifacts: 'extension/vscode-designer-*.vsix'
+        script {
+          def build = load 'build/build.groovy'
+          env.VSIX_PACKAGE_NAME = build.getExtensionName()
+          def extensionVersion = build.getExtensionVersion()
+          def versionTimestamp = sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()
+          env.VSIX_VERSION = "${extensionVersion.replaceFirst(/\./, '')}.${versionTimestamp}"
+          env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
+          sh 'node scripts/update-package-json.mts'
+          sh 'pnpm run package --pre-release'
+          archiveArtifacts artifacts: "extension/${env.VSIX_FILE_NAME}"
+        }
+      }
+    }
+
+    stage('Publish pre-release to VS Code Marketplace') {
+      when {
+        expression {
+          currentBuild.currentResult == 'SUCCESS' && isReleasingBranch() && (isNightlyBuild() || params.publishPreRelease)
+        }
+      }
+      steps {
+        withCredentials([string(credentialsId: 'marketplace.visualstudio.com', variable: 'VSCE_PAT')]) {
+          sh "pnpm --filter ${env.VSIX_PACKAGE_NAME} exec vsce publish --pre-release --packagePath '${env.VSIX_FILE_NAME}'"
+        }
+        script {
+          currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.${env.VSIX_PACKAGE_NAME}'>${env.VSIX_VERSION}</a>"
+        }
       }
     }
   }
@@ -45,4 +75,8 @@ pipeline {
       cleanWs()
     }
   }
+}
+
+def isNightlyBuild() {
+  return currentBuild.getBuildCauses('hudson.triggers.TimerTrigger$TimerTriggerCause').size() > 0
 }

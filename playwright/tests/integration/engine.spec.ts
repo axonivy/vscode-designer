@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import extensionPackage from '../../../extension/package.json' with { type: 'json' };
 import { test } from '../fixtures/baseTest';
 import { OutputView } from '../page-objects/output-view';
 import { SettingsView } from '../page-objects/settings-view';
@@ -54,9 +55,20 @@ test.describe('Engine not started by extension', () => {
     const settingsView = new SettingsView(wsPage);
     await settingsView.openWorkspaceSettings();
     await settingsView.doesNotContainSetting('"axonivy.engine.releaseTrain":');
-    await wsPage.executeCommand('Axon Ivy: Switch Engine Release Train');
-    await wsPage.selectItemFromQuickPick('nightly-14');
-    await settingsView.containsSetting('"axonivy.engine.releaseTrain": "nightly-14');
+    await wsPage.executeCommand('Axon Ivy: Configure Engine version');
+    await wsPage.selectItemFromQuickPick('Pin specific Engine version or directory');
+
+    await wsPage.fillUserInput('invalid');
+    await expect(wsPage.quickInputMessage).toBeVisible();
+    await expect(wsPage.quickInputMessage).toHaveText("Engine version validation failed, unexpected engine version 'invalid'.");
+
+    const validVersion = `${extensionPackage.version.split('.').slice(0, 2).join('.')}.999`;
+    await wsPage.provideUserInput(validVersion);
+    await settingsView.containsSetting(`"axonivy.engine.releaseTrain": "${validVersion}"`);
     await expect(wsPage.page.locator('div.quick-input-widget')).toContainText('Engine release train switched - reload window to apply new settings and restart the engine');
+
+    await wsPage.executeCommand('Axon Ivy: Configure Engine version');
+    await wsPage.selectItemFromQuickPick('Use extension default');
+    await settingsView.doesNotContainSetting('"axonivy.engine.releaseTrain":');
   });
 });

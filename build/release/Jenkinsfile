@@ -12,23 +12,28 @@ pipeline {
   parameters {
     string(name: 'version', defaultValue: '', description: 'Version to release (e.g. \'14.0.2\').')
     booleanParam(name: 'publishToMarket', defaultValue: false, description: 'Publish to VS Code Marketplace?')
-    string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Unset or empty publishes as a normal non-milestone release with the date timestamp.")
+    string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Milestone releases are only possible from the master branch. Unset or empty publishes as a normal non-milestone release.")
   }
 
   stages {
     stage('Validate preparations') {
       steps {
         script {
+          def build = load 'build/build.groovy'
           def version = params.version
           if (!params.publishToMarket && !version) {
-            version = getExtensionVersion()
+            version = build.getExtensionVersion()
           }
           env.RELEASE_VERSION = version
           if (params.publishToMarket) {
-            assertReleaseBranch(env.BRANCH_NAME)
+            if (params.milestone) {
+              assertMasterBranch(env.BRANCH_NAME)
+            } else {
+              assertReleaseBranch(env.BRANCH_NAME)
+            }
           }
           assertReleaseVersionFormat(version)
-          assertReleaseVersionMatchesExtensionVersion(version)
+          assertReleaseVersionMatchesExtensionVersion(version, build.getExtensionVersion())
           currentBuild.description = !params.publishToMarket ? "Dry run (${version})" : version
         }
       }
@@ -44,11 +49,11 @@ pipeline {
     stage('Package') {
       steps {
         script {
-          env.VSIX_PACKAGE_NAME = getExtensionName()
-          env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${params.milestone ?: sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
+          def build = load 'build/build.groovy'
+          env.VSIX_PACKAGE_NAME = build.getExtensionName()
+          env.VSIX_VERSION = "${env.RELEASE_VERSION.replaceFirst(/\./, '')}.${sh(script: 'date "+%Y%m%d%H"', returnStdout: true).trim()}"
           env.VSIX_FILE_NAME = "${env.VSIX_PACKAGE_NAME}-${env.VSIX_VERSION}.vsix"
-          def preview = params.milestone || !params.publishToMarket
-          withEnv(["MILESTONE=${params.milestone}", "PREVIEW=${preview}"]) {
+          withEnv(["MILESTONE=${params.milestone}", "FINAL_RELEASE=true"]) {
             sh 'node scripts/update-package-json.mts'
           }
           sh 'pnpm run package'
@@ -71,8 +76,7 @@ pipeline {
           }
         }
         script {
-          def majorVersion = env.RELEASE_VERSION.tokenize('.')[0]
-          currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.vscode-designer-${majorVersion}'>${env.RELEASE_VERSION}</a>"
+          currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.${env.VSIX_PACKAGE_NAME}'>${env.RELEASE_VERSION}</a>"
         }
       }
     }
@@ -128,29 +132,22 @@ def assertReleaseBranch(def branch) {
   }
 }
 
+def assertMasterBranch(def branch) {
+  if (branch != 'master') {
+    error 'Releasing Milestones is only possible from the master branch.'
+  }
+}
+
 def assertReleaseVersionFormat(def version) {
   if (!(version ==~ /\d+\.\d+\.\d+/)) {
     error "Expected a valid release version, got '${version}'."
   }
 }
 
-def assertReleaseVersionMatchesExtensionVersion(def version) {
-  def expectedVersion = getExtensionVersion()
+def assertReleaseVersionMatchesExtensionVersion(def version, def expectedVersion) {
   if (version != expectedVersion) {
     error "Requested release ${version}, but extension/package.json resolves to ${expectedVersion}."
   }
-}
-
-def getExtensionVersion() {
-  getExtensionPackageProperty('version')
-}
-
-def getExtensionName() {
-  getExtensionPackageProperty('name')
-}
-
-def getExtensionPackageProperty(def property) {
-  sh(script: "node -p \"require('./extension/package.json').${property}\"", returnStdout: true).trim()
 }
 
 def prepareNextDevelopmentCycle(def releaseVersion) {

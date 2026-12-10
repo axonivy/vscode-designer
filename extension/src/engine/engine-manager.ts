@@ -84,13 +84,15 @@ export class IvyEngineManager {
     }
     const releaseTrain = engineReleaseTrain();
     const releaseTrainValidator = new ReleaseTrainValidator(extensionVersion);
-    const validationResult = await releaseTrainValidator.validate(releaseTrain);
-    if (!validationResult.valid) {
-      return this.handleInvalidReleaseTrain(validationResult.reason);
-    }
-    if (validationResult.isDirectory) {
-      this.resolvedEngineDir = releaseTrain;
-      return releaseTrain;
+    if (config.engineReleaseTrain()) {
+      const validationResult = await releaseTrainValidator.validate(releaseTrain);
+      if (!validationResult.valid) {
+        return this.handleInvalidReleaseTrain(validationResult.reason);
+      }
+      if (validationResult.isDirectory) {
+        this.resolvedEngineDir = releaseTrain;
+        return releaseTrain;
+      }
     }
     const engineDownloader = new EngineDownloader(this.context);
     const globalStateEngineDir = engineDirFromGlobalState(this.context, releaseTrain);
@@ -112,7 +114,7 @@ export class IvyEngineManager {
   }
 
   private async handleInvalidReleaseTrain(reason?: string) {
-    const errorMessage = l10n.t('Engine release train validation failed: {0}', reason ?? '');
+    const errorMessage = l10n.t('Engine version pin validation failed: {0}', reason ?? '');
     engineOutputChannel.appendLine(errorMessage);
     const newTrain = await switchEngineReleaseTrain(errorMessage);
     if (!newTrain) {

@@ -10,21 +10,21 @@ if (milestone && (!/^\d+$/.test(milestone) || Number(milestone) <= 0)) {
   throw new Error(`Invalid MILESTONE '${milestone}'. It must be a positive integer.`);
 }
 
-const preview = process.env.PREVIEW;
-if (preview && preview !== 'true' && preview !== 'false') {
-  throw new Error(`Invalid PREVIEW '${preview}'. It must be 'true' or 'false'.`);
+const finalRelease = process.env.FINAL_RELEASE;
+if (finalRelease && finalRelease !== 'true' && finalRelease !== 'false') {
+  throw new Error(`Invalid FINAL_RELEASE '${finalRelease}'. It must be 'true' or 'false'.`);
 }
 
-if (!milestone) {
-  delete packageJson.milestone;
-} else {
+if (milestone) {
   packageJson.milestone = milestone;
+} else {
+  delete packageJson.milestone;
 }
 
-if (!preview) {
-  packageJson.preview = true;
+if (finalRelease === 'true') {
+  packageJson.finalRelease = true;
 } else {
-  packageJson.preview = preview === 'true';
+  delete packageJson.finalRelease;
 }
 
 await writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
