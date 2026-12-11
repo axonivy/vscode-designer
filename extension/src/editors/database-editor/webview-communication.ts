@@ -14,13 +14,15 @@ import {
   WebviewReadyNotification
 } from '../notification-helper';
 
-const ConfigWebSocketMessage: NotificationType<unknown> = { method: 'databaseWebSocketMessage' };
+export const DatabaseWebSocketMessage: NotificationType<unknown> = { method: 'databaseWebSocketMessage' };
+const DatabaseEditorReadyNotification: NotificationType<void> = { method: 'editorReady' };
 
 export const setupCommunication = (
   websocketUrl: URL,
   messenger: Messenger,
   webviewPanel: WebviewPanel,
   document: TextDocument,
+  onReady: () => void,
   engineFileName: string,
   readOnly: boolean
 ) => {
@@ -32,8 +34,10 @@ export const setupCommunication = (
       () => messenger.sendNotification(InitializeConnectionRequest, messageParticipant, { file: engineFileName, readOnly }),
       { sender: messageParticipant }
     ),
+    messenger.onNotification(DatabaseEditorReadyNotification, onReady, { sender: messageParticipant }),
     webviewPanel.onDidDispose(() => toDispose.dispose())
   );
+  return messageParticipant;
 };
 
 class DatabaseEditorWebSocketForwarder extends EditorWebSocketForwarder {
@@ -45,7 +49,7 @@ class DatabaseEditorWebSocketForwarder extends EditorWebSocketForwarder {
     engineFileName: string,
     private readonly readOnly: boolean
   ) {
-    super(websocketUrl, 'ivy-database-lsp', messenger, messageParticipant, ConfigWebSocketMessage, document, engineFileName);
+    super(websocketUrl, 'ivy-database-lsp', messenger, messageParticipant, DatabaseWebSocketMessage, document, engineFileName);
   }
 
   protected override handleClientMessage(message: unknown) {
