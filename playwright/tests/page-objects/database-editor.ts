@@ -7,8 +7,8 @@ export class DatabaseEditor extends WebViewEditor {
   readonly detail: Locator;
   readonly main: Locator;
 
-  constructor(wsPage: WorkspacePage, fileName = 'databases.yaml') {
-    super(wsPage, fileName);
+  constructor(wsPage: WorkspacePage, nthFrame = 0) {
+    super(wsPage, 'databases.yaml', nthFrame);
     this.rows = this.webViewFrame.locator('tbody > tr');
     this.detail = this.webViewFrame.locator('#database-editor-detail');
     this.main = this.webViewFrame.locator('#database-editor-main');

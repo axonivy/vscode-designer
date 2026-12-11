@@ -525,25 +525,27 @@ test.describe('Open config actions', () => {
     const databasePid = `${actionsProcessPID}-f7`;
 
     const processEditor = new ProcessEditor(wsPage, actionsProcess);
-    const databaseEditor = new DatabaseEditor(wsPage);
+    const databaseEditor = new DatabaseEditor(wsPage, 1);
 
     await processEditor.open();
     const inscriptionView = await processEditor.openInscriptionView(databasePid);
     await inscriptionView.openInscriptionTab('Query');
     await inscriptionView.clickButton('Open Database Client');
     await databaseEditor.expectTabActive();
+    await expectToHaveNoSelection(databaseEditor.rows);
 
-    await processEditor.open();
-    await databaseEditor.expectTabInactive();
+    await databaseEditor.close();
     await inscriptionView.parent.getByRole('combobox', { name: 'Database' }).click();
     await processEditor.webViewFrame.getByRole('option', { name: 'demo_db' }).click();
     await inscriptionView.clickButton('Open Database Client');
     await databaseEditor.expectTabActive();
+    await expect(databaseEditor.rows.filter({ hasText: 'demo_db' })).toHaveAttribute('data-state', 'selected');
 
     await processEditor.open();
     await databaseEditor.expectTabInactive();
     await inscriptionView.clickButton('Create new Database Client');
     await databaseEditor.expectTabActive();
+    await expect(databaseEditor.webViewFrame.getByRole('dialog', { name: 'Add Database' })).toBeVisible();
   });
 
   test('Open custom field configuration', async ({ wsPage }) => {

@@ -36,8 +36,10 @@ export const handleActionLocal = (msg: unknown, sendInscriptionNotification: Sen
         handleNewAction('ivyEditor.openWebServiceClientEditor', msg.params);
         break;
       case 'openDatabaseConfig':
-      case 'newDatabaseConfig':
         handleOpenAction('ivyEditor.openDatabaseEditor', msg.params);
+        break;
+      case 'newDatabaseConfig':
+        handleNewAction('ivyEditor.openDatabaseEditor', msg.params);
         break;
       case 'openCustomField':
         handleOpenAction('ivyEditor.openCustomFieldEditor', msg.params);

@@ -1,7 +1,7 @@
 import { ClientContextProvider, ClientJsonRpc, DatabaseEditor, initQueryClient } from '@axonivy/database-editor';
 import '@axonivy/database-editor/lib/editor.css';
 import { HotkeysProvider, ReadonlyProvider, ThemeProvider, Toaster } from '@axonivy/ui-components';
-import { type InitializeConnection, initMessenger, toConnection } from '@axonivy/vscode-webview-common';
+import { type InitializeConnection, initMessenger, notifyEditorReady, toConnection } from '@axonivy/vscode-webview-common';
 import '@axonivy/vscode-webview-common/css/colors.css';
 import { QueryClientProvider } from '@tanstack/react-query';
 import * as React from 'react';
@@ -32,7 +32,7 @@ export async function start({ app = '', project = '', file, readOnly = false }: 
           <QueryClientProvider client={queryClient}>
             <ReadonlyProvider readonly={readOnly}>
               <HotkeysProvider initiallyActiveScopes={['global']}>
-                <DatabaseEditor context={{ app, projects: [projectName], file }} />
+                <DatabaseEditor context={{ app, projects: [projectName], file }} onReady={() => notifyEditorReady(messenger)} />
                 <Toaster closeButton={true} />
               </HotkeysProvider>
             </ReadonlyProvider>

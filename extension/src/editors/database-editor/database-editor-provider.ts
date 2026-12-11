@@ -1,29 +1,21 @@
-import type { CustomTextEditorProvider, ExtensionContext, TextDocument, WebviewPanel } from 'vscode';
+import type { ExtensionContext } from 'vscode';
 import { window } from 'vscode';
-import { messenger } from '../..';
 import { registerOpenConfigEditorCmd } from '../command-helper';
-import { resolveEditorDocument } from '../provider-helper';
-import { createWebViewContent } from '../webview-helper';
-import { setupCommunication } from './webview-communication';
+import { OpenActionEditorProvider } from '../open-action-editor-provider';
+import { DatabaseWebSocketMessage, setupCommunication } from './webview-communication';
 
-export class DatabaseEditorProvider implements CustomTextEditorProvider {
+export class DatabaseEditorProvider extends OpenActionEditorProvider {
   static readonly viewType = 'ivy.databaseEditor';
 
-  private constructor(
-    readonly context: ExtensionContext,
-    readonly websocketUrl: URL
-  ) {}
-
-  static register(context: ExtensionContext, websocketUrl: URL) {
-    registerOpenConfigEditorCmd('ivyEditor.openDatabaseEditor', context, 'databases.yaml');
-    const provider = new DatabaseEditorProvider(context, websocketUrl);
-    return window.registerCustomEditorProvider(DatabaseEditorProvider.viewType, provider);
+  private constructor(context: ExtensionContext, websocketUrl: URL) {
+    super(context, websocketUrl, 'database-editor', setupCommunication, DatabaseWebSocketMessage);
   }
 
-  resolveCustomTextEditor(document: TextDocument, webviewPanel: WebviewPanel) {
-    const { engineFileName, readOnly } = resolveEditorDocument(document);
-    setupCommunication(this.websocketUrl, messenger, webviewPanel, document, engineFileName, readOnly);
-    webviewPanel.webview.options = { enableScripts: true };
-    webviewPanel.webview.html = createWebViewContent(this.context, webviewPanel.webview, 'database-editor');
+  static register(context: ExtensionContext, websocketUrl: URL) {
+    const provider = new DatabaseEditorProvider(context, websocketUrl);
+    registerOpenConfigEditorCmd('ivyEditor.openDatabaseEditor', context, 'databases.yaml', (uri, message) =>
+      provider.onOpenMessage(uri, message)
+    );
+    return window.registerCustomEditorProvider(DatabaseEditorProvider.viewType, provider);
   }
 }
