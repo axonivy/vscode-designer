@@ -125,6 +125,25 @@
         "editor.codeActionsOnSave": {
           "source.organizeImports": "explicit"
         }
+      },
+      "java.test.config": {
+        "vmArgs": [
+          "--add-opens=java.base/java.lang=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+          "--add-opens=java.base/java.time=ALL-UNNAMED",
+          "--add-opens=java.sql/java.sql=ALL-UNNAMED",
+          "--add-opens=java.base/java.text=ALL-UNNAMED",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.desktop/java.awt.font=ALL-UNNAMED",
+          "--add-opens=java.base/java.io=ALL-UNNAMED",
+          "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED",
+          "--add-opens=jdk.zipfs/jdk.nio.zipfs=ALL-UNNAMED",
+          "--add-exports=java.xml/com.sun.org.apache.xpath.internal=ALL-UNNAMED",
+          "--add-exports=java.xml/com.sun.org.apache.xpath.internal.objects=ALL-UNNAMED",
+          "--add-exports=java.xml/com.sun.org.apache.xml.internal.utils=ALL-UNNAMED",
+          "--add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED",
+          "--enable-native-access=ALL-UNNAMED"
+        ]
       }
     },
     "customEditors": [
