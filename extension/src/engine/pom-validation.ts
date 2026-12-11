@@ -5,28 +5,33 @@ import { TextDocument } from 'vscode-languageserver-textdocument';
 
 export const POM_DIAGNOSTIC_SOURCE = 'Axon Ivy POM';
 
-const child = (node: ParentNode, name: string) =>
+const findChild = (node: ParentNode, name: string) =>
   node.children.find((element): element is Element => isTag(element) && element.name.split(':').at(-1) === name);
 
+const hasValue = (parent: Element, name: string, value: string) => {
+  const element = findChild(parent, name);
+  return element && DomUtils.textContent(element).trim() === value;
+};
+
 export const readIvyParent = (xml: string) => {
-  const project = child(parseDocument(xml, { xmlMode: true, withStartIndices: true, withEndIndices: true }), 'project');
-  const parent = project && child(project, 'parent');
+  const project = findChild(parseDocument(xml, { xmlMode: true, withStartIndices: true, withEndIndices: true }), 'project');
+  const parent = project && findChild(project, 'parent');
   if (!parent || !hasValue(parent, 'groupId', 'com.axonivy.ivy.api') || !hasValue(parent, 'artifactId', 'ivy-project-parent')) {
     return;
   }
-  const nodes = child(parent, 'version')
-    ?.children.filter(isText)
-    .filter(node => node.data.trim());
-  const text = nodes?.[0];
-  if (nodes?.length !== 1 || !text || text.startIndex === null || text.endIndex === null) {
+  const [text, extraText] =
+    findChild(parent, 'version')
+      ?.children.filter(isText)
+      .filter(node => node.data.trim()) ?? [];
+  if (!text || extraText || text.startIndex === null || text.endIndex === null) {
     return;
   }
-  const raw = xml.slice(text.startIndex, text.endIndex + 1);
-  return {
-    version: text.data.trim(),
-    startOffset: text.startIndex + raw.length - raw.trimStart().length,
-    endOffset: text.startIndex + raw.trimEnd().length
-  };
+
+  // The parser's end index is inclusive. Use the raw XML for offsets because entities may have been decoded.
+  const rawText = xml.slice(text.startIndex, text.endIndex + 1);
+  const rawValue = rawText.trim();
+  const startOffset = text.startIndex + rawText.indexOf(rawValue);
+  return { version: text.data.trim(), startOffset, endOffset: startOffset + rawValue.length };
 };
 
 const readProjectPom = async (uri: Uri) => {
@@ -49,10 +54,8 @@ const readProjectPom = async (uri: Uri) => {
   return { uri, version: parent.version, range: new Range(start.line, start.character, end.line, end.character) };
 };
 
-const hasValue = (parent: Element, name: string, value: string) => {
-  const element = child(parent, name);
-  return element && DomUtils.textContent(element).trim() === value;
-};
+// For the same release, milestones precede the final release, and snapshots require a nightly.
+const buildRank = { milestone: 0, release: 1, snapshot: 2 } as const;
 
 const parseVersion = (version: string) => {
   const match = /^(\d+)\.(\d+)\.(\d+)(?:-m(\d+)|(-SNAPSHOT))?$/i.exec(version);
@@ -60,21 +63,25 @@ const parseVersion = (version: string) => {
     return;
   }
   const [, major, minor, patch, milestone, snapshot] = match;
-  const release = [Number(major), Number(minor), Number(patch)];
-  // For the same release, milestones precede the final release, and snapshots require a nightly.
-  const build = milestone !== undefined ? [0, Number(milestone)] : [snapshot ? 2 : 1];
-  return { release, build, snapshot };
+  const isSnapshot = snapshot !== undefined;
+  const buildParts =
+    milestone !== undefined ? [buildRank.milestone, Number(milestone)] : [isSnapshot ? buildRank.snapshot : buildRank.release];
+  return { comparableParts: [Number(major), Number(minor), Number(patch), ...buildParts], isSnapshot };
 };
 
-type EngineVersion = { label: string; order: number[] } | { snapshot: string };
+export type EngineSelection = { version?: string; configured: boolean };
+type EngineVersion =
+  | { kind: 'compare'; label: string; comparableParts: number[]; configured: boolean }
+  | { kind: 'nightly'; expectedSnapshot: string };
 
 export const resolveEngineVersion = async (
-  selection: string | undefined,
+  { version, configured }: EngineSelection,
   runningVersion: () => Promise<string | undefined>
 ): Promise<EngineVersion> => {
-  const pinned = selection ? parseVersion(selection) : undefined;
-  if (selection && pinned && !pinned.snapshot) {
-    return { label: selection, order: [...pinned.release, ...pinned.build] };
+  const pinned = version ? parseVersion(version) : undefined;
+  // Only releases and milestones can be pinned by version number.
+  if (version && pinned && !pinned.isSnapshot) {
+    return { kind: 'compare', label: version, comparableParts: pinned.comparableParts, configured };
   }
   // The engine API includes a numeric build revision but does not indicate the release channel.
   const running = await runningVersion();
@@ -82,45 +89,58 @@ export const resolveEngineVersion = async (
   if (!label) {
     throw new Error(`Could not determine the running Ivy Engine version: ${running ?? 'no version returned'}.`);
   }
-  if (selection && /^nightly-\d+$/.test(selection)) {
-    return { snapshot: `${label}-SNAPSHOT` };
+  if (version && /^nightly-\d+$/.test(version)) {
+    return { kind: 'nightly', expectedSnapshot: `${label}-SNAPSHOT` };
   }
-  return { label, order: label.split('.').map(Number) };
+  return { kind: 'compare', label, comparableParts: label.split('.').map(Number), configured };
 };
 
-const isParentVersionNewer = (parentVersion: string, engineOrder: number[]) => {
-  const version = parseVersion(parentVersion);
-  if (!version) {
+const isParentVersionNewer = (parentVersion: string, engineParts: number[]) => {
+  const parent = parseVersion(parentVersion);
+  if (!parent) {
     return false;
   }
-  const order = [...version.release, ...version.build];
-  const difference = engineOrder.findIndex((part, index) => part !== order[index]);
-  const required = order[difference];
-  const running = engineOrder[difference];
-  return required !== undefined && running !== undefined && required > running;
+  // If the channel is unknown, the Engine only provides major, minor, and patch for the comparison.
+  for (const [index, enginePart] of engineParts.entries()) {
+    const parentPart = parent.comparableParts[index];
+    if (parentPart !== enginePart) {
+      return parentPart !== undefined && parentPart > enginePart;
+    }
+  }
+  return false;
 };
 
-export const parentVersionMessage = (parentVersion: string, engine: EngineVersion) => {
-  if ('snapshot' in engine) {
-    if (parentVersion !== engine.snapshot) {
-      return l10n.t(
-        'The project is using a Nightly Ivy Engine ({0}), but the ivy-project-parent version is {1}. Update the parent version to {0} to match the running Engine.',
-        engine.snapshot,
-        parentVersion
-      );
+export const parentVersionMessage = (parentVersion: string, engine: EngineVersion): string | undefined => {
+  if (engine.kind === 'nightly') {
+    if (parentVersion === engine.expectedSnapshot) {
+      return undefined;
     }
-  } else if (isParentVersionNewer(parentVersion, engine.order)) {
     return l10n.t(
-      'This project uses Ivy {0}, which is newer than the running Ivy Engine ({1}). Update the VS Code extension, use a newer Ivy Engine, or downgrade the ivy-project-parent version.',
+      'The project is using a Nightly Ivy Engine ({0}), but the ivy-project-parent version is {1}. Update the parent version to {0} to match the running Engine.',
+      engine.expectedSnapshot,
+      parentVersion
+    );
+  }
+  if (!isParentVersionNewer(parentVersion, engine.comparableParts)) {
+    return undefined;
+  }
+  if (engine.configured) {
+    return l10n.t(
+      'This project uses Ivy {0}, which is newer than the running Ivy Engine ({1}). Upgrade the configured Ivy Engine to {0} or a newer compatible version.',
       parentVersion,
       engine.label
     );
   }
+  return l10n.t(
+    'This project uses Ivy {0}, which is newer than the running Ivy Engine ({1}). Update the VS Code extension, use a newer Ivy Engine, or downgrade the ivy-project-parent version.',
+    parentVersion,
+    engine.label
+  );
 };
 
 export const validateProjectPoms = async (
   projects: string[],
-  selection: string | undefined,
+  selection: EngineSelection,
   runningVersion: () => Promise<string | undefined>
 ) => {
   const parents = (await Promise.all(projects.map(path => readProjectPom(Uri.joinPath(Uri.file(path), 'pom.xml'))))).filter(

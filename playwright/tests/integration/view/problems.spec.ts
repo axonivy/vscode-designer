@@ -59,7 +59,7 @@ test('warns when the Ivy parent POM version becomes newer than the running Engin
   const updatedPom = pom.replace(/(<artifactId>ivy-project-parent<\/artifactId>\s*<version>)[^<]+/, (_, opening) => `${opening}${newerVersion}`);
   expect(updatedPom).not.toBe(pom);
 
-  const message = `This project uses Ivy ${newerVersion}, which is newer than the running Ivy Engine`;
+  const message = `Upgrade the configured Ivy Engine to ${newerVersion} or a newer compatible version.`;
   await wsPage.page.getByRole('textbox', { name: 'Filter Problems' }).fill(newerVersion);
   await fs.promises.writeFile(pomPath, updatedPom);
   await problemsView.hasWarning(message);

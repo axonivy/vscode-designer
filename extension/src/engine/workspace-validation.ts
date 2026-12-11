@@ -4,7 +4,7 @@ import { State, type LanguageClient, type Middleware } from 'vscode-languageclie
 import { DidChangeWatchedFilesNotification, FileChangeType, type FileEvent } from 'vscode-languageserver-protocol';
 import { DEFAULT_STATUS_MESSAGE_DURATION, newMarkdownString, StatusBar } from '../base/status-bar';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
-import { POM_DIAGNOSTIC_SOURCE, validateProjectPoms } from './pom-validation';
+import { POM_DIAGNOSTIC_SOURCE, validateProjectPoms, type EngineSelection } from './pom-validation';
 
 type ValidationEvent = { runId: string } & (
   | { phase: 'STARTED' }
@@ -52,7 +52,7 @@ export class WorkspaceValidation {
   private queued?: ValidationBatch;
 
   constructor(
-    private readonly engineSelection: () => string | undefined,
+    private readonly engineSelection: () => EngineSelection,
     private readonly runningEngineVersion: () => Promise<string | undefined>
   ) {}
 
