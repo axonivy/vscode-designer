@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { l10n, window, workspace, type Disposable, type Uri } from 'vscode';
+import { l10n, languages, window, workspace, type Disposable, type Uri } from 'vscode';
 import { State, type LanguageClient, type Middleware } from 'vscode-languageclient/node';
 import { DidChangeWatchedFilesNotification, FileChangeType, type FileEvent } from 'vscode-languageserver-protocol';
 import { DEFAULT_STATUS_MESSAGE_DURATION, newMarkdownString, StatusBar } from '../base/status-bar';
+import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
+import { POM_DIAGNOSTIC_SOURCE, validateProjectPoms, type EngineSelection } from './pom-validation';
 
 type ValidationEvent = { runId: string } & (
   | { phase: 'STARTED' }
@@ -16,7 +18,8 @@ type ValidationClient = Pick<
   LanguageClient,
   'onDidChangeState' | 'onNotification' | 'sendNotification' | 'start' | 'initializeResult' | 'name' | 'error'
 >;
-type Validator = 'Ivy' | 'XHTML';
+type ServerValidator = 'Ivy' | 'XHTML';
+type Validator = ServerValidator | 'POM';
 type ValidationOutcome = 'FINISHED' | 'SKIPPED' | 'FAILED';
 type ValidationBatch = {
   id: string;
@@ -27,26 +30,33 @@ type ValidationBatch = {
 };
 type ValidationPull = { batch: ValidationBatch; serverRunId?: string };
 const outcomePriority: Record<ValidationOutcome, number> = { FINISHED: 0, SKIPPED: 1, FAILED: 2 };
-const validators = ['Ivy', 'XHTML'] as const;
+const serverValidators = ['Ivy', 'XHTML'] as const;
 const fileTriggers = [
-  { pattern: '**/*.{d,p}.json', participants: validators },
-  { pattern: '**/jandex.idx', participants: validators },
-  { pattern: '**/*.f.json', participants: ['Ivy'] },
-  { pattern: '**/config/*.yaml', participants: ['Ivy'] },
-  { pattern: '**/*.xhtml', participants: ['XHTML'] }
+  { pattern: '**/*.{d,p}.json', servers: serverValidators },
+  { pattern: '**/jandex.idx', servers: serverValidators },
+  { pattern: '**/*.f.json', servers: ['Ivy'] },
+  { pattern: '**/config/*.yaml', servers: ['Ivy'] },
+  { pattern: '**/*.xhtml', servers: ['XHTML'] },
+  { pattern: '**/pom.xml', servers: [] }
 ] as const;
 const batchPrefix = (batch: ValidationBatch) => `[${batch.id.slice(-6)}]`;
 
 export class WorkspaceValidation {
   readonly outputChannel = window.createOutputChannel(l10n.t('Axon Ivy Validation'), { log: true });
+  private readonly pomDiagnostics = languages.createDiagnosticCollection(POM_DIAGNOSTIC_SOURCE);
   private readonly subscriptions: Disposable[] = [];
-  private readonly clients = new Map<Validator, ValidationClient>();
-  private readonly unavailable = new Map<Validator, string>();
-  private readonly pulls = new Map<Validator, ValidationPull>();
+  private readonly clients = new Map<ServerValidator, ValidationClient>();
+  private readonly unavailable = new Map<ServerValidator, string>();
+  private readonly pulls = new Map<ServerValidator, ValidationPull>();
   private active?: ValidationBatch;
   private queued?: ValidationBatch;
 
-  watch(validator: Validator, client: ValidationClient) {
+  constructor(
+    private readonly engineSelection: () => EngineSelection,
+    private readonly runningEngineVersion: () => Promise<string | undefined>
+  ) {}
+
+  watch(validator: ServerValidator, client: ValidationClient) {
     this.clients.set(validator, client);
     this.subscriptions.push(
       client.onNotification('ivy/workspaceValidation', (event: ValidationEvent) => this.onValidationEvent(validator, event)),
@@ -65,9 +75,9 @@ export class WorkspaceValidation {
   }
 
   start() {
-    for (const { pattern, participants } of fileTriggers) {
+    for (const { pattern, servers } of fileTriggers) {
       const watcher = workspace.createFileSystemWatcher(pattern);
-      const onFileEvent = (type: FileChangeType) => (uri: Uri) => this.enqueue(participants, { type, uri: uri.toString() });
+      const onFileEvent = (type: FileChangeType) => (uri: Uri) => this.enqueue(servers, { type, uri: uri.toString() });
       this.subscriptions.push(
         watcher,
         watcher.onDidCreate(onFileEvent(FileChangeType.Created)),
@@ -75,7 +85,10 @@ export class WorkspaceValidation {
         watcher.onDidDelete(onFileEvent(FileChangeType.Deleted))
       );
     }
-    this.subscriptions.push(workspace.onDidChangeWorkspaceFolders(() => this.enqueue(['Ivy'])));
+    this.subscriptions.push(
+      workspace.onDidChangeWorkspaceFolders(() => this.enqueue(['Ivy'])),
+      IvyProjectManager.instance.onDidChangeProjects(() => this.enqueue([]))
+    );
     this.run();
     for (const [validator, client] of this.clients) {
       void client.start().then(
@@ -93,16 +106,16 @@ export class WorkspaceValidation {
   }
 
   run() {
-    this.enqueue(validators);
+    this.enqueue(serverValidators);
   }
 
-  private enqueue(participants: readonly Validator[], change?: FileEvent) {
+  private enqueue(servers: readonly ServerValidator[], change?: FileEvent) {
     if (!this.queued) {
-      this.queued = { id: randomUUID(), start: performance.now(), requests: new Map(), outcome: 'FINISHED' };
+      this.queued = { id: randomUUID(), start: performance.now(), requests: new Map([['POM', new Map()]]), outcome: 'FINISHED' };
       this.outputChannel.info(`${batchPrefix(this.queued)} Axon Ivy Workspace validation started.`);
     }
     const batch = this.queued;
-    for (const validator of participants) {
+    for (const validator of servers) {
       const changes = batch.requests.get(validator) ?? new Map<string, FileEvent>();
       if (change) {
         changes.set(change.uri, change);
@@ -122,20 +135,39 @@ export class WorkspaceValidation {
     const text = l10n.t('Validating workspace');
     StatusBar.setBackgroundStatus({ text, tooltip: newMarkdownString(text), icon: '$(loading~spin)' });
     for (const validator of batch.requests.keys()) {
+      if (validator === 'POM') {
+        continue;
+      }
       const reason = this.unavailable.get(validator);
       if (reason) {
         this.finishParticipant(batch, validator, 'FAILED', reason);
       }
     }
+    void this.validatePoms(batch);
   }
 
-  middleware(validator: Validator): Middleware {
+  private async validatePoms(batch: ValidationBatch) {
+    const start = performance.now();
+    try {
+      const projects = await IvyProjectManager.instance.getIvyProjects();
+      const diagnostics = await validateProjectPoms(projects, this.engineSelection(), this.runningEngineVersion);
+      if (this.active === batch) {
+        this.pomDiagnostics.clear();
+        this.pomDiagnostics.set(diagnostics);
+        this.finishParticipant(batch, 'POM', 'FINISHED', undefined, Math.round(performance.now() - start));
+      }
+    } catch (error) {
+      this.finishParticipant(batch, 'POM', 'FAILED', error instanceof Error ? error.message : String(error), Math.round(performance.now() - start));
+    }
+  }
+
+  middleware(validator: ServerValidator): Middleware {
     return {
       provideWorkspaceDiagnostics: (resultIds, token, reporter, next) => this.pull(validator, () => next(resultIds, token, reporter))
     };
   }
 
-  private async pull(validator: Validator, next: () => ReturnType<NonNullable<Middleware['provideWorkspaceDiagnostics']>>) {
+  private async pull(validator: ServerValidator, next: () => ReturnType<NonNullable<Middleware['provideWorkspaceDiagnostics']>>) {
     const batch = this.active;
     const changes = batch?.requests.get(validator);
     const client = this.clients.get(validator);
@@ -159,7 +191,7 @@ export class WorkspaceValidation {
     }
   }
 
-  private markUnavailable(validator: Validator, reason: string) {
+  private markUnavailable(validator: ServerValidator, reason: string) {
     this.unavailable.set(validator, reason);
     this.pulls.delete(validator);
     if (this.active) {
@@ -167,7 +199,7 @@ export class WorkspaceValidation {
     }
   }
 
-  private onValidationEvent(validator: Validator, event: ValidationEvent) {
+  private onValidationEvent(validator: ServerValidator, event: ValidationEvent) {
     const pull = this.pulls.get(validator);
     if (!pull || !pull.batch.requests.has(validator)) {
       return;
@@ -210,12 +242,12 @@ export class WorkspaceValidation {
     durationMs?: number,
     silent = false
   ) {
-    if (!batch.requests.delete(validator)) {
+    if (this.active !== batch || !batch.requests.delete(validator)) {
       return;
     }
     const prefix = `${batchPrefix(batch)} ${validator} Workspace validation`;
     if (!silent) {
-      if (outcome === 'FINISHED' && validator === 'XHTML') {
+      if (outcome === 'FINISHED' && validator !== 'Ivy' && durationMs !== undefined) {
         this.outputChannel.debug(`${prefix} finished in ${durationMs} ms.`);
       } else if (outcome !== 'FINISHED') {
         const duration = durationMs === undefined ? '' : ` after ${durationMs} ms`;
@@ -272,7 +304,10 @@ export class WorkspaceValidation {
   }
 
   dispose() {
+    this.active = undefined;
+    this.queued = undefined;
     this.subscriptions.forEach(subscription => subscription.dispose());
+    this.pomDiagnostics.dispose();
     this.outputChannel.dispose();
   }
 }

@@ -48,6 +48,7 @@ import { engineOutputChannel } from './engine-output-channel';
 import { configureEngineVersion, engineDirFromGlobalState, engineVersion, updateGlobalStateEngineDir } from './engine-version';
 import { EngineRunner } from './engine-runner';
 import { EngineVersionValidator } from './engine-version-validator';
+import type { EngineSelection } from './pom-validation';
 import { WebIdeWebSocketProvider } from './web-ide-ws/web-ide-websocket-provider';
 import { WorkspaceValidation } from './workspace-validation';
 
@@ -55,13 +56,14 @@ export class IvyEngineManager {
   private static _instance: IvyEngineManager;
 
   private readonly engineRunner: EngineRunner;
-  private readonly workspaceValidation = new WorkspaceValidation();
+  private readonly workspaceValidation = new WorkspaceValidation(() => this.engineSelection, () => this.getEngineVersion());
   private ivyEngineApi?: IvyEngineApi;
   private started = false;
   private startPromise?: Promise<void>;
   private postCompileStarted = false;
   private resolvedEngineUrl?: string;
   private resolvedEngineDir?: string;
+  private engineSelection: EngineSelection = { configured: false };
   private websocketUrl?: URL;
   private designerWsUrl?: URL;
 
@@ -84,16 +86,19 @@ export class IvyEngineManager {
     }
     const selectedEngineVersion = engineVersion();
     const engineVersionValidator = new EngineVersionValidator(extensionVersion);
-    if (config.engineVersion()) {
+    const configured = Boolean(config.engineVersion());
+    if (configured) {
       const validationResult = await engineVersionValidator.validate(selectedEngineVersion);
       if (!validationResult.valid) {
         return this.handleInvalidEngineVersion(validationResult.reason);
       }
       if (validationResult.isDirectory) {
+        this.engineSelection = { configured: true };
         this.resolvedEngineDir = selectedEngineVersion;
         return selectedEngineVersion;
       }
     }
+    this.engineSelection = { version: selectedEngineVersion, configured };
     const engineDownloader = new EngineDownloader(this.context);
     const globalStateEngineDir = engineDirFromGlobalState(this.context, selectedEngineVersion);
     if (globalStateEngineDir) {
@@ -196,6 +201,8 @@ export class IvyEngineManager {
     if (config.engineRunByExtension()) {
       await this.engineRunner.start();
       engineUrl = this.engineRunner.engineUrl;
+    } else {
+      this.engineSelection = { configured: true };
     }
     return engineUrl;
   }

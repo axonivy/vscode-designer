@@ -50,6 +50,24 @@ test('Worspace Validation', async ({ wsPage }) => {
   await problemsView.hasError('Button action cannot be empty');
 });
 
+test('warns when the Ivy parent POM version becomes newer than the running Engine', async ({ wsPage, tmpWorkspace }) => {
+  await wsPage.hasReadyStatusMessage();
+  const problemsView = await ProblemsView.initProblemsView(wsPage);
+  const pomPath = path.join(tmpWorkspace!.tmpWorkspacePath, 'pom.xml');
+  const pom = await fs.promises.readFile(pomPath, 'utf8');
+  const newerVersion = '99.0.0';
+  const updatedPom = pom.replace(/(<artifactId>ivy-project-parent<\/artifactId>\s*<version>)[^<]+/, (_, opening) => `${opening}${newerVersion}`);
+  expect(updatedPom).not.toBe(pom);
+
+  const message = `Upgrade the configured Ivy Engine to ${newerVersion} or a newer compatible version.`;
+  await wsPage.page.getByRole('textbox', { name: 'Filter Problems' }).fill(newerVersion);
+  await fs.promises.writeFile(pomPath, updatedPom);
+  await problemsView.hasWarning(message);
+
+  await fs.promises.writeFile(pomPath, pom);
+  await expect(problemsView.view.getByText(message, { exact: false })).toHaveCount(0);
+});
+
 test.describe('IAR Dependency related errors', () => {
   test.use({ workspace: dependencyClashWorkspacePath });
 
