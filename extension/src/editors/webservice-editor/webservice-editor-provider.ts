@@ -1,30 +1,20 @@
-import type { CustomTextEditorProvider, ExtensionContext, TextDocument, WebviewPanel } from 'vscode';
-import { window } from 'vscode';
-import { messenger } from '../..';
+import { window, type ExtensionContext } from 'vscode';
 import { registerOpenConfigEditorCmd } from '../command-helper';
-import { resolveEditorDocument } from '../provider-helper';
-import { createWebViewContent } from '../webview-helper';
-import { setupCommunication } from './webview-communication';
+import { OpenActionEditorProvider } from '../open-action-editor-provider';
+import { setupCommunication, WebServiceClientWebSocketMessage } from './webview-communication';
 
-export class WebServiceEditorProvider implements CustomTextEditorProvider {
+export class WebServiceEditorProvider extends OpenActionEditorProvider {
   static readonly viewType = 'ivy.webServiceClientEditor';
 
-  private constructor(
-    readonly context: ExtensionContext,
-    readonly websocketUrl: URL
-  ) {}
-
-  static register(context: ExtensionContext, websocketUrl: URL) {
-    registerOpenConfigEditorCmd('ivyEditor.openWebServiceClientEditor', context, 'webservice-clients.yaml');
-    const provider = new WebServiceEditorProvider(context, websocketUrl);
-    const providerRegistration = window.registerCustomEditorProvider(WebServiceEditorProvider.viewType, provider);
-    return providerRegistration;
+  private constructor(context: ExtensionContext, websocketUrl: URL) {
+    super(context, websocketUrl, 'webservice-editor', setupCommunication, WebServiceClientWebSocketMessage);
   }
 
-  resolveCustomTextEditor(document: TextDocument, webviewPanel: WebviewPanel) {
-    const { engineFileName, readOnly } = resolveEditorDocument(document);
-    setupCommunication(this.websocketUrl, messenger, webviewPanel, document, engineFileName, readOnly);
-    webviewPanel.webview.options = { enableScripts: true };
-    webviewPanel.webview.html = createWebViewContent(this.context, webviewPanel.webview, 'webservice-editor');
+  static register(context: ExtensionContext, websocketUrl: URL) {
+    const provider = new WebServiceEditorProvider(context, websocketUrl);
+    registerOpenConfigEditorCmd('ivyEditor.openWebServiceClientEditor', context, 'webservice-clients.yaml', (uri, message) =>
+      provider.onOpenMessage(uri, message)
+    );
+    return window.registerCustomEditorProvider(WebServiceEditorProvider.viewType, provider);
   }
 }

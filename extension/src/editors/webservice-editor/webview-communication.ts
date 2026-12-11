@@ -30,13 +30,15 @@ import {
 } from '../notification-helper';
 import { runMavenCommand } from '../restclient-editor/maven-runner';
 
-const WebServiceClientWebSocketMessage: NotificationType<unknown> = { method: 'webServiceClientWebSocketMessage' };
+export const WebServiceClientWebSocketMessage: NotificationType<unknown> = { method: 'webServiceClientWebSocketMessage' };
+const WebServiceClientEditorReadyNotification: NotificationType<void> = { method: 'editorReady' };
 
 export const setupCommunication = (
   websocketUrl: URL,
   messenger: Messenger,
   webviewPanel: WebviewPanel,
   document: TextDocument,
+  onReady: () => void,
   engineFileName: string,
   readOnly: boolean
 ) => {
@@ -48,8 +50,10 @@ export const setupCommunication = (
       () => messenger.sendNotification(InitializeConnectionRequest, messageParticipant, { file: engineFileName, readOnly }),
       { sender: messageParticipant }
     ),
+    messenger.onNotification(WebServiceClientEditorReadyNotification, onReady, { sender: messageParticipant }),
     webviewPanel.onDidDispose(() => toDispose.dispose())
   );
+  return messageParticipant;
 };
 
 class WebServiceClientWebSocketForwarder extends EditorWebSocketForwarder {
