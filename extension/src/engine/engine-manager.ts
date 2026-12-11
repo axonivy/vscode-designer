@@ -55,13 +55,14 @@ export class IvyEngineManager {
   private static _instance: IvyEngineManager;
 
   private readonly engineRunner: EngineRunner;
-  private readonly workspaceValidation = new WorkspaceValidation();
+  private readonly workspaceValidation = new WorkspaceValidation(() => this.selectedEngineVersion, () => this.getEngineVersion());
   private ivyEngineApi?: IvyEngineApi;
   private started = false;
   private startPromise?: Promise<void>;
   private postCompileStarted = false;
   private resolvedEngineUrl?: string;
   private resolvedEngineDir?: string;
+  private selectedEngineVersion?: string;
   private websocketUrl?: URL;
   private designerWsUrl?: URL;
 
@@ -94,6 +95,7 @@ export class IvyEngineManager {
         return selectedEngineVersion;
       }
     }
+    this.selectedEngineVersion = selectedEngineVersion;
     const engineDownloader = new EngineDownloader(this.context);
     const globalStateEngineDir = engineDirFromGlobalState(this.context, selectedEngineVersion);
     if (globalStateEngineDir) {
