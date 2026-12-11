@@ -8,8 +8,8 @@ user-invocable: false
 
 Apply these rules whenever creating or editing a JSON file in this repository:
 
-- Use the bundled schemas, relative to this skill. Open them by these paths; never search for them or fetch them remotely. If one is missing, stop and report it.
-  - Process `*.p.json` → [schemas/project/process.json](schemas/project/process.json)
+- Use the bundled schemas and according guidance for each file type, relative to this skill. Open them by these paths; never search for them or fetch them remotely. If one is missing, stop and report it.
+  - Process `*.p.json` → [schemas/project/process.json](schemas/project/process.json), and follow the [process guide](references/process.md).
   - Data class `*.d.json` → [schemas/project/data-class.json](schemas/project/data-class.json)
   - Form `*.f.json` → [schemas/project/form.json](schemas/project/form.json)
 - Before editing, read the complete target JSON and matching schema once. Retain their full contents; reread or search only if a tool reports truncation or a schema reference requires another schema.
