@@ -41,13 +41,14 @@ import {
   type CreateProjectParams,
   type CreateUserDialogParams
 } from './api/engine-api';
-import type { ImportProjectsBody, ProductInstallParams } from './api/generated/client';
+import type { EngineVersion, ImportProjectsBody, ProductInstallParams } from './api/generated/client';
 import { IvyDiagnostics } from './diagnostics';
 import { EngineDownloader } from './engine-downloader';
 import { engineOutputChannel } from './engine-output-channel';
-import { configureEngineVersion, engineDirFromGlobalState, engineVersion, updateGlobalStateEngineDir } from './engine-version';
 import { EngineRunner } from './engine-runner';
+import { configureEngineVersion, engineDirFromGlobalState, engineVersion, updateGlobalStateEngineDir } from './engine-version';
 import { EngineVersionValidator } from './engine-version-validator';
+import { PomValidation } from './pom-validation';
 import { WebIdeWebSocketProvider } from './web-ide-ws/web-ide-websocket-provider';
 import { WorkspaceValidation } from './workspace-validation';
 
@@ -165,6 +166,7 @@ export class IvyEngineManager {
       return;
     }
     this.postCompileStarted = true;
+    this.context.subscriptions.push(new PomValidation(this.workspaceValidation.outputChannel));
     IvyBrowserViewProvider.register(this.context, this.resolvedEngineUrl, this.ivyEngineApi.devContextPath);
     ProcessEditorProvider.register(this.context, this.websocketUrl);
     FormEditorProvider.register(this.context, this.websocketUrl);
@@ -486,6 +488,13 @@ export class IvyEngineManager {
     }
     const engineInfo = await this.ivyEngineApi.getEngineVersion();
     return engineInfo.version;
+  }
+
+  public async getEngineVersionInfo(): Promise<EngineVersion | undefined> {
+    if (!this.ivyEngineApi) {
+      return;
+    }
+    return this.ivyEngineApi.getEngineVersion();
   }
 
   public async getWorkspaceId() {
