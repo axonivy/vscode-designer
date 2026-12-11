@@ -1,5 +1,5 @@
 import { HotkeysProvider, ReadonlyProvider, ThemeProvider, Toaster } from '@axonivy/ui-components';
-import { type InitializeConnection, initMessenger, toConnection } from '@axonivy/vscode-webview-common';
+import { type InitializeConnection, initMessenger, notifyEditorReady, toConnection } from '@axonivy/vscode-webview-common';
 import '@axonivy/vscode-webview-common/css/colors.css';
 import { App, ClientContextProvider, WebServiceClientJsonRpc, initQueryClient } from '@axonivy/webservice-editor';
 import '@axonivy/webservice-editor/lib/editor.css';
@@ -30,7 +30,7 @@ export async function start({ app = '', project = '', file, readOnly = false }: 
           <QueryClientProvider client={queryClient}>
             <ReadonlyProvider readonly={readOnly}>
               <HotkeysProvider initiallyActiveScopes={['global']}>
-                <App context={context} />
+                <App context={context} onReady={() => notifyEditorReady(messenger)} />
                 <Toaster closeButton={true} />
               </HotkeysProvider>
             </ReadonlyProvider>

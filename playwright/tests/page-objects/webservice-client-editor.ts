@@ -7,8 +7,8 @@ export class WebServiceClientEditor extends WebViewEditor {
   detail: Locator;
   main: Locator;
 
-  constructor(wsPage: WorkspacePage, fileName = 'webservice-clients.yaml') {
-    super(wsPage, fileName);
+  constructor(wsPage: WorkspacePage, nthFrame = 0) {
+    super(wsPage, 'webservice-clients.yaml', nthFrame);
     this.rows = this.webViewFrame.locator('tbody > tr');
     this.detail = this.webViewFrame.locator('#webservice-editor-detail');
     this.main = this.webViewFrame.locator('#webservice-editor-main');

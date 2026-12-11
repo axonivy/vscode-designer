@@ -30,8 +30,10 @@ export const handleActionLocal = (msg: unknown, sendInscriptionNotification: Sen
         handleNewAction('ivyEditor.openRestClientEditor', msg.params);
         break;
       case 'openWsConfig':
-      case 'newWebServiceClient':
         handleOpenAction('ivyEditor.openWebServiceClientEditor', msg.params);
+        break;
+      case 'newWebServiceClient':
+        handleNewAction('ivyEditor.openWebServiceClientEditor', msg.params);
         break;
       case 'openDatabaseConfig':
       case 'newDatabaseConfig':
