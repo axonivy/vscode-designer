@@ -22,7 +22,7 @@ jobs:
           node-version: 26
       - name: Build VSC
         env:
-          SKIP_IVY_SCHEMAS: '1'
+          SKIP_IVY_SCHEMAS: 'true'
         run: |
           corepack enable
           pnpm install

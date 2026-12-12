@@ -86,8 +86,10 @@ async function generateIvySchemas(): Promise<void> {
   console.log(`[ivy-schemas] Generated ${files.length} schema(s) for ${schemaVersion}.`);
 }
 
-if (process.env.SKIP_IVY_SCHEMAS) {
-  console.log('[ivy-schemas] SKIP_IVY_SCHEMAS is set, keeping the committed schemas.');
+const skipIvySchemas = process.env.SKIP_IVY_SCHEMAS ?? 'true';
+
+if (skipIvySchemas === 'true') {
+  console.log('[ivy-schemas] SKIP_IVY_SCHEMAS is true, keeping the committed schemas.');
 } else {
   await generateIvySchemas();
 }
