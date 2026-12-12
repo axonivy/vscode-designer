@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 26
       - name: Generate hosted schemas
+        env:
+          SKIP_IVY_SCHEMAS: 'false'
         run: |
           corepack enable
           pnpm --dir extension generate:schemas
