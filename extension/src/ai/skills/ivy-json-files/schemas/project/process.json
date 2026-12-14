@@ -513,7 +513,7 @@
     },
     "ElementTaskSwitchGateway": {
       "type": "object",
-      "description": "Creates one task per outgoing connector and waits for all incoming tasks to finish before continuing. Incoming connector variables are required even when config.output is omitted. A fork with a single incoming connector still needs var: \"in1\" on that connector. See ParallelMergeOutput for numbering multiple inputs.",
+      "description": "Use one TaskSwitchGateway to fork parallel tasks (one per outgoing connector) and another TaskSwitchGateway to join them and wait for all to finish. Incoming connector variables are required even when config.output is omitted. A fork with a single incoming connector still needs var: \"in1\" on that connector. See ParallelMergeOutput for numbering multiple inputs.",
       "properties": {
         "output": { "$ref": "#/$defs/ParallelMergeOutput" },
         "page": { "type": "string" },

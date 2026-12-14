@@ -9,7 +9,7 @@ Identify:
 - Translation terminology and tone.
 - The dialog package, process, or template being changed.
 
-If no language files exist, create files for the configured languages.
+If no language files exist, create `<project>/cms/cms_<locale>.yaml` for each configured language.
 If no languages are configured, start with `cms_en.yaml`.
 
 
