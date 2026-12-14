@@ -44,7 +44,7 @@ jobs:
           bash aitest/skill-install.sh "$install_dir"
       - name: Build VSC
         env:
-          SKIP_IVY_SCHEMAS: '1'
+          SKIP_IVY_SCHEMAS: 'true'
         run: |
           corepack enable
           pnpm install

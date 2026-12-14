@@ -41,7 +41,7 @@ The tests report token usage from Aspire spans, assert tool calls where applicab
    ```bash
    # see .github/workflows/ai.yml
    pnpm install
-   export SKIP_IVY_SCHEMAS=1
+   export SKIP_IVY_SCHEMAS=true
    pnpm run build:production
    pnpm run package
    ```
