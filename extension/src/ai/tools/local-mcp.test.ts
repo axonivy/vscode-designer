@@ -33,6 +33,10 @@ vi.mock('./new-dialog', () => ({
   createNewDialog: mockCreateNewDialog
 }));
 
+vi.mock('./import-bpmn-process', () => ({
+  importBpmnProcess: vi.fn().mockResolvedValue('BPMN imported')
+}));
+
 vi.mock('./import-market-product', () => ({
   ImportMarketProductTool: vi.fn(),
   importMarketProduct: vi.fn().mockResolvedValue('Market product imported')
