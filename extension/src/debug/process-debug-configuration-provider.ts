@@ -10,7 +10,7 @@ import { logErrorMessage } from '../base/logging-util';
 import type { IvyEngineApi } from '../engine/api/engine-api';
 
 export const PROCESS_DEBUG_TYPE = 'ivy-process';
-export const PROCESS_DEBUG_NAME = 'Attach to Axon Ivy Engine';
+export const PROCESS_DEBUG_NAME = 'Attach to Axon Ivy Process Debugger';
 export const PROCESS_DEBUG_HOST = 'localhost';
 
 type ProcessDebugConfiguration = DebugConfiguration & {
