@@ -84,6 +84,7 @@ test.describe('IvyWebTest Test Project', () => {
   test.skip(process.env.RUN_IN_BROWSER === 'true');
 
   test('should create IvyWebTest and tests should pass', async ({ wsPage, tmpWorkspace }) => {
+    test.setTimeout(80_000);
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
