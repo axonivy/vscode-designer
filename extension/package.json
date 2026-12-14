@@ -789,13 +789,6 @@
             }
           }
         },
-        "initialConfigurations": [
-          {
-            "type": "ivy-process",
-            "request": "attach",
-            "name": "%debugger.attachName%"
-          }
-        ],
         "configurationSnippets": [
           {
             "label": "%debugger.snippetLabel%",
@@ -803,7 +796,7 @@
             "body": {
               "type": "ivy-process",
               "request": "attach",
-              "name": "Attach to Axon Ivy Engine"
+              "name": "Attach to Axon Ivy Process Debugger"
             }
           }
         ]
