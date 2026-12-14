@@ -898,6 +898,27 @@
         "toolReferenceName": "newAxonIvyDataClass"
       },
       {
+        "name": "import_bpmn_process",
+        "displayName": "%command.importBpmnProcess%",
+        "modelDescription": "Import an existing BPMN file into an Axon Ivy project. Use this instead of creating a new process when the user requests a BPMN import.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "projectPath": {
+              "type": "string",
+              "description": "Absolute path to the target Axon Ivy project directory."
+            },
+            "filePath": {
+              "type": "string",
+              "description": "Absolute path to the source BPMN file (.bpmn or .xml)."
+            }
+          },
+          "required": ["projectPath", "filePath"]
+        },
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "importBpmnProcess"
+      },
+      {
         "name": "new_axon_ivy_process",
         "displayName": "%tool.newProcess%",
         "modelDescription": "Creates a new Axon Ivy Process. MUST be called for every request to create, scaffold, initialize, or generate an Axon Ivy Process. Do NOT attempt to create the Process by writing files, or inspecting and copying existing Processes — only this tool produces a valid, registered Process.",

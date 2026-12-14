@@ -223,6 +223,18 @@ public class ProcessTest {
     assertThat(configText(flow)).contains("LOOKUP_FAILED");
   }
 
+  @Test
+  @Order(Complexity.INDEPENDENT)
+  void importBpmnProcess(AgentRuntime rt) throws IOException {
+    var spans = rt.prompt("Import purchase/BPMN_iGrafx_1_BPRplus.bpmn into the purchase project.");
+    assertThat(spans).usedTools("axonivy-designer-import_bpmn_process");
+
+    var process = rt.ivyWorkspace().path().resolve("purchase/process/BPMN_iGrafx_1_BPRplus.p.json");
+    assertThat(process).isRegularFile();
+    var flow = children(readJson(process), "elements");
+    assertThat(flow).anyMatch(step -> step.path("name").asString("").equals("A1"));
+  }
+
   private static JsonNode createProcess(AgentRuntime rt, String name, String prompt) throws IOException {
     var spans = rt.prompt(prompt);
     assertThat(spans).usedTools("skill", "axonivy-designer-new_axon_ivy_process");

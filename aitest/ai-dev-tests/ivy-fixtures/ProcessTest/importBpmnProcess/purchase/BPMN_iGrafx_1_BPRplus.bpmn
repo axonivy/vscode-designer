@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions targetNamespace="empty" repos:z="" xmlns:ix="http://www.igrafx.com/2007/igrafx-document" xmlns:ixbpmn11="http://www.igrafx.com/2011/bpmn" xmlns:ixbpmn="http://www.igrafx.com/2015/bpmn" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:i="http://www.igrafx.com/2007/igxmldoc" xmlns:ixtim="http://www.igrafx.com/2012/timext" xmlns:tns="empty" xmlns:repos="empty">
+	<itemDefinition id="TransactionAttributes_Item"/>
+	<itemDefinition id="NumberItem"/>
+	<itemDefinition id="StringItem"/>
+	<itemDefinition id="type_TrueFalse_Item"/>
+	<itemDefinition id="type_YesNo_Item"/>
+	<category name="groups"></category>
+	<collaboration id="diagram_IDYA4A0BGDR50CPZ541XZLKX0XAJLYFXKATSPA5OHZYIBPAPFUY2DE" name="BPD1">
+		<extensionElements>
+			<ixbpmn11:customDataDefinition name="bp_DiagramID" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b003" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b001" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b002" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b012" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b009" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b010" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b011" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rmd" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber25" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber20" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber21" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber7" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber8" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DiagramType" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_UsePurpose" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a003" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a004" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a007" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a008" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a009" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a010" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a011" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a012" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a013" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a014" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e001" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e002" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e003" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e005" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e006" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e007" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e008" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e009" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e011" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e012" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e015" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e013" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e014" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e020" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e021" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e019" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rmv" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_ShapeTypeID" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber3" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DisplayNumber" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_ShapeNumber" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_ShapeName" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_ShapeType" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_AttachContent" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_Kind" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DictionaryNumber" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_AddedDeptName" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_Department" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_Content" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a001" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a002" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a005" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_a006" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b004" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b005" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b006" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b007" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b008" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b013" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b014" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b015" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b016" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b017" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b018" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b019" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_b020" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e004" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e010" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e016" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e017" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e018" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e022" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e023" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e024" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e025" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e026" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e027" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e028" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e029" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e030" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e031" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e032" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e033" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e034" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e035" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e036" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e037" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e038" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e039" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e040" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e041" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e042" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e043" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e044" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e045" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e046" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e047" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e048" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e049" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e050" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e051" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e052" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e053" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e054" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e055" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e056" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e057" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e058" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e059" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e060" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber2" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_StartNumber31" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DetailFinalNo" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DetailShapeID" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DetailStartNo" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="MEMOFLAG" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_trFlow1" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_trRisk1" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="ShapeName" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rmv1" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rmd1" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_trFlow2" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_trRisk2" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_e061" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c001" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c002" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c003" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c004" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c005" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c006" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c007" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c008" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c009" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c010" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c011" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c012" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_c013" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_001" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="rpa_bp_001" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_ProcInfoId211208112922" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_ProcInfoName211208112922" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_Remarks" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_002" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_003" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_004" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_005" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_006" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_007" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_rpa_008" type="Text"></ixbpmn11:customDataDefinition>
+			<ixbpmn11:customDataDefinition name="bp_DictionaryGroupID" type="Text"></ixbpmn11:customDataDefinition>
+		</extensionElements>
+		<participant id="dept_ID2ZOIIAS3WMJKOULDX53KMLIQFCAZU1333NOIQ4P1S51FI5HRSRMK" name="プール１" processRef="process_ID2ZOIIAS3WMJKOULDX53KMLIQFCAZU1333NOIQ4P1S51FI5HRSRMK"></participant>
+	</collaboration>
+	<process id="process_ID2ZOIIAS3WMJKOULDX53KMLIQFCAZU1333NOIQ4P1S51FI5HRSRMK" name="プール１" ixbpmn:ID="301">
+		<documentation></documentation>
+		<extensionElements>
+			<ixbpmn:phases></ixbpmn:phases>
+		</extensionElements>
+		<property name="TransactionAttributes" itemSubjectRef="TransactionAttributes_Item"/>
+		<laneSet></laneSet>
+		<startEvent id="shape_IDOLYOAIDXYLIZOMOHHDKH0KHJIDPOLEUAWEZD10LWJVJXRIEOYHME" name="start" ixbpmn:ID="567">
+			<documentation></documentation>
+			<extensionElements>
+				<ixbpmn11:duration>PT0S</ixbpmn11:duration>
+			</extensionElements>
+			<outgoing>connector_ID4LHY31YKXW4ZLEF4SDD54Q3R2CKO0JESAJDIQCMNVQGGUBU53DHF</outgoing>
+		</startEvent>
+		<task ixbpmn:extendedTaskType="" id="shape_IDXNXOYKJIR4PGLVQJVFNNJLYDCCMSFS35AOSERTBLYSC5ZGGY1MRN" name="A1" ixbpmn:ID="570">
+			<documentation>[作業の詳細内容] A1作業の詳細内容</documentation>
+			<extensionElements>
+				<ixbpmn11:customDataValue name="bp_b012">A1規定文書</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_b010">A1システム</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_b011">A1帳票・証票</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_ShapeTypeID">3</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_DisplayNumber">1</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_ShapeNumber">1</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_ShapeName">A1</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_Department">プール１</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_Content">A1作業の詳細内容</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="MEMOFLAG">-1</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_c001">A1プロセスインプット項目値</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_c007">A1担当者項目値</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_c013">A1チェック項目項目値</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_rpa_001">判断不要</ixbpmn11:customDataValue>
+				<ixbpmn11:customDataValue name="bp_Remarks">A1備考項目値</ixbpmn11:customDataValue>
+			</extensionElements>
+			<incoming>connector_ID4LHY31YKXW4ZLEF4SDD54Q3R2CKO0JESAJDIQCMNVQGGUBU53DHF</incoming>
+			<outgoing>connector_IDVNDABIPDDOZEBTJFNIJBLVYG0N5NU23KFHOMBREZUU3DYH1I4INC</outgoing>
+		</task>
+		<endEvent id="shape_IDNX3W0LFXU4B35PB2FBQGGGNEKKRKZW35MI15JSWLHKDMIV0LPN" name="end" ixbpmn:ID="571">
+			<documentation></documentation>
+			<extensionElements>
+				<ixbpmn11:duration>PT0S</ixbpmn11:duration>
+			</extensionElements>
+			<incoming>connector_IDVNDABIPDDOZEBTJFNIJBLVYG0N5NU23KFHOMBREZUU3DYH1I4INC</incoming>
+		</endEvent>
+		<sequenceFlow id="connector_IDVNDABIPDDOZEBTJFNIJBLVYG0N5NU23KFHOMBREZUU3DYH1I4INC" sourceRef="shape_IDXNXOYKJIR4PGLVQJVFNNJLYDCCMSFS35AOSERTBLYSC5ZGGY1MRN" targetRef="shape_IDNX3W0LFXU4B35PB2FBQGGGNEKKRKZW35MI15JSWLHKDMIV0LPN"/>
+		<sequenceFlow id="connector_ID4LHY31YKXW4ZLEF4SDD54Q3R2CKO0JESAJDIQCMNVQGGUBU53DHF" sourceRef="shape_IDOLYOAIDXYLIZOMOHHDKH0KHJIDPOLEUAWEZD10LWJVJXRIEOYHME" targetRef="shape_IDXNXOYKJIR4PGLVQJVFNNJLYDCCMSFS35AOSERTBLYSC5ZGGY1MRN"/>
+	</process>
+	<timerEventDefinition id="timer_IDC2YDKVIK102APKG2LR5WTQRLRODLUN33SAGCSJ4DA5PAZGSFXM">
+		<extensionElements>
+			<ixbpmn11:name>毎日午前</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<timerEventDefinition id="timer_IDMUBNIGGHGF31IMYTT4MOF0SIFLATSZGTKB52Z2KYDHXSG0FTBZSN">
+		<extensionElements>
+			<ixbpmn11:name>毎日午後</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<timerEventDefinition id="timer_ID3D3VJ3DXNN5VG03YNKNAYE4UYHG1I0BN23HNR1K1CVVFTUFCAHU">
+		<extensionElements>
+			<ixbpmn11:name>毎日終業時</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<timerEventDefinition id="timer_ID1V5XKXWGBLMFH51SF34HOTERJG4VQRHIX2W4GRLBG0TKMLJGTYME">
+		<extensionElements>
+			<ixbpmn11:name>毎週</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<timerEventDefinition id="timer_IDXURPMWB5YGKWM3QKQM5ICPM3SMVM4CZUSX1I2VEW4CSLMNRONTMK">
+		<extensionElements>
+			<ixbpmn11:name>月はじめ</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<timerEventDefinition id="timer_IDMEDIVAWJYVECPTEFQJBK3RIQMHU3JEK0IZGU4APKOJCHPPRRLH0B">
+		<extensionElements>
+			<ixbpmn11:name>月締め</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<timerEventDefinition id="timer_IDDR5SB1KHSUIPNN3QIASCEKHUACEDPNXKXANH3JBMXCL2MLPMND3M">
+		<extensionElements>
+			<ixbpmn11:name>Every_Morning</ixbpmn11:name>
+		</extensionElements>
+	</timerEventDefinition>
+	<bpmndi:BPMNDiagram resolution="96" name="BPD1">
+		<bpmndi:BPMNPlane bpmnElement="diagram_IDYA4A0BGDR50CPZ541XZLKX0XAJLYFXKATSPA5OHZYIBPAPFUY2DE">
+			<bpmndi:BPMNShape bpmnElement="dept_ID2ZOIIAS3WMJKOULDX53KMLIQFCAZU1333NOIQ4P1S51FI5HRSRMK" isHorizontal="true" ixbpmn:headerSize="36.666666666666664">
+				<dc:Bounds x="0" y="0" width="666.6666666666666" height="143.53333333333333"/>
+			</bpmndi:BPMNShape>
+			<bpmndi:BPMNShape bpmnElement="shape_IDOLYOAIDXYLIZOMOHHDKH0KHJIDPOLEUAWEZD10LWJVJXRIEOYHME">
+				<di:extension>
+					<ixbpmn:htmlText>start</ixbpmn:htmlText>
+				</di:extension>
+				<dc:Bounds x="131.6" y="52.266666666666666" width="39.06666666666667" height="39.06666666666667"/>
+			</bpmndi:BPMNShape>
+			<bpmndi:BPMNShape bpmnElement="shape_IDXNXOYKJIR4PGLVQJVFNNJLYDCCMSFS35AOSERTBLYSC5ZGGY1MRN">
+				<di:extension>
+					<ixbpmn:htmlText>A1</ixbpmn:htmlText>
+				</di:extension>
+				<dc:Bounds x="243" y="35.9" width="96" height="71.8"/>
+			</bpmndi:BPMNShape>
+			<bpmndi:BPMNShape bpmnElement="shape_IDNX3W0LFXU4B35PB2FBQGGGNEKKRKZW35MI15JSWLHKDMIV0LPN">
+				<di:extension>
+					<ixbpmn:htmlText>end</ixbpmn:htmlText>
+				</di:extension>
+				<dc:Bounds x="411.26666666666665" y="52.266666666666666" width="39.06666666666667" height="39.06666666666667"/>
+			</bpmndi:BPMNShape>
+			<bpmndi:BPMNEdge bpmnElement="connector_IDVNDABIPDDOZEBTJFNIJBLVYG0N5NU23KFHOMBREZUU3DYH1I4INC" ixbpmn:routing="RIGHT_ANGLE">
+				<di:waypoint x="339" y="71.86666666666666"/>
+				<di:waypoint x="411.26666666666665" y="71.86666666666666"/>
+			</bpmndi:BPMNEdge>
+			<bpmndi:BPMNEdge bpmnElement="connector_ID4LHY31YKXW4ZLEF4SDD54Q3R2CKO0JESAJDIQCMNVQGGUBU53DHF" ixbpmn:routing="RIGHT_ANGLE">
+				<di:waypoint x="170.6" y="71.8"/>
+				<di:waypoint x="243" y="71.8"/>
+			</bpmndi:BPMNEdge>
+		</bpmndi:BPMNPlane>
+	</bpmndi:BPMNDiagram>
+</definitions>
