@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { parentVersionMessage, readIvyParent } from './pom-validation';
+import { parentVersionForEngine, parentVersionMessage, readIvyParent } from './pom-validation';
 
 vi.mock('vscode', () => ({
   l10n: {
@@ -26,6 +26,13 @@ test.each([
 });
 
 const milestone = { version: '14.0.3.12345', buildType: 'milestone' };
+
+test('creates the matching parent version for each Engine build type', () => {
+  expect(parentVersionForEngine({ version: '14.0.3.12345', buildType: 'official' })).toBe('14.0.3');
+  expect(parentVersionForEngine({ version: '14.0.3.12345', buildType: 'dev' })).toBe('14.0.3-SNAPSHOT');
+  expect(parentVersionForEngine(milestone)).toBe('14.0.3');
+  expect(parentVersionForEngine({ version: '14.0.3.12345', buildType: 'milestone' })).toBe('14.0.3');
+});
 
 test.each([
   ['14.0.2', false],
