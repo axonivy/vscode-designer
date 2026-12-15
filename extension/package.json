@@ -906,7 +906,10 @@
               "description": "Absolute path to the source BPMN file (.bpmn or .xml)."
             }
           },
-          "required": ["projectPath", "filePath"]
+          "required": [
+            "projectPath",
+            "filePath"
+          ]
         },
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "importBpmnProcess"
@@ -1533,5 +1536,6 @@
         "when": "workbenchState != empty && !ivy:hasIvyProjects && ivy:isStarted"
       }
     ]
-  }
+  },
+  "finalRelease": true
 }
