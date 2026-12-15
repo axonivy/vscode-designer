@@ -166,7 +166,7 @@ export class IvyEngineManager {
       return;
     }
     this.postCompileStarted = true;
-    this.context.subscriptions.push(new PomValidation(this.workspaceValidation.outputChannel));
+    PomValidation.register(this.context, this.workspaceValidation.outputChannel);
     IvyBrowserViewProvider.register(this.context, this.resolvedEngineUrl, this.ivyEngineApi.devContextPath);
     ProcessEditorProvider.register(this.context, this.websocketUrl);
     FormEditorProvider.register(this.context, this.websocketUrl);
