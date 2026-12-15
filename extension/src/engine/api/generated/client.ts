@@ -41,6 +41,7 @@ export interface DataClassBean {
 
 export interface EngineVersion {
   version?: string;
+  buildType?: string;
 }
 
 export interface HdBean {
@@ -284,7 +285,7 @@ export const getCreateEntityClassUrl = () => {
 };
 
 /**
- * Returns the version of the engine
+ * Returns the version and build type of the engine
  */
 export const getVersion = (options?: AxiosRequestConfig): Promise<AxiosResponse<EngineVersion>> => {
   return axios.get(`/web-ide/engine/version`, options);

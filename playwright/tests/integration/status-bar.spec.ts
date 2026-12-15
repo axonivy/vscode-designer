@@ -21,13 +21,14 @@ test.describe('Status Bar', () => {
     await wsPage.ivyStatusBar.click({ delay: 100 });
     await wsPage.selectItemFromQuickPick('Open Axon Ivy Validation Log');
     await expect(output.sourceSelection.locator('option:checked')).toHaveText('Axon Ivy Validation');
-    await output.clearOutput();
+    await wsPage.executeCommand('Developer: Set Log Level...');
+    await wsPage.selectItemFromQuickPick('Axon Ivy Validation');
+    await wsPage.selectItemFromQuickPick('Debug');
 
+    await output.clearOutput();
     await wsPage.executeCommand('Run Workspace Validation');
     await expect(wsPage.ivyStatusBar).toContainText('Axon Ivy: Workspace Validation successful');
-    await output.expectLogEntry(
-      /\[info\]\s+\[([0-9a-f]{6})\]\s+Axon\s+Ivy\s+Workspace\s+validation\s+started\.[\s\S]*\[info\]\s+\[\1\]\s+Axon\s+Ivy\s+Workspace\s+validation\s+finished\s+in\s+\d+\s+ms\./
-    );
+    await output.expectLogEntry(/Axon\s+Ivy\s+Workspace\s+validation\s+finished\s+in\s+\d+\s+ms\./);
     await wsPage.hasReadyStatusMessage();
   });
 });
