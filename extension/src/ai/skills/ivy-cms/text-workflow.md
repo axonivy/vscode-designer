@@ -56,15 +56,15 @@ Apply the same key structure to every configured language file.
 Example `cms_en.yaml`:
 
 ```yaml
-/Dialogs:
+Dialogs:
   hr:
     onboarding:
       StartOnboarding:
         Title: Start Employee Onboarding
-/Labels:
+Labels:
   Submit: Submit
   'Yes': 'Yes'
-/Emails:
+Emails:
   OnboardingNotification:
     subject: 'New Onboarding: {0}'
 ```
@@ -72,15 +72,15 @@ Example `cms_en.yaml`:
 Example `cms_de.yaml`:
 
 ```yaml
-/Dialogs:
+Dialogs:
   hr:
     onboarding:
       StartOnboarding:
         Title: Mitarbeiter-Onboarding starten
-/Labels:
+Labels:
   Submit: Absenden
   'Yes': Ja
-/Emails:
+Emails:
   OnboardingNotification:
     subject: 'Neues Onboarding: {0}'
 ```
@@ -96,7 +96,7 @@ For CMS content:
 - Escape a single quote inside a single-quoted value by doubling it.
 
 ```yaml
-/Labels:
+Labels:
   'No': 'No'
   Note: 'Status: pending'
   Example: 'The ''quoted'' text'
