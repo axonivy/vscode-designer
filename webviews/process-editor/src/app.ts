@@ -5,6 +5,7 @@ import {
   ivyHistoryModule,
   ivyOpenDataClassModule,
   ivyOpenFormModule,
+  ivyProgramStartActionModule,
   ivyStandaloneCopyPasteModule
 } from '@axonivy/process-editor';
 import { ivyInscriptionModule } from '@axonivy/process-editor-inscription';
@@ -35,6 +36,7 @@ class IvyGLSPStarter extends GLSPStarter {
       ...containerConfiguration,
       ivyBreakpointModule,
       ivyStartActionModule,
+      ivyProgramStartActionModule,
       ivyInscriptionModule,
       ivyHistoryModule,
       ivyStartupDiagramModule,
