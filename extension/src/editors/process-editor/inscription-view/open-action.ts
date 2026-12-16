@@ -8,6 +8,7 @@ export type OpenActionMessage =
   | {
       method: 'selectElement';
       payload: string;
+      section?: string;
     }
   | {
       method: 'openAdd';
@@ -19,7 +20,7 @@ export const handleOpenAction = async (command: KnownCommand, args: InscriptionA
   const openActionPayload = isOpenActionPayload(payload) ? payload : undefined;
   const project = openActionPayload?.project ?? args.context.project;
   const message: OpenActionMessage | undefined = openActionPayload?.selection
-    ? { method: 'selectElement', payload: openActionPayload.selection }
+    ? { method: 'selectElement', payload: openActionPayload.selection, section: openActionPayload.section }
     : undefined;
   openAction(command, project, message);
 };
