@@ -46,6 +46,17 @@ test.each([
   }
 });
 
+test('compares only the milestone stage when the milestone number is unavailable', () => {
+  const engineWithoutMilestone = { version: '14.0.3.12345', buildType: 'milestone' };
+  expect(parentVersionMessage('14.0.3-m3', engineWithoutMilestone)).toBeUndefined();
+  expect(parentVersionMessage('14.0.3-SNAPSHOT', engineWithoutMilestone)).toContain(
+    'newer than the running Ivy Engine (14.0.3)'
+  );
+  expect(parentVersionMessage('14.0.4-m3', engineWithoutMilestone)).toContain(
+    'newer than the running Ivy Engine (14.0.3)'
+  );
+});
+
 test('compares only the numeric version when the Engine does not report its build type', () => {
   const engine = { version: '14.0.3.12345' };
   expect(parentVersionMessage('14.0.3-SNAPSHOT', engine)).toBeUndefined();
