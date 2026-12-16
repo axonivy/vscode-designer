@@ -32,7 +32,7 @@
     "test:playwright:screenshots": "pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=screenshots",
     "type": "pnpm run -r type",
     "update:axonivy:next": "pnpm update -r @axonivy",
-    "raise:version": "lerna version --allow-peer-dependencies-update --no-git-tag-version --no-push --ignore-scripts --exact --yes",
+    "raise:version": "lerna version --force-publish=* --allow-peer-dependencies-update --no-git-tag-version --no-push --ignore-scripts --exact --yes",
     "watch": "pnpm run -r --parallel watch"
   },
   "devDependencies": {
