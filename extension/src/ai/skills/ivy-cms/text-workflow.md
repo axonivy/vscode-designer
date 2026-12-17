@@ -139,3 +139,20 @@ String label = ivy.cms.co("/Labels/Submit");
 ```
 
 Use syntax appropriate to the target editor or template field.
+
+### Process JSON (`ScriptMacro` and `ScriptMacroText`)
+
+Check the process schema type of the target property. For fields typed `ScriptMacro` or `ScriptMacroText`, use `ivy.cms.co(...)` inside an Ivy macro to resolve translated CMS content. For example, `UserTask.config.task.name` is `WfTask.name`, typed `ScriptMacroText`:
+
+```json
+{
+  "type": "UserTask",
+  "config": {
+    "task": {
+      "name": "<%=ivy.cms.co('/TaskDescriptions/reclaimDevice')%>"
+    }
+  }
+}
+```
+
+The schema permits the macro syntax for these fields; it does not make every process string field macro-capable.
