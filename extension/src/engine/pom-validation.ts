@@ -27,13 +27,11 @@ import { IvyEngineManager } from './engine-manager';
 const POM_DIAGNOSTIC_SOURCE = 'Axon Ivy POM';
 const POM_FILE = 'pom.xml';
 const POM_GLOB = `**/${POM_FILE}`;
-const ENGINE_SETTINGS_QUERY = ['@id:axonivy.engine.runByExtension', '@id:axonivy.engine.version', '@id:axonivy.engine.url'].join(' ');
 
-export class PomValidation implements CodeActionProvider {
+export class PomValidation {
   private readonly diagnostics = languages.createDiagnosticCollection(POM_DIAGNOSTIC_SOURCE);
   private pending = Promise.resolve();
   private runningEngineInfo?: EngineVersion;
-  private readonly extensionId: string;
 
   static register(context: ExtensionContext, outputChannel: LogOutputChannel) {
     new PomValidation(context, outputChannel);
@@ -43,12 +41,13 @@ export class PomValidation implements CodeActionProvider {
     context: ExtensionContext,
     private readonly outputChannel: LogOutputChannel
   ) {
-    this.extensionId = context.extension.id;
     const watcher = workspace.createFileSystemWatcher(POM_GLOB);
     const onPomChange = (uri: Uri) => this.enqueue(uri);
-    const codeActionProvider = languages.registerCodeActionsProvider({ pattern: POM_GLOB }, this, {
-      providedCodeActionKinds: [CodeActionKind.QuickFix]
-    });
+    const codeActionProvider = languages.registerCodeActionsProvider(
+      { pattern: POM_GLOB },
+      new PomValidationCodeActionProvider(context.extension.id, () => this.getRunningEngineInfo()),
+      { providedCodeActionKinds: [CodeActionKind.QuickFix] }
+    );
     context.subscriptions.push(
       this.diagnostics,
       watcher,
@@ -61,6 +60,50 @@ export class PomValidation implements CodeActionProvider {
     );
     this.enqueue();
   }
+
+  private async getRunningEngineInfo() {
+    if (this.runningEngineInfo) {
+      return this.runningEngineInfo;
+    }
+    this.runningEngineInfo = await IvyEngineManager.instance.getEngineVersionInfo();
+    return this.runningEngineInfo;
+  }
+
+  private enqueue(changedPom?: Uri) {
+    this.pending = this.pending
+      .then(async () => {
+        const projects = await IvyProjectManager.instance.getIvyProjects();
+        if (changedPom && !projects.some(path => Uri.joinPath(Uri.file(path), POM_FILE).fsPath === changedPom.fsPath)) {
+          this.diagnostics.delete(changedPom);
+          return;
+        }
+        const poms = changedPom ? [changedPom] : projects.map(path => Uri.joinPath(Uri.file(path), POM_FILE));
+        const diagnostics = await validateProjectPoms(poms, () => this.getRunningEngineInfo());
+        if (changedPom) {
+          this.diagnostics.delete(changedPom);
+        } else {
+          this.diagnostics.clear();
+        }
+        this.diagnostics.set(diagnostics);
+        for (const [uri, warnings] of diagnostics) {
+          for (const warning of warnings) {
+            this.outputChannel.warn(`${POM_DIAGNOSTIC_SOURCE}: ${uri.fsPath}: ${warning.message}`);
+          }
+        }
+      })
+      .catch(error => {
+        this.outputChannel.error(`${POM_DIAGNOSTIC_SOURCE} validation failed: ${error instanceof Error ? error.message : String(error)}`);
+      });
+  }
+}
+
+const ENGINE_SETTINGS_QUERY = ['@id:axonivy.engine.runByExtension', '@id:axonivy.engine.version', '@id:axonivy.engine.url'].join(' ');
+
+class PomValidationCodeActionProvider implements CodeActionProvider {
+  constructor(
+    private readonly extensionId: string,
+    private readonly getRunningEngineInfo: () => Promise<EngineVersion | undefined>
+  ) {}
 
   async provideCodeActions(document: VSCodeTextDocument, _range: Range | Selection, context: CodeActionContext) {
     const diagnostic = context.diagnostics.find(item => item.source === POM_DIAGNOSTIC_SOURCE);
@@ -105,41 +148,6 @@ export class PomValidation implements CodeActionProvider {
     setVersion.edit = edit;
     quickFixes.push(setVersion);
     return quickFixes;
-  }
-
-  private async getRunningEngineInfo() {
-    if (this.runningEngineInfo) {
-      return this.runningEngineInfo;
-    }
-    this.runningEngineInfo = await IvyEngineManager.instance.getEngineVersionInfo();
-    return this.runningEngineInfo;
-  }
-
-  private enqueue(changedPom?: Uri) {
-    this.pending = this.pending
-      .then(async () => {
-        const projects = await IvyProjectManager.instance.getIvyProjects();
-        if (changedPom && !projects.some(path => Uri.joinPath(Uri.file(path), POM_FILE).fsPath === changedPom.fsPath)) {
-          this.diagnostics.delete(changedPom);
-          return;
-        }
-        const poms = changedPom ? [changedPom] : projects.map(path => Uri.joinPath(Uri.file(path), POM_FILE));
-        const diagnostics = await validateProjectPoms(poms, () => this.getRunningEngineInfo());
-        if (changedPom) {
-          this.diagnostics.delete(changedPom);
-        } else {
-          this.diagnostics.clear();
-        }
-        this.diagnostics.set(diagnostics);
-        for (const [uri, warnings] of diagnostics) {
-          for (const warning of warnings) {
-            this.outputChannel.warn(`${POM_DIAGNOSTIC_SOURCE}: ${uri.fsPath}: ${warning.message}`);
-          }
-        }
-      })
-      .catch(error => {
-        this.outputChannel.error(`${POM_DIAGNOSTIC_SOURCE} validation failed: ${error instanceof Error ? error.message : String(error)}`);
-      });
   }
 }
 
