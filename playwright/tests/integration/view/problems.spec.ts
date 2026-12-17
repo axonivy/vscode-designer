@@ -60,11 +60,33 @@ test('warns when the Ivy parent POM version becomes newer than the running Engin
   expect(updatedPom).not.toBe(pom);
 
   const message = /This project uses Ivy 99\.0\.0, which is newer|ivy-project-parent version is 99\.0\.0, which is newer/;
-  const warning = problemsView.view.locator('div.monaco-tl-row').filter({ hasText: message }).locator('div.marker-icon.warning');
+  const warningRow = problemsView.view.locator('div.monaco-tl-row').filter({ hasText: message }).first();
+  const warning = warningRow.locator('div.marker-icon.warning');
+  // VS Code delays registering the context menu's mouse-up handler to prevent accidental clicks.
+  const menuClickOptions = { delay: 500 };
   await wsPage.page.getByRole('textbox', { name: 'Filter Problems' }).fill(newerVersion);
   try {
     await fs.promises.writeFile(pomPath, updatedPom);
     await expect(warning).toBeVisible();
+    await warningRow.click();
+    await warningRow.locator('.markers-panel-action-quickfix').click();
+
+    await wsPage.page.getByRole('menuitem', { name: 'Open Axon Ivy VS Code extension' }).click(menuClickOptions);
+    await expect(wsPage.page.getByRole('tab', { name: /Axon Ivy PRO Designer 14/ })).toBeVisible();
+
+    await warningRow.click();
+    await warningRow.locator('.markers-panel-action-quickfix').click();
+    await expect(wsPage.page.getByRole('menuitem', { name: 'Open Engine settings' })).toBeVisible();
+    const setVersionQuickFix = wsPage.page.getByRole('menuitem', { name: /^Set ivy-project-parent version to / });
+    await expect(setVersionQuickFix).toBeVisible();
+    const targetVersion = (await setVersionQuickFix.innerText()).match(
+      /Set ivy-project-parent version to (\d+\.\d+\.\d+(?:-SNAPSHOT|-m\d+)?)/
+    )?.[1];
+    expect(targetVersion).toBeDefined();
+    expect(targetVersion).not.toBe(newerVersion);
+
+    await setVersionQuickFix.click(menuClickOptions);
+    await expect(wsPage.page.locator('.editor-container .view-lines')).toContainText(targetVersion!);
   } finally {
     await fs.promises.writeFile(pomPath, pom);
   }

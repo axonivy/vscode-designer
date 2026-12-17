@@ -1,6 +1,8 @@
 import { isTag, isText, type Element, type ParentNode } from 'domhandler';
 import { DomUtils, parseDocument } from 'htmlparser2';
 import {
+  CodeAction,
+  CodeActionKind,
   Diagnostic,
   DiagnosticSeverity,
   FileSystemError,
@@ -9,8 +11,13 @@ import {
   Range,
   Uri,
   workspace,
+  WorkspaceEdit,
+  type CodeActionContext,
+  type CodeActionProvider,
   type ExtensionContext,
-  type LogOutputChannel
+  type LogOutputChannel,
+  type Selection,
+  type TextDocument as VSCodeTextDocument
 } from 'vscode';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
@@ -19,11 +26,14 @@ import { IvyEngineManager } from './engine-manager';
 
 const POM_DIAGNOSTIC_SOURCE = 'Axon Ivy POM';
 const POM_FILE = 'pom.xml';
+const POM_GLOB = `**/${POM_FILE}`;
+const ENGINE_SETTINGS_QUERY = ['@id:axonivy.engine.runByExtension', '@id:axonivy.engine.version', '@id:axonivy.engine.url'].join(' ');
 
-export class PomValidation {
+export class PomValidation implements CodeActionProvider {
   private readonly diagnostics = languages.createDiagnosticCollection(POM_DIAGNOSTIC_SOURCE);
   private pending = Promise.resolve();
   private runningEngineInfo?: EngineVersion;
+  private readonly extensionId: string;
 
   static register(context: ExtensionContext, outputChannel: LogOutputChannel) {
     new PomValidation(context, outputChannel);
@@ -33,18 +43,68 @@ export class PomValidation {
     context: ExtensionContext,
     private readonly outputChannel: LogOutputChannel
   ) {
-    const watcher = workspace.createFileSystemWatcher(`**/${POM_FILE}`);
+    this.extensionId = context.extension.id;
+    const watcher = workspace.createFileSystemWatcher(POM_GLOB);
     const onPomChange = (uri: Uri) => this.enqueue(uri);
+    const codeActionProvider = languages.registerCodeActionsProvider({ pattern: POM_GLOB }, this, {
+      providedCodeActionKinds: [CodeActionKind.QuickFix]
+    });
     context.subscriptions.push(
       this.diagnostics,
       watcher,
       watcher.onDidCreate(onPomChange),
       watcher.onDidChange(onPomChange),
       watcher.onDidDelete(onPomChange),
+      codeActionProvider,
       // The project manager also refreshes this list when workspace folders change.
       IvyProjectManager.instance.onDidChangeProjects(() => this.enqueue())
     );
     this.enqueue();
+  }
+
+  async provideCodeActions(document: VSCodeTextDocument, _range: Range | Selection, context: CodeActionContext) {
+    const diagnostic = context.diagnostics.find(item => item.source === POM_DIAGNOSTIC_SOURCE);
+    if (!diagnostic) {
+      return [];
+    }
+    const parent = readIvyParent(document.getText());
+    if (!parent) {
+      return [];
+    }
+
+    const openExtensionTitle = l10n.t('Open Axon Ivy VS Code extension');
+    const openExtension = new CodeAction(openExtensionTitle, CodeActionKind.QuickFix);
+    openExtension.diagnostics = [diagnostic];
+    openExtension.command = {
+      command: 'extension.open',
+      title: openExtensionTitle,
+      arguments: [this.extensionId]
+    };
+
+    const openSettingsTitle = l10n.t('Open Engine settings');
+    const openSettings = new CodeAction(openSettingsTitle, CodeActionKind.QuickFix);
+    openSettings.diagnostics = [diagnostic];
+    openSettings.command = {
+      command: 'workbench.action.openSettings',
+      title: openSettingsTitle,
+      arguments: [ENGINE_SETTINGS_QUERY]
+    };
+
+    const quickFixes = [openExtension, openSettings];
+    const targetVersion = parentVersionForEngine(await this.getRunningEngineInfo());
+    if (!targetVersion) {
+      return quickFixes;
+    }
+
+    const setVersionTitle = l10n.t('Set ivy-project-parent version to {0}', targetVersion);
+    const setVersion = new CodeAction(setVersionTitle, CodeActionKind.QuickFix);
+    setVersion.diagnostics = [diagnostic];
+    setVersion.isPreferred = true;
+    const edit = new WorkspaceEdit();
+    edit.replace(document.uri, new Range(document.positionAt(parent.startOffset), document.positionAt(parent.endOffset)), targetVersion);
+    setVersion.edit = edit;
+    quickFixes.push(setVersion);
+    return quickFixes;
   }
 
   private async getRunningEngineInfo() {
@@ -146,6 +206,17 @@ const parseVersion = (version: string) => {
   return [Number(major), Number(minor), Number(patch), ...buildParts];
 };
 
+export const parentVersionForEngine = (engine?: EngineVersion) => {
+  const version = engine?.version?.match(/^(\d+\.\d+\.\d+)\.\d+$/)?.[1];
+  if (!version) {
+    return;
+  }
+  if (engine.buildType === 'dev') {
+    return `${version}-SNAPSHOT`;
+  }
+  return version;
+};
+
 const isParentVersionNewer = (parentVersion: string, engineParts: number[]) => {
   const parent = parseVersion(parentVersion);
   if (!parent) {
@@ -163,14 +234,15 @@ const isParentVersionNewer = (parentVersion: string, engineParts: number[]) => {
 
 export const parentVersionMessage = (parentVersion: string, engine?: EngineVersion): string | undefined => {
   const runningVersion = engine?.version;
-  const version = runningVersion?.match(/^(\d+\.\d+\.\d+)\.\d+$/)?.[1];
-  if (!runningVersion || !version) {
+  const expectedParentVersion = parentVersionForEngine(engine);
+  const version = expectedParentVersion?.match(/^(\d+\.\d+\.\d+)/)?.[1];
+  if (!runningVersion || !expectedParentVersion || !version) {
     throw new Error(`Could not determine the running Ivy Engine version: ${runningVersion ?? 'no version returned'}.`);
   }
 
   const engineParts = version.split('.').map(Number);
   if (engine?.buildType === 'dev') {
-    const expectedSnapshot = `${version}-SNAPSHOT`;
+    const expectedSnapshot = expectedParentVersion;
     if (parentVersion === expectedSnapshot) {
       return undefined;
     }
