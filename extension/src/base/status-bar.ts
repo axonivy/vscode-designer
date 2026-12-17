@@ -15,6 +15,7 @@ import { IvyEngineManager } from '../engine/engine-manager';
 import { showEngineLog } from '../engine/engine-output-channel';
 import { onWebIdeWebSocketStateChange, type WebSocketReadyState } from '../engine/web-ide-ws/web-ide-websocket-provider';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
+import { extensionVersionDisplayString } from '../version/extension-version';
 import { showRuntimeLog } from '../views/runtimelog-view';
 import { executeCommand, type KnownCommand } from './commands';
 import { animationSettings, config, onAnimationSettingsChange } from './configurations';
@@ -160,7 +161,7 @@ export class StatusBar {
   private listenersSubscribed = false;
   private readyState: WebSocketReadyState = WebSocket.CLOSED;
 
-  private constructor(private readonly context: ExtensionContext) {
+  private constructor(context: ExtensionContext) {
     this.statusBarItem = window.createStatusBarItem('ivyStatusBarItem', StatusBarAlignment.Left, DEFAULT_PRIORITY);
     this.subscribeToReadyStatus();
     context.subscriptions.push(this.statusBarItem);
@@ -335,9 +336,7 @@ export class StatusBar {
     markdown.appendMarkdown(`\n\n${l10n.t('Engine URL - {0}', this.buildEngineUrlString())}`);
     markdown.appendMarkdown(`\n\n${l10n.t('Engine Dir - {0}', await this.buildEngineDirString())}`);
     markdown.appendMarkdown(`\n\n${l10n.t('Engine Version - {0}', String(await this.buildEngineVersionString()))}`);
-    markdown.appendMarkdown(
-      `\n\n${l10n.t('Extension Version - {0} ({1})', this.context.extension.packageJSON.version, this.buildExtensionKindString())}`
-    );
+    markdown.appendMarkdown(`\n\n${l10n.t('Extension Version - {0}', extensionVersionDisplayString())}`);
     return markdown;
   }
 
@@ -399,19 +398,6 @@ export class StatusBar {
     const engineDir = IvyEngineManager.instance.engineDir;
     const engineDirLink = engineDir ? `[${engineDir}](${Uri.file(engineDir).toString()})` : l10n.t('Cannot resolve engine directory');
     return engineDirLink;
-  }
-
-  private buildExtensionKindString() {
-    const packageJSON = this.context.extension.packageJSON;
-    const majorVersion = Number(packageJSON.version.slice(0, 2));
-    const releaseTrain = majorVersion % 2 === 0 ? l10n.t('LTS') : l10n.t('LE');
-    if (packageJSON.finalRelease) {
-      return releaseTrain;
-    }
-    if (packageJSON.milestone) {
-      return l10n.t('{0} - Milestone {1}', releaseTrain, packageJSON.milestone);
-    }
-    return l10n.t('{0} - Pre-Release', releaseTrain);
   }
 
   private overrideStatusBar(opt: OverrideStatusBar) {

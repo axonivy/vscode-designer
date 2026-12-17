@@ -1,6 +1,23 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { ExtensionContext } from 'vscode';
-import { extensionVersion, parseMilestone, resolveExtensionVersion, toVersion } from './extension-version';
+import { extensionVersion, extensionVersionDisplayString, parseMilestone, resolveExtensionVersion, toVersion } from './extension-version';
+
+vi.mock('vscode', () => ({
+  l10n: {
+    t: (message: string, ...args: string[]) => message.replace(/\{(\d+)\}/g, (placeholder, index) => args[Number(index)] ?? placeholder)
+  }
+}));
+
+test.each([
+  [{ version: '140.4.2026121710' }, '14.0.4 (140.4.2026121710 - LTS - Pre-Release)'],
+  [{ version: '140.4.2026121710', finalRelease: true }, '14.0.4 (140.4.2026121710 - LTS)'],
+  [{ version: '132.3.2026121710' }, '13.2.3 (132.3.2026121710 - LE - Pre-Release)'],
+  [{ version: '132.3.2026121710', milestone: '2' }, '13.2.3 (132.3.2026121710 - LE - Milestone 2)'],
+  [{ version: '132.3.2026121710', finalRelease: true }, '13.2.3 (132.3.2026121710 - LE)']
+])('formats the version display string for %j', (packageJSON, expected) => {
+  resolveExtensionVersion({ extension: { packageJSON } } as ExtensionContext);
+  expect(extensionVersionDisplayString()).toBe(expected);
+});
 
 test('parses version', () => {
   expect(toVersion('132.3.2026')).toEqual({ major: 13, minor: 2, patch: 3 });
@@ -47,9 +64,33 @@ test.each([
 
 test('resolveExtensionVersion', () => {
   resolveExtensionVersion({ extension: { packageJSON: { version: '140.3.2026' } } } as ExtensionContext);
-  expect(extensionVersion).toEqual({ major: 14, minor: 0, patch: 3, isFinalRelease: false, isMilestone: false, milestone: 0 });
+  expect(extensionVersion).toEqual({
+    raw: '140.3.2026',
+    major: 14,
+    minor: 0,
+    patch: 3,
+    isFinalRelease: false,
+    isMilestone: false,
+    milestone: 0
+  });
   resolveExtensionVersion({ extension: { packageJSON: { version: '140.3.2026', finalRelease: true } } } as ExtensionContext);
-  expect(extensionVersion).toEqual({ major: 14, minor: 0, patch: 3, isFinalRelease: true, isMilestone: false, milestone: 0 });
+  expect(extensionVersion).toEqual({
+    raw: '140.3.2026',
+    major: 14,
+    minor: 0,
+    patch: 3,
+    isFinalRelease: true,
+    isMilestone: false,
+    milestone: 0
+  });
   resolveExtensionVersion({ extension: { packageJSON: { version: '140.3.2026', milestone: '42' } } } as ExtensionContext);
-  expect(extensionVersion).toEqual({ major: 14, minor: 0, patch: 3, isFinalRelease: false, isMilestone: true, milestone: 42 });
+  expect(extensionVersion).toEqual({
+    raw: '140.3.2026',
+    major: 14,
+    minor: 0,
+    patch: 3,
+    isFinalRelease: false,
+    isMilestone: true,
+    milestone: 42
+  });
 });
