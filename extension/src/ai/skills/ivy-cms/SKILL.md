@@ -1,6 +1,6 @@
 ---
 name: ivy-cms
-description: 'Create, reuse, and update Axon Ivy CMS content, including UI labels, translations, email templates, and files. Use when adding or changing user-visible text in XHTML dialogs or managing multilingual CMS resources.'
+description: 'Create, reuse, and update Axon Ivy CMS content, including UI labels, translations, email templates, files, and process task names/descriptions using ivy.cms.co() in ScriptMacro or ScriptMacroText fields. Use when adding or changing user-visible text or managing multilingual CMS resources.'
 user-invocable: true
 ---
 
