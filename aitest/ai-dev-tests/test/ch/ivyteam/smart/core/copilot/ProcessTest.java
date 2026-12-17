@@ -12,6 +12,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -231,7 +232,9 @@ public class ProcessTest {
 
     var process = rt.ivyWorkspace().path().resolve("purchase/process/BPMN_iGrafx_1_BPRplus.p.json");
     assertThat(process).isRegularFile();
-    var flow = children(readJson(process), "elements");
+    var importedProcess = readJson(process);
+    assertUniqueProcessIds(importedProcess);
+    var flow = children(importedProcess, "elements");
     assertThat(flow).anyMatch(step -> step.path("name").asString("").equals("A1"));
   }
 
@@ -242,7 +245,22 @@ public class ProcessTest {
     var processDir = rt.ivyWorkspace().path().resolve("purchase/process");
     var process = findFile(processDir, name + ".p.json");
     assertThat(process).isRegularFile();
-    return readJson(process);
+    var processJson = readJson(process);
+    assertUniqueProcessIds(processJson);
+    return processJson;
+  }
+
+  private static void assertUniqueProcessIds(JsonNode process) {
+    var ids = nodes(process).flatMap(node -> Stream.concat(Stream.of(node), node.path("connect").valueStream()))
+        .map(node -> node.path("id").asString(""))
+        .filter(id -> !id.isEmpty())
+        .toList();
+    assertThat(ids).as("process element and connector IDs are unique").doesNotHaveDuplicates();
+  }
+
+  private static Stream<JsonNode> nodes(JsonNode parent) {
+    return Stream.of("elements", "boundaries").flatMap(field -> parent.path(field).valueStream())
+        .flatMap(node -> Stream.concat(Stream.of(node), nodes(node)));
   }
 
   private static List<JsonNode> children(JsonNode node, String field) {
