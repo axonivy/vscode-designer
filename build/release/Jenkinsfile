@@ -87,7 +87,8 @@ pipeline {
       }
       steps {
         script {
-          def targetBranch = "${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
+          def nextVersion = nextSnapshotVersion(env.RELEASE_VERSION)
+          def targetBranch = "next-dev-cycle-${nextVersion}-${env.BUILD_NUMBER}"
           def releaseTag = "v${env.RELEASE_VERSION}"
 
           sh "git config --global user.name 'ivy-team'"
@@ -101,12 +102,12 @@ pipeline {
             sshagent(credentials: ['github-axonivy']) {
               sh "git push origin 'refs/tags/${releaseTag}'"
 
-              def nextVersion = prepareNextDevelopmentCycle(env.RELEASE_VERSION)
+              prepareNextDevelopmentCycle(nextVersion)
               sh 'git add .'
               sh "git commit -m 'prepare next dev-cycle ${nextVersion}'"
               sh "git push -u origin ${targetBranch}"
 
-              def title = "Prepare for next development cycle (${env.BRANCH_NAME})"
+              def title = "Prepare for next development cycle ${nextVersion}"
               def build = load 'build/build.groovy'
               def message = ":warning: merge this PR only if you verified the Designer is available on [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=axonivy.${build.getExtensionName()})."
               withCredentials([file(credentialsId: 'github-ivyteam-token-repo-manager', variable: 'tokenFile')]) {
@@ -151,11 +152,9 @@ def assertReleaseVersionMatchesExtensionVersion(def version, def expectedVersion
   }
 }
 
-def prepareNextDevelopmentCycle(def releaseVersion) {
-  def nextVersion = nextSnapshotVersion(releaseVersion)
+def prepareNextDevelopmentCycle(def nextVersion) {
   sh ".ivy/raise-version.sh ${nextVersion}"
   sh 'node scripts/update-package-json.mts'
-  return nextVersion
 }
 
 def nextSnapshotVersion(def version) {
