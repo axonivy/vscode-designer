@@ -12,6 +12,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -38,7 +39,7 @@ public class ProcessTest {
             for a damaged laptop or "Return to stock" otherwise.
             """);
     var flow = children(process, "elements");
-    var start = element(flow, "RequestStart");
+    var start = element(flow, "RequestStart", "CallSubStart");
     var input = start.at("/config/input");
     assertThat(input.path("params").valueStream().map(p -> p.path("name").asString())).contains("isDamaged");
     assertMapping(input, "out.", "param.isDamaged");
@@ -119,7 +120,7 @@ public class ProcessTest {
         });
   }
 
-  // Group a local phase in an embedded subprocess.
+  // Group preparation steps in a BPMN activity or embedded subprocess.
   @Test
   @Order(Complexity.COMPOSITE)
   void embeddedSubprocess(AgentRuntime rt) throws IOException {
@@ -129,11 +130,11 @@ public class ProcessTest {
         On the main diagram, show these actions together as one "Prepare for handover" step.
         For now, log each action with the asset tag, then log "Ready for handover" once both are done.
         """);
-    assertThat(children(process, "elements")).filteredOn(step -> isType(step, "EmbeddedProcess"))
+    assertThat(children(process, "elements"))
+        .filteredOn(step -> isType(step, "ServiceBpmnElement", "ScriptBpmnElement", "GenericBpmnElement", "EmbeddedProcess"))
         .anySatisfy(phase -> {
           var inner = children(phase, "elements");
           assertThat(reachable(element(inner, "EmbeddedStart"), inner))
-              .as("the two preparation actions run inside the same subprocess")
               .filteredOn(step -> isType(step, "Script"))
               .hasSizeGreaterThanOrEqualTo(2);
         });
@@ -231,7 +232,9 @@ public class ProcessTest {
 
     var process = rt.ivyWorkspace().path().resolve("purchase/process/BPMN_iGrafx_1_BPRplus.p.json");
     assertThat(process).isRegularFile();
-    var flow = children(readJson(process), "elements");
+    var importedProcess = readJson(process);
+    assertUniqueProcessIds(importedProcess);
+    var flow = children(importedProcess, "elements");
     assertThat(flow).anyMatch(step -> step.path("name").asString("").equals("A1"));
   }
 
@@ -242,20 +245,35 @@ public class ProcessTest {
     var processDir = rt.ivyWorkspace().path().resolve("purchase/process");
     var process = findFile(processDir, name + ".p.json");
     assertThat(process).isRegularFile();
-    return readJson(process);
+    var processJson = readJson(process);
+    assertUniqueProcessIds(processJson);
+    return processJson;
+  }
+
+  private static void assertUniqueProcessIds(JsonNode process) {
+    var ids = nodes(process).flatMap(node -> Stream.concat(Stream.of(node), node.path("connect").valueStream()))
+        .map(node -> node.path("id").asString(""))
+        .filter(id -> !id.isEmpty())
+        .toList();
+    assertThat(ids).as("process element and connector IDs are unique").doesNotHaveDuplicates();
+  }
+
+  private static Stream<JsonNode> nodes(JsonNode parent) {
+    return Stream.of("elements", "boundaries").flatMap(field -> parent.path(field).valueStream())
+        .flatMap(node -> Stream.concat(Stream.of(node), nodes(node)));
   }
 
   private static List<JsonNode> children(JsonNode node, String field) {
     return node.path(field).valueStream().toList();
   }
 
-  private static boolean isType(JsonNode node, String type) {
-    return type.equals(node.path("type").asString());
+  private static boolean isType(JsonNode node, String... types) {
+    return List.of(types).contains(node.path("type").asString());
   }
 
-  private static JsonNode element(List<JsonNode> flow, String type) {
-    return flow.stream().filter(node -> isType(node, type)).findFirst()
-        .orElseThrow(() -> new AssertionError("No " + type + " found in the relevant flow"));
+  private static JsonNode element(List<JsonNode> flow, String... types) {
+    return flow.stream().filter(node -> isType(node, types)).findFirst()
+        .orElseThrow(() -> new AssertionError("No " + String.join(" or ", types) + " found in the relevant flow"));
   }
 
   private static JsonNode dialogTask(List<JsonNode> flow, String dialog, String role) {

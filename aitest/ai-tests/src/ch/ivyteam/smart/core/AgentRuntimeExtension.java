@@ -11,13 +11,13 @@ public class AgentRuntimeExtension implements BeforeAllCallback, BeforeEachCallb
   private AgentRuntime runtime;
 
   @Override
-  public void beforeAll(ExtensionContext context) {
+  public void beforeAll(ExtensionContext context) throws Exception {
     runtime = new AgentRuntime();
     runtime.start(context.getRequiredTestClass().getSimpleName());
   }
 
   @Override
-  public void beforeEach(ExtensionContext context) {
+  public void beforeEach(ExtensionContext context) throws Exception {
     runtime.prepareTest(context.getRequiredTestMethod().getName());
   }
 

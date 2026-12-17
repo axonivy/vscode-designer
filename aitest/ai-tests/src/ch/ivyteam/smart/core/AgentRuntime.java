@@ -1,9 +1,11 @@
 package ch.ivyteam.smart.core;
 
 import java.io.IOException;
+import java.io.RandomAccessFile;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,7 +56,7 @@ public class AgentRuntime {
 
   private String currentTest;
 
-  public void start(String testUnit) {
+  public void start(String testUnit) throws IOException, InterruptedException {
     this.testUnit = testUnit;
     System.out.println("Container reuse: " + reuseContainers);
     ensureNetworkExists();
@@ -95,6 +97,10 @@ public class AgentRuntime {
     reporter.register(markdown);
     reporter.register(new SysoutReporter());
     reporter.resetReport(testUnit);
+
+    try (var log = openLog("Axon Ivy Extension.log")) {
+      waitForLogEntry(log, "Success - Deploying project", Duration.ofMinutes(1));
+    }
   }
 
   private void startContainer(GenericContainer<?> container) {
@@ -126,9 +132,16 @@ public class AgentRuntime {
     return copilot;
   }
 
-  void prepareTest(String testName) {
+  void prepareTest(String testName) throws IOException, InterruptedException {
     currentTest = testName;
-    workspaceSetup.applyFixture(testUnit, testName);
+    if (!workspaceSetup.hasFixture(testUnit, testName)) {
+      return;
+    }
+    try (var log = openLog("Axon Ivy Validation.log")) {
+      log.seek(log.length());
+      workspaceSetup.applyFixture(testUnit, testName);
+      waitForLogEntry(log, "Axon Ivy Workspace validation finished", Duration.ofSeconds(10));
+    }
   }
 
   public AspireSpans prompt(String prompt) {
@@ -175,6 +188,28 @@ public class AgentRuntime {
     var firstEngine = engineDirs[0].toPath();
     ivyEngine = new IvyEngine(firstEngine);
     return ivyEngine;
+  }
+
+  private static void waitForLogEntry(RandomAccessFile log, String entry, Duration timeout) throws IOException, InterruptedException {
+    long deadline = System.nanoTime() + timeout.toNanos();
+    while (System.nanoTime() < deadline) {
+      var line = log.readLine();
+      if (line == null) {
+        Thread.sleep(500);
+      } else if (line.contains(entry)) {
+        return;
+      }
+    }
+    System.out.println("Continuing after " + timeout.toSeconds() + " seconds without log entry: " + entry);
+  }
+
+  private RandomAccessFile openLog(String name) throws IOException {
+    try (var logs = Files.walk(userData.resolve("logs"))) {
+      var latest = logs.filter(path -> path.endsWith(name))
+          .max(Path::compareTo)
+          .orElseThrow(() -> new IllegalStateException(name + " not found"));
+      return new RandomAccessFile(latest.toFile(), "r");
+    }
   }
 
   private static String readDesignerExtensionId(Path extensionManifest) {

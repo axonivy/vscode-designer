@@ -35,6 +35,10 @@ public class IvyWorkspaceSetup {
     }
   }
 
+  public boolean hasFixture(String testClassName, String testMethodName) {
+    return Files.isDirectory(fixtures.resolve(testClassName).resolve(testMethodName));
+  }
+
   public void applyFixture(String testClassName, String testMethodName) {
     var overlay = fixtures.resolve(testClassName).resolve(testMethodName);
     if (!Files.isDirectory(overlay)) {

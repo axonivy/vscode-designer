@@ -1,6 +1,6 @@
 ---
 name: ivy-market
-description: 'MUST use to search for or install Axon Ivy Market products, including connectors, utilities, solutions, and demos'
+description: 'MUST use to search for or install Axon Ivy Market products, including connectors, utilities, solutions, and demos. Also use when users ask whether an existing integration or connector is available for an external system.'
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 ## Search
 
-Use a `web` tool to fetch the complete product listing; do not cap or truncate it:
+Use a `web` tool (not a `curl` command) to fetch the complete product listing; do not cap or truncate it:
 `GET https://market.axonivy.com/stable/api/product?llm&designerVersion=${ivyVersion}`
 Use the exact product `id` from the listing; never guess.
 

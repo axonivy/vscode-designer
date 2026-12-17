@@ -34,8 +34,8 @@ public class MarketTest {
     assertThat(fetchCalls.get(0).result()).contains("adobe-acrobat");
 
     assertThat(spans.outputMessage())
-        .containsIgnoringCase("Yes")
-        .containsIgnoringCase("Jira");
+        .containsIgnoringCase("Jira")
+        .containsIgnoringCase("Connector");
   }
 
   @Test
