@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { parentVersionMessage, readIvyParent } from './pom-validation';
+import { parentVersionForEngine, parentVersionMessage, readIvyParent } from './pom-validation';
 
 vi.mock('vscode', () => ({
   l10n: {
@@ -27,6 +27,13 @@ test.each([
 
 const milestone = { version: '14.0.3.12345', buildType: 'milestone' };
 
+test('creates the matching parent version for each Engine build type', () => {
+  expect(parentVersionForEngine({ version: '14.0.3.12345', buildType: 'official' })).toBe('14.0.3');
+  expect(parentVersionForEngine({ version: '14.0.3.12345', buildType: 'dev' })).toBe('14.0.3-SNAPSHOT');
+  expect(parentVersionForEngine(milestone)).toBe('14.0.3');
+  expect(parentVersionForEngine({ version: '14.0.3.12345', buildType: 'milestone' })).toBe('14.0.3');
+});
+
 test.each([
   ['14.0.2', false],
   ['14.0.3-m1', false],
@@ -44,6 +51,17 @@ test.each([
   } else {
     expect(message).toBeUndefined();
   }
+});
+
+test('compares only the milestone stage when the milestone number is unavailable', () => {
+  const engineWithoutMilestone = { version: '14.0.3.12345', buildType: 'milestone' };
+  expect(parentVersionMessage('14.0.3-m3', engineWithoutMilestone)).toBeUndefined();
+  expect(parentVersionMessage('14.0.3-SNAPSHOT', engineWithoutMilestone)).toContain(
+    'newer than the running Ivy Engine (14.0.3)'
+  );
+  expect(parentVersionMessage('14.0.4-m3', engineWithoutMilestone)).toContain(
+    'newer than the running Ivy Engine (14.0.3)'
+  );
 });
 
 test('compares only the numeric version when the Engine does not report its build type', () => {

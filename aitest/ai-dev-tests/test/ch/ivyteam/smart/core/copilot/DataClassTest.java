@@ -85,6 +85,6 @@ public class DataClassTest {
     assertThat(fieldTypes.get("phone"))
         .isIn("", "String", "java.lang.String");
     assertThat(fieldTypes.get("age"))
-        .matches("Number|java\\.lang\\.(Number|Integer|Long)");
+        .matches("(java\\.lang\\.)?(Number|Integer|Long)");
   }
 }

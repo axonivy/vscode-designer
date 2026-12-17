@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import type { ExtensionVersion } from '../version/extension-version';
 import { defaultEngineVersion } from './engine-version-utils';
 
 describe('defaultEngineVersion', () => {
@@ -11,7 +12,7 @@ describe('defaultEngineVersion', () => {
         isFinalRelease: false,
         isMilestone: false,
         milestone: 0
-      })
+      } as ExtensionVersion)
     ).toEqual('nightly-14');
     expect(
       defaultEngineVersion({
@@ -21,7 +22,7 @@ describe('defaultEngineVersion', () => {
         isFinalRelease: false,
         isMilestone: false,
         milestone: 0
-      })
+      } as ExtensionVersion)
     ).toEqual('nightly-15');
   });
 
@@ -35,7 +36,7 @@ describe('defaultEngineVersion', () => {
           isFinalRelease: false,
           isMilestone: true,
           milestone: 1
-        })
+        } as ExtensionVersion)
       ).toEqual('15.1.0-m1');
       expect(
         defaultEngineVersion({
@@ -45,7 +46,7 @@ describe('defaultEngineVersion', () => {
           isFinalRelease: false,
           isMilestone: true,
           milestone: 7
-        })
+        } as ExtensionVersion)
       ).toEqual('17.2.1-m7');
     });
 
@@ -58,7 +59,7 @@ describe('defaultEngineVersion', () => {
           isFinalRelease: true,
           isMilestone: false,
           milestone: 0
-        })
+        } as ExtensionVersion)
       ).toEqual('14.0.3');
       expect(
         defaultEngineVersion({
@@ -68,7 +69,7 @@ describe('defaultEngineVersion', () => {
           isFinalRelease: true,
           isMilestone: false,
           milestone: 0
-        })
+        } as ExtensionVersion)
       ).toEqual('16.0.7');
     });
   });

@@ -1,6 +1,7 @@
-import type { ExtensionContext } from 'vscode';
+import { l10n, type ExtensionContext } from 'vscode';
 
 export type ExtensionVersion = {
+  raw: string;
   major: number;
   minor: number;
   patch: number;
@@ -12,16 +13,27 @@ export let extensionVersion: ExtensionVersion;
 
 export const resolveExtensionVersion = (context: ExtensionContext) => {
   const rawVersion = context.extension.packageJSON.version;
-  if (rawVersion == undefined || typeof rawVersion !== 'string') {
-    throw new Error(`Invalid extension version ${rawVersion}`);
-  }
   const isFinalRelease = context.extension.packageJSON.finalRelease === true;
   const milestonePackageJson = context.extension.packageJSON.milestone;
   extensionVersion = {
+    raw: rawVersion,
     isFinalRelease,
     ...parseMilestone(milestonePackageJson),
     ...toVersion(rawVersion)
   };
+};
+
+export const extensionVersionDisplayString = (): string => {
+  const releaseTrain = extensionVersion.major % 2 === 0 ? l10n.t('LTS') : l10n.t('LE');
+  let kind;
+  if (extensionVersion.isFinalRelease) {
+    kind = releaseTrain;
+  } else if (extensionVersion.isMilestone) {
+    kind = l10n.t('{0} - Milestone {1}', releaseTrain, extensionVersion.milestone);
+  } else {
+    kind = l10n.t('{0} - Pre-Release', releaseTrain);
+  }
+  return `${extensionVersion.major}.${extensionVersion.minor}.${extensionVersion.patch} (${extensionVersion.raw} - ${kind})`;
 };
 
 export const toVersion = (rawVersion: string) => {

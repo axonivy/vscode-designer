@@ -1,6 +1,7 @@
 import path from 'path';
 import { expect, test, vi } from 'vitest';
-import { MIN_PATCH_VERSION, EngineVersionValidator } from './engine-version-validator';
+import type { ExtensionVersion } from '../version/extension-version';
+import { EngineVersionValidator, MIN_PATCH_VERSION } from './engine-version-validator';
 
 vi.mock('vscode', () => ({
   l10n: {
@@ -9,7 +10,7 @@ vi.mock('vscode', () => ({
   }
 }));
 
-const extensionVersion = { major: 13, minor: 2, patch: 999, rawVersion: '13.2.999', isFinalRelease: false, isMilestone: true, milestone: 999 };
+const extensionVersion = { major: 13, minor: 2, patch: 999, isFinalRelease: false, isMilestone: true, milestone: 999 } as ExtensionVersion;
 const validator = new EngineVersionValidator(extensionVersion);
 
 const testDir = (engineDir: string) => path.join(__dirname, 'engine-version-validator-test', engineDir);

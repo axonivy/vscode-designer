@@ -3,7 +3,7 @@ import { ViewColumn, commands, window } from 'vscode';
 import { Messenger } from 'vscode-messenger';
 import type { NotificationType, RequestType } from 'vscode-messenger-common';
 import { openMarketUrl } from '../../market/market-webview';
-import { extensionVersion } from '../../version/extension-version';
+import { extensionVersionDisplayString } from '../../version/extension-version';
 import { createWebViewContent } from '../webview-helper';
 import { getSystemInfo, type SystemInfo } from './system-info';
 
@@ -42,7 +42,7 @@ export const showWelcomePage = async (context: ExtensionContext) => {
   panel.webview.html = createWebViewContent(context, panel.webview, 'welcome-page');
   currentPanel = panel;
 
-  const version = `${extensionVersion.major}.${extensionVersion.minor}.${extensionVersion.patch}`;
+  const version = extensionVersionDisplayString();
   messenger.sendNotification(versionType, { type: 'webview', webviewType: 'ivy.welcomePage' }, version);
   messenger.sendNotification(showWelcomePageType, { type: 'webview', webviewType: 'ivy.welcomePage' }, showWelcomePageState(context));
   messenger.onRequest(getSystemInfoType, getSystemInfo);
