@@ -8,7 +8,7 @@ import { executeCommand, registerCommand } from './base/commands';
 import { config } from './base/configurations';
 import { showExtensionLog } from './base/extension-output-channel';
 import { ensureJavaExtensionInstalled } from './base/java-extension-api';
-import { validateAndSyncJavaVersion } from './base/java-version-validation';
+import { validateAndSyncJavaVersion as validateJavaVersion } from './base/java-version-validation';
 import { logWarningMessage } from './base/logging-util';
 import { validateMavenExecutable } from './base/maven-version-validation';
 import { newMarkdownString, StatusBar, type QuickPickOptionId } from './base/status-bar';
@@ -41,7 +41,7 @@ export async function activate(context: ExtensionContext): Promise<MessengerDiag
   try {
     registerCommand('ivy.addDevContainer', context, () => addDevContainer(context.extensionUri));
     registerCommand('ivy.openSettings', context, () => executeCommand('workbench.action.openSettings', `@ext:${context.extension.id}`));
-    await validateAndSyncJavaVersion();
+    await validateJavaVersion();
     await validateMavenExecutable();
     checkSettings();
     ensureJavaExtensionInstalled();

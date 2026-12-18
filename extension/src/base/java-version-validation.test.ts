@@ -64,7 +64,7 @@ test('Invalid IVY_JAVA_HOME', async () => {
   const java21Dir = testDir('java21');
   vi.stubEnv('JAVA_HOME', undefined);
   vi.stubEnv('IVY_JAVA_HOME', java21Dir);
-  await expect(validateAndSyncJavaVersion()).rejects.toThrow(`No valid Java found under JAVA_HOME=${java21Dir}.
+  await expect(validateAndSyncJavaVersion()).rejects.toThrow(`No valid Java found under IVY_JAVA_HOME=${java21Dir}.
 Set env variable JAVA_HOME to valid Java 25 installation path.`);
 });
 

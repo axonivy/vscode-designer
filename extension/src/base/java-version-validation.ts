@@ -7,10 +7,12 @@ const EXPECTED_JAVA_VERSION = '25';
 
 export const validateAndSyncJavaVersion = async () => {
   const javaHome = process.env.IVY_JAVA_HOME ?? process.env.JAVA_HOME;
+  const envVar = process.env.IVY_JAVA_HOME ? 'IVY_JAVA_HOME' : 'JAVA_HOME';
   const isValidJavaHome = isValidJavaVersion(javaHome);
   if (!isValidJavaHome) {
     const message = l10n.t(
-      'No valid Java found under JAVA_HOME={0}.\nSet env variable JAVA_HOME to valid Java {1} installation path.',
+      'No valid Java found under {0}={1}.\nSet env variable JAVA_HOME to valid Java {2} installation path.',
+      envVar,
       String(javaHome),
       EXPECTED_JAVA_VERSION
     );
