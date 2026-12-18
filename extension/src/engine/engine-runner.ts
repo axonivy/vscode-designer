@@ -35,7 +35,7 @@ export class EngineRunner {
           this._debugPort = debugPort;
           return;
         }
-        if (!this.engineUrl && line.includes('Go to http') && line.includes(' to see')) {
+        if (line.includes('Go to http') && line.includes(' to see')) {
           this._engineUrl = line.split('Go to ')[1]?.split(' to see')[0];
           resolve();
         }
@@ -57,7 +57,7 @@ export class EngineRunner {
       vmArgs.push(userVmArgs);
     }
     if (config.engineRunInDebugMode() && !userVmArgs?.includes('-agentlib:jdwp')) {
-      vmArgs.push('-agentlib:jdwp=transport=dt_socket,server=y,address=*:0,suspend=n');
+      vmArgs.push('-agentlib:jdwp=transport=dt_socket,server=y,address=127.0.0.1:0,suspend=n');
     }
     const javaOpts = vmArgs.join(' ');
     const ivyBaseUrl = await this.resolveIvyBaseUrl();
