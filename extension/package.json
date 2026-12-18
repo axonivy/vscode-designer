@@ -855,9 +855,24 @@
       },
       {
         "path": "./src/ai/skills/ivy-cms/SKILL.md"
+      },
+      {
+        "path": "./src/ai/skills/ivy-api/SKILL.md"
       }
     ],
     "languageModelTools": [
+      {
+        "name": "get_engine_info",
+        "displayName": "%tool.getEngineInfo%",
+        "modelDescription": "Returns the connected Axon Ivy Engine version and installation directory for this Designer workspace. The directory is null for externally managed engines. Use before inspecting local engine JARs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "axonIvyEngineInfo"
+      },
       {
         "name": "new_axon_ivy_project",
         "displayName": "%tool.newProject%",
