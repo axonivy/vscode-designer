@@ -84,7 +84,7 @@ test('Jump into Call Sub', async ({ wsPage }) => {
   await editor.open();
   const callSub = editor.elementByPID('15254DCE818AD7A2-f19');
   await callSub.click();
-  await wsPage.page.keyboard.press('KeyJ');
+  await editor.webViewFrame.press('KeyJ');
   const subEditor = new ProcessEditor(wsPage, 'CallMe.p.json', 1);
   const subStart = subEditor.elementByPID('190E938617AE0413-f0');
   await expect(subStart).toBeVisible();
