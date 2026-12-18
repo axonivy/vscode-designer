@@ -1,5 +1,9 @@
 pipeline {
-  agent any
+  agent {
+    dockerfile {
+      filename 'build/Dockerfile.node'
+    }
+  }
 
   options {
     buildDiscarder(logRotator(numToKeepStr: '60', artifactNumToKeepStr: '2'))
@@ -16,12 +20,6 @@ pipeline {
 
   stages {
     stage('Build') {
-      agent {
-        dockerfile {
-          filename 'build/Dockerfile.node'
-          reuseNode true
-        }
-      }
       steps {
         script {
           catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
@@ -40,12 +38,6 @@ pipeline {
     }
 
     stage('Package') {
-      agent {
-        dockerfile {
-          filename 'build/Dockerfile.node'
-          reuseNode true
-        }
-      }
       steps {
         script {
           def build = load 'build/build.groovy'
@@ -62,12 +54,6 @@ pipeline {
     }
 
     stage('Protocol checks') {
-      agent {
-        dockerfile {
-          filename 'build/Dockerfile.playwright'
-          reuseNode true
-        }
-      }
       stages {
         stage('Protocol:OpenAPI') {
           // TODO: Remove
@@ -144,12 +130,6 @@ pipeline {
     }
 
     stage('Publish pre-release to VS Code Marketplace') {
-      agent {
-        dockerfile {
-          filename 'build/Dockerfile.node'
-          reuseNode true
-        }
-      }
       when {
         expression {
           currentBuild.currentResult == 'SUCCESS' && isReleasingBranch() && (isNightlyBuild() || params.publishPreRelease)
