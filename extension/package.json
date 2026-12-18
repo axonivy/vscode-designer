@@ -859,6 +859,18 @@
     ],
     "languageModelTools": [
       {
+        "name": "get_engine_info",
+        "displayName": "%tool.getEngineInfo%",
+        "modelDescription": "Returns the connected Axon Ivy Engine version and installation directory for this Designer workspace. The directory is null for externally managed engines. Use before inspecting local engine JARs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "axonIvyEngineInfo"
+      },
+      {
         "name": "new_axon_ivy_project",
         "displayName": "%tool.newProject%",
         "modelDescription": "Scaffolds and registers a new Axon Ivy project. MUST be called for every request to create, add, scaffold, initialize, or generate an Axon Ivy project. Do NOT attempt to create the project by writing files, copying an existing project, or running shell/maven commands — only this tool produces a valid, registered project.",
