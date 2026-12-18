@@ -1,11 +1,12 @@
 import path from 'path';
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { validateAndSyncJavaVersion } from './java-version-validation';
+
+const getJavaHomeSetting = vi.hoisted(() => vi.fn<() => string | undefined>());
 
 vi.mock('vscode', () => ({
   l10n: {
-    t: (message: string, ...args: unknown[]) =>
-      args.reduce<string>((result, arg, index) => result.replace(`{${index}}`, String(arg)), message)
+    t: (message: string, ...args: string[]) => message.replace(/\{(\d+)\}/g, (placeholder, index) => args[Number(index)] ?? placeholder)
   },
   window: {
     createOutputChannel: () => ({
@@ -19,8 +20,7 @@ vi.mock('vscode', () => ({
   },
   workspace: {
     getConfiguration: () => ({
-      get: vi.fn(),
-      update: vi.fn()
+      get: (key: string) => (key === 'java.jdt.ls.java.home' ? getJavaHomeSetting() : undefined)
     })
   },
   ConfigurationTarget: {
@@ -33,11 +33,16 @@ vi.mock('vscode', () => ({
 
 const testDir = (javaHome: string) => path.join(__dirname, 'java-version-validation-test', javaHome);
 
+afterEach(() => {
+  getJavaHomeSetting.mockReset();
+  vi.unstubAllEnvs();
+});
+
 test('Undefined JAVA_HOME and IVY_JAVA_HOME', async () => {
   vi.stubEnv('JAVA_HOME', undefined);
   vi.stubEnv('IVY_JAVA_HOME', undefined);
   await expect(validateAndSyncJavaVersion()).rejects.toThrow(
-    `No valid Java found under JAVA_HOME=undefined or java.jdt.ls.java.home=undefined.
+    `No valid Java found under JAVA_HOME=undefined and java.jdt.ls.java.home=undefined.
 Either set env variable JAVA_HOME to valid Java 25 installation path,
 or configure VS Code setting 'java.jdt.ls.java.home'.`
   );
@@ -66,8 +71,8 @@ test('Invalid IVY_JAVA_HOME', async () => {
   vi.stubEnv('JAVA_HOME', undefined);
   vi.stubEnv('IVY_JAVA_HOME', java21Dir);
   await expect(validateAndSyncJavaVersion()).rejects
-    .toThrow(`No valid Java found under JAVA_HOME=${java21Dir} or java.jdt.ls.java.home=undefined.
-Either set env variable JAVA_HOME to valid Java 25 installation path,
+    .toThrow(`No valid Java found under IVY_JAVA_HOME=${java21Dir} and java.jdt.ls.java.home=undefined.
+Either set env variable IVY_JAVA_HOME to valid Java 25 installation path,
 or configure VS Code setting 'java.jdt.ls.java.home'.`);
 });
 
@@ -76,7 +81,28 @@ test('Invalid IVY_JAVA_HOME', async () => {
   vi.stubEnv('JAVA_HOME', java21Dir);
   vi.stubEnv('IVY_JAVA_HOME', undefined);
   await expect(validateAndSyncJavaVersion()).rejects
-    .toThrow(`No valid Java found under JAVA_HOME=${java21Dir} or java.jdt.ls.java.home=undefined.
+    .toThrow(`No valid Java found under JAVA_HOME=${java21Dir} and java.jdt.ls.java.home=undefined.
 Either set env variable JAVA_HOME to valid Java 25 installation path,
 or configure VS Code setting 'java.jdt.ls.java.home'.`);
+});
+
+test('Uses valid java.jdt.ls.java.home when JAVA_HOME is invalid', async () => {
+  const java25Dir = testDir('java25');
+  vi.stubEnv('JAVA_HOME', testDir('java21'));
+  vi.stubEnv('IVY_JAVA_HOME', undefined);
+  getJavaHomeSetting.mockReturnValue(java25Dir);
+
+  await expect(validateAndSyncJavaVersion()).resolves.toBeUndefined();
+  expect(process.env.IVY_JAVA_HOME).toBe(java25Dir);
+});
+
+test('Rejects invalid java.jdt.ls.java.home even when JAVA_HOME is valid', async () => {
+  const java21Dir = testDir('java21');
+  vi.stubEnv('JAVA_HOME', testDir('java25'));
+  vi.stubEnv('IVY_JAVA_HOME', undefined);
+  getJavaHomeSetting.mockReturnValue(java21Dir);
+
+  await expect(validateAndSyncJavaVersion()).rejects.toThrow(
+    `No valid Java configured for VS Code setting 'java.jdt.ls.java.home=${java21Dir}'. Remove the setting or set it to a valid Java 25 installation path.`
+  );
 });
