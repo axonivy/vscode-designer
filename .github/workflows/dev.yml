@@ -26,6 +26,7 @@ jobs:
         run: |
           corepack enable
           pnpm install
+          pnpm run update:axonivy:next
           pnpm run build:production
           pnpm run package
       - name: Archive Dev Package
