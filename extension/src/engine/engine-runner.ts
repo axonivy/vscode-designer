@@ -1,6 +1,7 @@
 import { ChildProcess, execFile } from 'child_process';
 import Os from 'os';
 import path from 'path';
+import { createInterface } from 'readline';
 import { Uri, env } from 'vscode';
 import { config } from '../base/configurations';
 import { stripTrailingSeparator } from '../utils/path-utils';
@@ -9,6 +10,7 @@ import { engineOutputChannel } from './engine-output-channel';
 export class EngineRunner {
   private childProcess?: ChildProcess;
   private _engineUrl?: string;
+  private _debugPort?: string;
 
   constructor(private readonly engineDir: Promise<string | undefined>) {}
 
@@ -19,15 +21,24 @@ export class EngineRunner {
       engineOutputChannel.append(error.message);
       throw error;
     });
+    const stdout = this.childProcess.stdout;
+    if (!stdout) {
+      const message = 'Cannot read Axon Ivy Engine output.';
+      engineOutputChannel.appendLine(message);
+      throw new Error(message);
+    }
     return new Promise<void>(resolve => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      this.childProcess?.stdout?.on('data', (data: any) => {
-        const output = data.toString() as string;
-        if (output && output.includes('Go to http') && output.includes(' to see')) {
-          this._engineUrl = output.split('Go to ')[1]?.split(' to see')[0];
+      createInterface({ input: stdout, crlfDelay: Infinity }).on('line', line => {
+        engineOutputChannel.appendLine(line);
+        const debugPort = /^Listening for transport dt_socket at address: (\d+)$/.exec(line)?.[1];
+        if (debugPort) {
+          this._debugPort = debugPort;
+          return;
+        }
+        if (line.includes('Go to http') && line.includes(' to see')) {
+          this._engineUrl = line.split('Go to ')[1]?.split(' to see')[0];
           resolve();
         }
-        engineOutputChannel.append(output);
       });
     });
   }
@@ -40,9 +51,15 @@ export class EngineRunner {
       throw new Error('Engine directory is undefined');
     }
     const engineLauncherScriptPath = path.join(resolvedEngineDir, 'bin', executable);
-    const defaultVmArgs = '-Ddev.mode=true -Divy.engine.testheadless=true';
+    const vmArgs = ['-Ddev.mode=true', '-Divy.engine.testheadless=true'];
     const userVmArgs = config.engineVmArgs();
-    const javaOpts = userVmArgs ? `${defaultVmArgs} ${userVmArgs}` : defaultVmArgs;
+    if (userVmArgs) {
+      vmArgs.push(userVmArgs);
+    }
+    if (config.engineRunInDebugMode() && !userVmArgs?.includes('-agentlib:jdwp')) {
+      vmArgs.push('-agentlib:jdwp=transport=dt_socket,server=y,address=127.0.0.1:0,suspend=n');
+    }
+    const javaOpts = vmArgs.join(' ');
     const ivyBaseUrl = await this.resolveIvyBaseUrl();
     const env = {
       env: {
@@ -94,7 +111,11 @@ export class EngineRunner {
     console.log('End waiting for Axon Ivy Engine shutdown');
   }
 
-  public get engineUrl(): string {
+  public get engineUrl() {
     return this._engineUrl ?? '';
+  }
+
+  public get debugPort() {
+    return this._debugPort;
   }
 }

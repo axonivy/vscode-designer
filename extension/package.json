@@ -409,6 +409,13 @@
         "enablement": "ivy:hasIvyProjects"
       },
       {
+        "command": "ivy.debug.attachJava",
+        "title": "%command.attachJavaDebugger%",
+        "category": "%category.axonIvy%",
+        "icon": "$(debug-alt-small)",
+        "enablement": "ivy:hasIvyProjects"
+      },
+      {
         "command": "ivyProjects.stopBpmEngine",
         "title": "%command.stopBpmEngine%",
         "category": "%category.axonIvy%",
@@ -578,6 +585,12 @@
             "default": true,
             "markdownDescription": "%setting.engine.runByExtension%",
             "order": 1000
+          },
+          "axonivy.engine.runEngineInDebugMode": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "%setting.engine.runEngineInDebugMode%",
+            "order": 1010
           },
           "axonivy.engine.version": {
             "type": "string",
@@ -797,6 +810,31 @@
               "type": "ivy-process",
               "request": "attach",
               "name": "Attach to Axon Ivy Process Debugger"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ivy-java",
+        "label": "%debugger.javaLabel%",
+        "initialConfigurations": [
+          {
+            "type": "java",
+            "name": "Attach to Axon Ivy Java Debugger",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": "<debug port of the debuggee>"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "%debugger.javaLabel%",
+            "body": {
+              "type": "java",
+              "name": "Attach to Axon Ivy Java Debugger",
+              "request": "attach",
+              "hostName": "localhost",
+              "port": "<debug port of the debuggee>"
             }
           }
         ]
@@ -1271,14 +1309,19 @@
           "group": "1@5"
         },
         {
-          "command": "ivyProjects.stopBpmEngine",
+          "command": "ivy.debug.attachJava",
           "when": "view == ivyProjects && viewItem =~ /ivyProject/",
           "group": "1@6"
         },
         {
-          "command": "ivyProjects.downloadDependencySources",
+          "command": "ivyProjects.stopBpmEngine",
           "when": "view == ivyProjects && viewItem =~ /ivyProject/",
           "group": "1@7"
+        },
+        {
+          "command": "ivyProjects.downloadDependencySources",
+          "when": "view == ivyProjects && viewItem =~ /ivyProject/",
+          "group": "1@8"
         }
       ],
       "view.item": [
@@ -1298,14 +1341,19 @@
           "group": "1@3"
         },
         {
-          "command": "ivyProjects.stopBpmEngine",
+          "command": "ivy.debug.attachJava",
           "when": "view == ivyProjects && viewItem =~ /ivyProject/",
           "group": "1@4"
         },
         {
-          "command": "ivyProjects.downloadDependencySources",
+          "command": "ivyProjects.stopBpmEngine",
           "when": "view == ivyProjects && viewItem =~ /ivyProject/",
           "group": "1@5"
+        },
+        {
+          "command": "ivyProjects.downloadDependencySources",
+          "when": "view == ivyProjects && viewItem =~ /ivyProject/",
+          "group": "1@6"
         }
       ],
       "commandPalette": [
@@ -1454,8 +1502,12 @@
           "group": "1@3"
         },
         {
-          "command": "ivyProjects.convertDialogFormToJsf",
+          "command": "ivy.debug.attachJava",
           "group": "1@4"
+        },
+        {
+          "command": "ivyProjects.convertDialogFormToJsf",
+          "group": "1@5"
         }
       ],
       "explorer.ivy.projectSetup": [

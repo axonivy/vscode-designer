@@ -10,6 +10,7 @@ import { askToReloadWindow } from '../base/reload-window';
 import { StatusBar } from '../base/status-bar';
 import { toWebSocketUrl } from '../base/url-util';
 import { decreaseWorkspaceLock, increaseWorkspaceLock, isWorkspaceLocked } from '../base/workspace-lock';
+import { registerJavaDebugging } from '../debug/java-debug';
 import { registerProcessDebugging } from '../debug/process-debug';
 import { CaseMapEditorProvider } from '../editors/casemap-editor/casemap-editor-provider';
 import { CmsEditorProvider } from '../editors/cms-editor/cms-editor-provider';
@@ -184,6 +185,7 @@ export class IvyEngineManager {
 
     RuntimeLogViewProvider(this.websocketUrl);
     registerProcessDebugging(this.context, this.ivyEngineApi);
+    registerJavaDebugging(this.context, this.engineRunner);
     decreaseWorkspaceLock();
 
     await this.deployProjects();
