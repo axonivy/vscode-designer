@@ -39,7 +39,7 @@ type EngineCommand =
   | 'engine.configureEngineVersion'
   | 'engine.deactivateAnimation'
   | 'engine.activateAnimation';
-type DebugCommand = 'ivy.debug.attachProcess';
+type DebugCommand = 'ivy.debug.attachProcess' | 'ivy.debug.attachJava';
 type ProjectViewCommand =
   | 'ivyProjects.refreshEntry'
   | 'ivyProjects.revealProjectInFileSystem'

@@ -15,6 +15,7 @@ const localMcpConfig = (): McpOptions => ({
 
 export const config = {
   engineRunByExtension: () => configs().get<boolean>('axonivy.engine.runByExtension'),
+  engineRunInDebugMode: () => configs().get<boolean>('axonivy.engine.runEngineInDebugMode'),
   engineVersion: () => configs().get<string>('axonivy.engine.version'),
   engineUrl: () => configs().get<string>('axonivy.engine.url'),
   engineVmArgs: () => configs().get<string>('axonivy.engine.vmArgs'),
@@ -32,6 +33,10 @@ export const config = {
 
   setEngineVersionOnWorkspaceLevel: async (engineVersion?: string) => {
     await configs().update('axonivy.engine.version', engineVersion, false);
+  },
+
+  activateEngineDebugMode: async () => {
+    await configs().update('axonivy.engine.runEngineInDebugMode', true);
   }
 };
 
