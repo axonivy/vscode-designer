@@ -7,7 +7,7 @@ const EXPECTED_JAVA_VERSION = '25';
 
 export const validateAndSyncJavaVersion = async () => {
   const javaHome = process.env.IVY_JAVA_HOME ?? process.env.JAVA_HOME;
-  const envVar = process.env.IVY_JAVA_HOME ? 'IVY_JAVA_HOME' : 'JAVA_HOME';
+  const envVar = process.env.IVY_JAVA_HOME !== undefined ? 'IVY_JAVA_HOME' : 'JAVA_HOME';
   const jdtJavaHome = workspace.getConfiguration().get<string>('java.jdt.ls.java.home');
   const isValidJavaHome = isValidJavaVersion(javaHome);
   const isValidJdtJavaHome = isValidJavaVersion(jdtJavaHome);
