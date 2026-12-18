@@ -1,6 +1,6 @@
 import type { ExtensionContext } from 'vscode';
 import { debug, l10n, window } from 'vscode';
-import { registerCommand } from '../base/commands';
+import { executeCommand, registerCommand } from '../base/commands';
 import { config } from '../base/configurations';
 import { logErrorMessage, logWarningMessage } from '../base/logging-util';
 import { askToReloadWindow } from '../base/reload-window';
@@ -43,7 +43,14 @@ const attachJavaDebugger = async (engineRunner: EngineRunner) => {
 
 const handleMissingDebugPort = async () => {
   if (config.engineRunInDebugMode()) {
-    await logErrorMessage(l10n.t('Could not find the Java debug port in the Engine output.'));
+    const reloadLabel = l10n.t('Reload Window');
+    const selection = await logErrorMessage(
+      l10n.t('No Engine debug port detected. Did you restart the Engine after enabling debug mode?'),
+      reloadLabel
+    );
+    if (selection === reloadLabel) {
+      await executeCommand('workbench.action.reloadWindow');
+    }
     return;
   }
   const actionLabel = l10n.t('Enable Java debugging');
