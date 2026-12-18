@@ -49,7 +49,7 @@ test.each([
     name: 'enabled with extra VM arguments',
     debug: true,
     userVmArgs: '-Xmx1g',
-    expected: `${defaultVmArgs} -Xmx1g -agentlib:jdwp=transport=dt_socket,server=y,address=*:0,suspend=n`
+    expected: `${defaultVmArgs} -Xmx1g -agentlib:jdwp=transport=dt_socket,server=y,address=127.0.0.1:0,suspend=n`
   },
   {
     name: 'enabled with existing JDWP options',
