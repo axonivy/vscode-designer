@@ -482,7 +482,7 @@ test.describe('Open config actions', () => {
 
     await restClientEditor.close();
     await inscriptionView.parent.getByRole('combobox', { name: 'Client' }).click();
-    await processEditor.webViewFrame.getByRole('option', { name: 'personService' }).click();
+    await processEditor.webViewFrame.getByRole('option', { name: 'personService' }).press('Enter');
     await inscriptionView.clickButton('Open Rest config');
     await restClientEditor.expectTabActive();
     await expect(restClientEditor.rows.filter({ hasText: 'personService' })).toHaveAttribute('data-state', 'selected');
@@ -509,7 +509,7 @@ test.describe('Open config actions', () => {
 
     await webServiceClientEditor.close();
     await inscriptionView.parent.getByRole('combobox', { name: 'Client' }).click();
-    await processEditor.webViewFrame.getByRole('option', { name: 'technicalBackend' }).click();
+    await processEditor.webViewFrame.getByRole('option', { name: 'technicalBackend' }).press('Enter');
     await inscriptionView.clickButton('Open WebService config');
     await webServiceClientEditor.expectTabActive();
     await expect(webServiceClientEditor.rows.filter({ hasText: 'technicalBackend' })).toHaveAttribute('data-state', 'selected');
@@ -536,7 +536,7 @@ test.describe('Open config actions', () => {
 
     await databaseEditor.close();
     await inscriptionView.parent.getByRole('combobox', { name: 'Database' }).click();
-    await processEditor.webViewFrame.getByRole('option', { name: 'demo_db' }).click();
+    await processEditor.webViewFrame.getByRole('option', { name: 'demo_db' }).press('Enter');
     await inscriptionView.clickButton('Open Database Client');
     await databaseEditor.expectTabActive();
     await expect(databaseEditor.rows.filter({ hasText: 'demo_db' })).toHaveAttribute('data-state', 'selected');

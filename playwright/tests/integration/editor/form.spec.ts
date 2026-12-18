@@ -66,7 +66,7 @@ test('Extract component and jump', async ({ wsPage }) => {
 
   await layout.click();
   await editor.quickBar.getByRole('button', { name: /Extract/ }).click();
-  const extractDialog = editor.webViewFrame.getByRole('dialog');
+  const extractDialog = editor.webViewFrame.getByRole('dialog', { name: /Extract/ });
   await expect(extractDialog).toBeVisible();
   await extractDialog.getByLabel('Name', { exact: true }).fill('TestComponent');
   await extractDialog.getByRole('button', { name: 'Extract' }).click();
