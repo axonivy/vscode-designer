@@ -15,6 +15,7 @@ pipeline {
   }
 
   stages {
+
     stage('Integration Test') {
       steps {
         script {
