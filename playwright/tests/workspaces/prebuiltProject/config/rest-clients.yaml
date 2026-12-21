@@ -48,7 +48,7 @@ RestClients:
   #These endpoints either derive from application/projects or
   #static engine resources.
   ivyengine-localbackend:
-    Name: ivyengine-localbackend
+    Name: ivy.engine (local.backend)
     Url: '{ivy.app.baseurl}/api'
     Features:
       - ch.ivyteam.ivy.rest.client.authentication.HttpBasicAuthenticationFeature
