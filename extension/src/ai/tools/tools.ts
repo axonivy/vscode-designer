@@ -4,6 +4,7 @@ import { NewDataClassTool, createNewDataClass } from './new-data-class';
 import { NewDialogTool, createNewDialog } from './new-dialog';
 import { NewProcessTool, createNewProcess } from './new-process';
 import { NewProjectTool, createNewProject } from './new-project';
+import { NewTestProjectTool, createNewTestProject } from './new-test-project';
 import { ImportBpmnProcessTool, importBpmnProcess } from './import-bpmn-process';
 import { ImportMarketProductTool, importMarketProduct } from './import-market-product';
 
@@ -20,6 +21,11 @@ const OWN_TOOL_DEFINITIONS = [
     name: 'new_axon_ivy_project',
     createTool: () => new NewProjectTool(),
     invokeHeadless: async args => createNewProject(args as Awaited<Parameters<typeof createNewProject>[0]>)
+  },
+  {
+    name: 'new_axon_ivy_test_project',
+    createTool: () => new NewTestProjectTool(),
+    invokeHeadless: args => createNewTestProject(args as Parameters<typeof createNewTestProject>[0])
   },
   {
     name: 'new_axon_ivy_data_class',
