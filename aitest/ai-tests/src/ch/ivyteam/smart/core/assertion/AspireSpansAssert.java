@@ -2,6 +2,7 @@ package ch.ivyteam.smart.core.assertion;
 
 import static org.assertj.core.api.WritableAssertionInfo.mostRelevantDescriptionIn;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -51,6 +52,15 @@ public class AspireSpansAssert extends AbstractAssert<AspireSpansAssert, AspireS
       Assertions.assertThat(calls).as(describe(tool + " called without " + argument)).noneMatch(args -> args.contains(argument));
     }
     return this;
+  }
+
+  public ListAssert<UsedTool> toolCalls(String... tools) {
+    var names = List.of(tools);
+    var calls = actual.usedTools().stream()
+        .filter(call -> names.contains(call.name()))
+        .sorted(Comparator.comparingLong(call -> call.span().path("startTimeUnixNano").asLong(0)))
+        .toList();
+    return Assertions.assertThat(calls).as(describe("calls to " + names));
   }
 
   public ListAssert<String> toolCallArguments(String tool) {
