@@ -12,7 +12,7 @@ pipeline {
   parameters {
     string(name: 'version', defaultValue: '', description: 'Version to release (e.g. \'14.0.2\').')
     booleanParam(name: 'publishToMarket', defaultValue: false, description: 'Publish to VS Code Marketplace?')
-    string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Milestone releases are only possible from the master branch. Unset or empty publishes as a normal non-milestone release.")
+    string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Milestone releases are only possible from the main branch. Unset or empty publishes as a normal non-milestone release.")
   }
 
   stages {
@@ -27,7 +27,7 @@ pipeline {
           env.RELEASE_VERSION = version
           if (params.publishToMarket) {
             if (params.milestone) {
-              assertMasterBranch(env.BRANCH_NAME)
+              assertMainBranch(env.BRANCH_NAME)
             } else {
               assertReleaseBranch(env.BRANCH_NAME)
             }
@@ -134,9 +134,9 @@ def assertReleaseBranch(def branch) {
   }
 }
 
-def assertMasterBranch(def branch) {
-  if (branch != 'master') {
-    error 'Releasing Milestones is only possible from the master branch.'
+def assertMainBranch(def branch) {
+  if (branch != 'main') {
+    error 'Releasing Milestones is only possible from the main branch.'
   }
 }
 
