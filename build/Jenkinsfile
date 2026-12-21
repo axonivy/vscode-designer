@@ -53,6 +53,22 @@ pipeline {
       }
     }
 
+    stage('Publish pre-release to VS Code Marketplace') {
+      when {
+        expression {
+          currentBuild.currentResult == 'SUCCESS' && isReleasingBranch() && (isNightlyBuild() || params.publishPreRelease)
+        }
+      }
+      steps {
+        withCredentials([string(credentialsId: 'marketplace.visualstudio.com', variable: 'VSCE_PAT')]) {
+          sh "pnpm --filter ${env.VSIX_PACKAGE_NAME} exec vsce publish --pre-release --packagePath '${env.VSIX_FILE_NAME}'"
+        }
+        script {
+          currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.${env.VSIX_PACKAGE_NAME}'>${env.VSIX_VERSION}</a>"
+        }
+      }
+    }
+
     stage('Protocol checks') {
       when {
         expression { isReleasingBranch() }
@@ -112,22 +128,6 @@ pipeline {
               }
             }
           }
-        }
-      }
-    }
-
-    stage('Publish pre-release to VS Code Marketplace') {
-      when {
-        expression {
-          currentBuild.currentResult == 'SUCCESS' && isReleasingBranch() && (isNightlyBuild() || params.publishPreRelease)
-        }
-      }
-      steps {
-        withCredentials([string(credentialsId: 'marketplace.visualstudio.com', variable: 'VSCE_PAT')]) {
-          sh "pnpm --filter ${env.VSIX_PACKAGE_NAME} exec vsce publish --pre-release --packagePath '${env.VSIX_FILE_NAME}'"
-        }
-        script {
-          currentBuild.description = "<a href='https://marketplace.visualstudio.com/items?itemName=axonivy.${env.VSIX_PACKAGE_NAME}'>${env.VSIX_VERSION}</a>"
         }
       }
     }
