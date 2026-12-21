@@ -4,7 +4,7 @@ on:
     - cron: '0 1 * * *' # 1 AM every day
   push:
     branches:
-      - master
+      - main
       - release/*
   workflow_dispatch:
 
