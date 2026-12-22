@@ -19,9 +19,9 @@ export default defineConfig({
       name: 'integration-parallel',
       testDir: './tests/integration',
       grepInvert: /@serial/,
-      dependencies: ['setup-test', 'integration-serial']
+      dependencies: ['setup-test']
     },
-    { name: 'integration-serial', testDir: './tests/integration', grep: /@serial/, workers: 1, dependencies: ['setup-test'] },
+    { name: 'integration-serial', testDir: './tests/integration', grep: /@serial/, workers: 2, dependencies: ['setup-test'] },
     {
       name: 'performance',
       testDir: './tests/performance',
