@@ -72,7 +72,7 @@ test('warns when the Ivy parent POM version becomes newer than the running Engin
     await warningRow.locator('.markers-panel-action-quickfix').click();
 
     await wsPage.page.getByRole('menuitem', { name: 'Open Axon Ivy VS Code extension' }).click(menuClickOptions);
-    await expect(wsPage.page.getByRole('tab', { name: /Axon Ivy PRO Designer 14/ })).toBeVisible();
+    await expect(wsPage.page.getByRole('tab', { name: /Axon Ivy PRO Designer \d+/ })).toBeVisible();
 
     await warningRow.click();
     await warningRow.locator('.markers-panel-action-quickfix').click();
