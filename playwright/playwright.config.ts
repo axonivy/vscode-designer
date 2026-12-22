@@ -7,9 +7,10 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
   },
-  workers: process.env.CI && process.platform !== 'win32' ? 3 : 1,
+  workers: process.env.CI && process.platform !== 'win32' ? 10 : 1,
   retries: process.env.CI ? 1 : 0,
   timeout: 40_000,
+  retryStrategy: 'isolated',
   expect: { timeout: 30_000 },
   reporter: process.env.CI ? [['junit', { outputFile: 'report.xml' }], ['list']] : 'html',
   projects: [
