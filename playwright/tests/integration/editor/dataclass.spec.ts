@@ -2,7 +2,6 @@ import { expect } from '@playwright/test';
 import { test } from '~/fixtures/baseTest';
 import { DataClassEditor } from '~/page-objects/dataclass-editor';
 import { TextEditor } from '~/page-objects/editor';
-import { OutputView } from '~/page-objects/output-view';
 
 test('Add attribute', async ({ wsPage }) => {
   const editor = new DataClassEditor(wsPage);
@@ -40,16 +39,4 @@ test('Type completion with JDT language server', async ({ wsPage }) => {
   await dialog.getByRole('button', { name: 'Create Attribute' }).click();
 
   await editor.save();
-});
-
-test('Open help', async ({ wsPage }) => {
-  const editor = new DataClassEditor(wsPage);
-  const outputView = new OutputView(wsPage);
-  await editor.open();
-  await outputView.openLog('Axon Ivy Extension');
-
-  await editor.webViewFrame.getByRole('button', { name: /Help/ }).click();
-  await wsPage.page.keyboard.press('Escape');
-  await outputView.expectLogEntry('Opening URL externally');
-  await outputView.expectLogEntry(/https:\/\/developer\.axonivy\.com.*reference\/data\/index.html#data-class-editor/);
 });

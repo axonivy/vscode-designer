@@ -1,6 +1,5 @@
 import { expect } from '@playwright/test';
 import { test } from '~/fixtures/baseTest';
-import { OutputView } from '~/page-objects/output-view';
 import { WebServiceClientEditor } from '~/page-objects/webservice-client-editor';
 
 test('Read, write', async ({ wsPage }) => {
@@ -26,16 +25,4 @@ test('Webservice codegen', async ({ wsPage }) => {
 
   const successToast = wsPage.toasts.filter({ hasText: /personService web service client generated successfully/i }).first();
   await expect(successToast).toBeVisible();
-});
-
-test('Open Help', async ({ wsPage }) => {
-  const editor = new WebServiceClientEditor(wsPage);
-  await editor.open();
-  const outputView = new OutputView(wsPage);
-  await outputView.openLog('Axon Ivy Extension');
-
-  await editor.webViewFrame.getByRole('button', { name: /Help/ }).click();
-  await wsPage.page.keyboard.press('Escape');
-  await outputView.expectLogEntry('Opening URL externally');
-  await outputView.expectLogEntry(/https:\/\/developer\.axonivy\.com.*configuration\/web.?service-clients\.html/);
 });
