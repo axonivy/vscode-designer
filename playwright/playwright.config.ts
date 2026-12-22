@@ -7,7 +7,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
   },
-  workers: process.env.CI ? 3 : 1,
+  workers: process.env.CI ? (process.platform === 'win32' ? 2 : 5) : 1,
   retries: process.env.CI ? 1 : 0,
   timeout: 40_000,
   expect: { timeout: 30_000 },
