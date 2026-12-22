@@ -356,6 +356,7 @@ export const createTestProject = async (
     throw new Error(`Test project could not be created: ${createTestProjectInput.path}`);
   }
   await addMavenProjectDependencyByPath(createTestProjectInput.path, referenceProjectPath);
+  await configureTestProject(testProject, testSelections, extensionUri);
 
   if (testSelections.some(item => item.label === 'IvyProcessTest')) {
     await IvyEngineManager.instance.createProcess({
@@ -366,6 +367,5 @@ export const createTestProject = async (
     });
   }
 
-  await configureTestProject(testProject, testSelections, extensionUri);
   await runJavaProjectImport();
 };
