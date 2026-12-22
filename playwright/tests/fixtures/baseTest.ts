@@ -85,7 +85,8 @@ const runBrowserTest = async (take: (r: Page) => Promise<void>, tmpWorkspace?: T
 const runElectronAppTest = async (take: (r: ElectronApplication) => Promise<void>, tmpWorkspace: TmpWorkspace | undefined) => {
   const vscodePath = await runDownloadAndUnzipVSCode();
   const extensionDir = path.resolve(process.cwd(), 'test-extension-dir');
-  const userDataDir = path.resolve(process.cwd(), 'test-user-data-dir');
+  const workerIndex = test.info().parallelIndex;
+  const userDataDir = path.resolve(process.cwd(), workerIndex === 0 ? 'test-user-dir' : `test-user-dir-${workerIndex}`);
   const electronApp = await _electron.launch({
     executablePath: vscodePath,
     args: [
