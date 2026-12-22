@@ -57,13 +57,7 @@ Use this guidance only when the process handles errors or sends signals.
 - **Errors:** See [Catching Errors](https://developer.axonivy.com/doc/14.0/en/reference/process/error-handling.html#catching-errors) for the handler order.
 - **Retries:** If a call returns a retryable failure as a normal result, initialize a retry counter in the process data. Increment it before each retry and take the failure path when the limit is reached. Do not loop from an error boundary back to the same activity: a second failure can trigger `ivy:error:loop`.
 - **Signals:** When sending from a `Script`, use a code that matches the intended listener's `signalCode` pattern. Prefer an ID or a string (such as JSON) for payloads sent across projects, since listeners may not have access to the sender's data class.
-
-```java
-import ch.ivyteam.ivy.process.model.value.SignalCode;
-
-ivy.wf.signals().send("<code>");
-ivy.wf.signals().send(SignalCode.of("<code>"), "<payload>");
-```
+  See [ivy-api: Signals](../../ivy-api/references/process.md#signals) for sender and listener APIs.
 
 ## References
 

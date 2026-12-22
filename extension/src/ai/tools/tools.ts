@@ -1,5 +1,6 @@
 import { lm, type ExtensionContext, type LanguageModelTool } from 'vscode';
 import { ConvertDialogFormToJsfTool, convertDialogFormToJsf } from './convert-dialog-form-to-jsf';
+import { GetEngineInfoTool, getEngineInfo } from './get-engine-info';
 import { NewDataClassTool, createNewDataClass } from './new-data-class';
 import { NewDialogTool, createNewDialog } from './new-dialog';
 import { NewProcessTool, createNewProcess } from './new-process';
@@ -16,6 +17,11 @@ type OwnToolDefinition<Name extends string = string> = {
 };
 
 const OWN_TOOL_DEFINITIONS = [
+  {
+    name: 'get_engine_info',
+    createTool: () => new GetEngineInfoTool(),
+    invokeHeadless: getEngineInfo
+  },
   {
     name: 'new_axon_ivy_project',
     createTool: () => new NewProjectTool(),

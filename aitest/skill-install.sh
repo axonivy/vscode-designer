@@ -4,6 +4,15 @@ set -euo pipefail
 install_dir=$1
 exit_code=0
 
+expected_api_files=(
+  SKILL.md
+  references/api-discovery.md
+  references/process.md
+  references/scripting.md
+  references/security.md
+  references/workflow-query.md
+  references/workflow.md
+)
 expected_yaml_files=(
   SKILL.md
   schemas/config/custom-fields.json
@@ -48,6 +57,7 @@ copySkill() {
 copySkill
 gh skill install "$source_dir" --from-local --all --dir "$install_dir"
 
+assert expected_api_files "$install_dir/ivy-api"
 assert expected_yaml_files "$install_dir/ivy-yaml-files"
 assert expected_json_files "$install_dir/ivy-json-files"
 assert expected_ui_files "$install_dir/ivy-ui"
