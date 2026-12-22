@@ -126,7 +126,7 @@ test('Monaco Editor completion', async ({ wsPage }) => {
   await expect(monacoEditor).toHaveText('ivy.log.debug(message, t)');
 });
 
-test('Monaco Editor completion with JDT language server', async ({ wsPage }) => {
+test('Monaco Editor completion with JDT language server', { tag: '@serial' }, async ({ wsPage }) => {
   test.setTimeout(60_000); // slow test due to java activation
   await wsPage.activateExpensiveJavaStandardMode();
   const editor = new ProcessEditor(wsPage);
@@ -175,7 +175,7 @@ test('Monaco Editor completion with JDT language server', async ({ wsPage }) => 
   await wsPage.page.keyboard.press('Escape');
 });
 
-test('Monaco Editor IvyScript completion includes Java documentation', async ({ wsPage }) => {
+test('Monaco Editor IvyScript completion includes Java documentation', { tag: '@serial' }, async ({ wsPage }) => {
   test.setTimeout(90_000); // slow test due to Java activation and documentation resolution
   await wsPage.activateExpensiveJavaStandardMode();
   const editor = new ProcessEditor(wsPage);
@@ -231,7 +231,7 @@ test('Missing Javadoc hint downloads dependency sources and refreshes Java', { t
   await outputView.expectLogEntry('Java project refresh requested for', 120_000);
 });
 
-test('Monaco definition navigation in scripts and macros', async ({ wsPage }) => {
+test('Monaco definition navigation in scripts and macros', { tag: '@serial' }, async ({ wsPage }) => {
   test.setTimeout(90_000);
   await wsPage.activateExpensiveJavaStandardMode();
   const editor = new ProcessEditor(wsPage);
@@ -581,7 +581,7 @@ test.describe('Open config actions', () => {
     await cmsEditor.expectTabActive();
   });
 
-  test('Open Java Class config and RunAction', async ({ wsPage }) => {
+  test('Open Java Class config and RunAction', { tag: '@serial' }, async ({ wsPage }) => {
     await wsPage.activateExpensiveJavaStandardMode();
 
     const programPid = `${actionsProcessPID}-f12`;

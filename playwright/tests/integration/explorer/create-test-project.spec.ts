@@ -10,7 +10,7 @@ test.describe('Add Test Project', () => {
   test.setTimeout(TIMEOUT);
   test.use({ workspace: properMultiProjectJavaPath });
 
-  test('should create a test project', async ({ wsPage, tmpWorkspace }) => {
+  test('should create a test project', { tag: '@serial' }, async ({ wsPage, tmpWorkspace }) => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
@@ -34,7 +34,7 @@ test.describe('Add Test Project', () => {
     }).toPass({ intervals: [1_000] });
   });
 
-  test('should create IvyTests and tests should pass', async ({ wsPage, tmpWorkspace }) => {
+  test('should create IvyTests and tests should pass', { tag: '@serial' }, async ({ wsPage, tmpWorkspace }) => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
@@ -56,7 +56,7 @@ test.describe('Add Test Project', () => {
     await runTestsAndExpectPass(wsPage, 'SampleIvyTest.java');
   });
 
-  test('should create IvyProcessTests and tests should pass', async ({ wsPage, tmpWorkspace }) => {
+  test('should create IvyProcessTests and tests should pass', { tag: '@serial' }, async ({ wsPage, tmpWorkspace }) => {
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
@@ -83,7 +83,7 @@ test.describe('IvyWebTest Test Project', () => {
   test.use({ workspace: properMultiProjectJavaPath });
   test.skip(process.env.RUN_IN_BROWSER === 'true');
 
-  test('should create IvyWebTest and tests should pass', async ({ wsPage, tmpWorkspace }) => {
+  test('should create IvyWebTest and tests should pass', { tag: '@serial' }, async ({ wsPage, tmpWorkspace }) => {
     test.setTimeout(80_000);
     await wsPage.hasReadyStatusMessage();
 
@@ -110,7 +110,7 @@ test.describe('IvyWebTest Test Project', () => {
 test.describe('Test Project already exists', () => {
   test.use({ workspace: properMultiProjectPath });
 
-  test('Existing Test Project', async ({ wsPage }) => {
+  test('Existing Test Project', { tag: '@serial' }, async ({ wsPage }) => {
     await wsPage.hasReadyStatusMessage();
     const projectName = 'ivy-project-1';
     await wsPage.executeCommand('Axon Ivy: New Test Project');

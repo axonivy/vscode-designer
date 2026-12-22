@@ -77,7 +77,7 @@ test.describe('empty workspace', () => {
 test.describe('new project', () => {
   test.use({ workspace: embeddedEngineWorkspace });
 
-  test('new project', async ({ wsPage }) => {
+  test('new project', { tag: '@serial' }, async ({ wsPage }) => {
     test.setTimeout(60_000);
     await new WelcomePage(wsPage).open();
     const outputview = new OutputView(wsPage);
