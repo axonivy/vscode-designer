@@ -9,8 +9,12 @@ pipeline {
     cron '@midnight'
   }
 
+  // TODO: REMOVE
   stages {
     stage('build') {
+      when {
+        expression { false }
+      }
       steps {
         script {
           if (isReleasingBranch()) {

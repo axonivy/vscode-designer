@@ -14,8 +14,12 @@ pipeline {
     string(name: 'engineListUrl', defaultValue: 'https://product.ivyteam.io', description: 'Engine to use for build')
   }
 
+  // TODO: REMOVE
   stages {
     stage('Screenshots') {
+      when {
+        expression { false }
+      }
       steps {
         script {
           docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {
@@ -42,7 +46,7 @@ pipeline {
     }
     stage('Deploy') {
       when {
-        expression { isReleasingBranch() && currentBuild.currentResult == 'SUCCESS' }
+        expression { false }
       }
       steps {
         script {

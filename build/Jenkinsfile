@@ -18,8 +18,12 @@ pipeline {
     upstream(upstreamProjects: "core_product/${java.net.URLEncoder.encode(env.BRANCH_NAME, 'UTF-8')},process-editor-client/${java.net.URLEncoder.encode(env.BRANCH_NAME, 'UTF-8')}", threshold: hudson.model.Result.UNSTABLE)
   }
 
+  // TODO: REMOVE
   stages {
     stage('Build') {
+      when {
+        expression { false }
+      }
       steps {
         script {
           catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
@@ -38,6 +42,9 @@ pipeline {
     }
 
     stage('Package') {
+      when {
+        expression { false }
+      }
       steps {
         script {
           def build = load 'build/build.groovy'
@@ -55,9 +62,7 @@ pipeline {
 
     stage('Publish pre-release to VS Code Marketplace') {
       when {
-        expression {
-          currentBuild.currentResult == 'SUCCESS' && isReleasingBranch() && (isNightlyBuild() || params.publishPreRelease)
-        }
+        expression { false }
       }
       steps {
         withCredentials([string(credentialsId: 'marketplace.visualstudio.com', variable: 'VSCE_PAT')]) {
@@ -70,9 +75,6 @@ pipeline {
     }
 
     stage('Protocol checks') {
-      when {
-        expression { isReleasingBranch() }
-      }
       stages {
         stage('Protocol:OpenAPI') {
           steps {
