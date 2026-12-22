@@ -41,11 +41,18 @@ export const toVersion = (rawVersion: string) => {
   if (splittedVersion.length < 3) {
     throw new Error(`Invalid version ${rawVersion}`);
   }
-  return {
-    major: versionNumberToInt(rawVersion, splittedVersion[0]?.slice(0, 2)),
-    minor: versionNumberToInt(rawVersion, splittedVersion[0]?.slice(2)),
-    patch: versionNumberToInt(rawVersion, splittedVersion[1])
-  };
+  const compactVersion = (splittedVersion[0]?.length ?? 0) > 2;
+  return compactVersion
+    ? {
+        major: versionNumberToInt(rawVersion, splittedVersion[0]?.slice(0, 2)),
+        minor: versionNumberToInt(rawVersion, splittedVersion[0]?.slice(2)),
+        patch: versionNumberToInt(rawVersion, splittedVersion[1])
+      }
+    : {
+        major: versionNumberToInt(rawVersion, splittedVersion[0]),
+        minor: versionNumberToInt(rawVersion, splittedVersion[1]),
+        patch: versionNumberToInt(rawVersion, splittedVersion[2])
+      };
 };
 
 const versionNumberToInt = (rawVersion: string, value?: string) => {
