@@ -13,7 +13,7 @@ describe('defaultEngineVersion', () => {
         isMilestone: false,
         milestone: 0
       } as ExtensionVersion)
-    ).toEqual('nightly-14');
+    ).toEqual('nightly');
     expect(
       defaultEngineVersion({
         major: 15,
@@ -23,7 +23,7 @@ describe('defaultEngineVersion', () => {
         isMilestone: false,
         milestone: 0
       } as ExtensionVersion)
-    ).toEqual('nightly-15');
+    ).toEqual('nightly');
   });
 
   describe('exact', () => {

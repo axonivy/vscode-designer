@@ -4,7 +4,7 @@ export const defaultEngineVersion = (version: ExtensionVersion) => {
   if (version.isFinalRelease || version.isMilestone) {
     return exactEngineVersion(version);
   }
-  return nightlyEngineVersion(version.major);
+  return nightlyEngineVersion();
 };
 
 export const exactEngineVersion = (version: ExtensionVersion) => {
@@ -15,4 +15,4 @@ export const exactEngineVersion = (version: ExtensionVersion) => {
   return release;
 };
 
-const nightlyEngineVersion = (major: number) => `nightly-${major}`;
+const nightlyEngineVersion = () => 'nightly';

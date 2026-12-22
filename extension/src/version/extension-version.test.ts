@@ -19,7 +19,11 @@ test.each([
   expect(extensionVersionDisplayString()).toBe(expected);
 });
 
-test('parses version', () => {
+test('parses standard semver version', () => {
+  expect(toVersion('15.1.0')).toEqual({ major: 15, minor: 1, patch: 0 });
+});
+
+test('parses compact version', () => {
   expect(toVersion('132.3.2026')).toEqual({ major: 13, minor: 2, patch: 3 });
 });
 

@@ -3,7 +3,7 @@ import path from 'path';
 import { l10n } from 'vscode';
 import { type ExtensionVersion } from '../version/extension-version';
 
-export const MIN_PATCH_VERSION = 3; // to be maintained manually
+export const MIN_PATCH_VERSION = 0; // to be maintained manually
 
 export class EngineVersionValidator {
   private minPatchVersion = MIN_PATCH_VERSION;
