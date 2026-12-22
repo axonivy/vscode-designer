@@ -7,7 +7,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
   },
-  workers: process.env.CI && process.platform !== 'win32' ? 10 : 1,
+  workers: process.env.CI && process.platform !== 'win32' ? 8 : 1,
   retries: process.env.CI ? 1 : 0,
   timeout: 40_000,
   retryStrategy: 'isolated',
@@ -15,7 +15,12 @@ export default defineConfig({
   reporter: process.env.CI ? [['junit', { outputFile: 'report.xml' }], ['list']] : 'html',
   projects: [
     { name: 'setup-test', testMatch: /test\.setup\.ts/, testDir: './tests' },
-    { name: 'integration-parallel', testDir: './tests/integration', grepInvert: /@serial/, dependencies: ['setup-test'] },
+    {
+      name: 'integration-parallel',
+      testDir: './tests/integration',
+      grepInvert: /@serial/,
+      dependencies: ['setup-test', 'integration-serial']
+    },
     { name: 'integration-serial', testDir: './tests/integration', grep: /@serial/, workers: 1, dependencies: ['setup-test'] },
     {
       name: 'performance',
