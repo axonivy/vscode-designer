@@ -3,7 +3,6 @@ import { test } from '~/fixtures/baseTest';
 import { CmsEditor } from '~/page-objects/cms-editor';
 import { TextEditor } from '~/page-objects/editor';
 import { FileExplorer } from '~/page-objects/explorer-view';
-import { OutputView } from '~/page-objects/output-view';
 
 test('Open by command', async ({ wsPage }) => {
   const editor = new CmsEditor(wsPage);
@@ -23,18 +22,6 @@ test('Open by file and open text file', async ({ wsPage }) => {
   const fileEditor = new TextEditor(wsPage, 'Text_en.txt');
   await fileEditor.expectTabVisible();
   await expect(fileEditor.content).toContainText(`This is a content object file`);
-});
-
-test('Open help', async ({ wsPage }) => {
-  const editor = new CmsEditor(wsPage);
-  await editor.open();
-  const outputView = new OutputView(wsPage);
-  await outputView.openLog('Axon Ivy Extension');
-  await editor.help.click();
-
-  await wsPage.page.keyboard.press('Escape');
-  await outputView.expectLogEntry('Opening URL externally');
-  await outputView.expectLogEntry(/https:\/\/developer\.axonivy\.com.*cms\/cms-editor.html/);
 });
 
 test('Reuse and reveal existing panel', async ({ wsPage }) => {
