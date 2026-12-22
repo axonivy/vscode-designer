@@ -53,18 +53,19 @@ setup('Setup', async ({}) => {
       throw new Error('Unable to resolve VS Code CLI path');
     }
     const extensionDir = path.resolve(process.cwd(), 'test-extension-dir');
-    const args = [
-      '--install-extension',
-      'vscjava.vscode-java-pack',
+    const isWindows = process.platform === 'win32';
+    const installExtensions = (args: string[]) =>
+      execFileSync(cliPath, isWindows ? args.map(arg => `"${arg}"`) : args, {
+        shell: isWindows
+      });
+    installExtensions(['--install-extension', 'vscjava.vscode-java-pack', '--extensions-dir', extensionDir]);
+    installExtensions([
       '--install-extension',
       `axonivy.${extensionPackage.name}`,
+      '--pre-release',
       '--extensions-dir',
       extensionDir
-    ];
-    const isWindows = process.platform === 'win32';
-    execFileSync(cliPath, isWindows ? args.map(arg => `"${arg}"`) : args, {
-      shell: isWindows
-    });
+    ]);
   } else {
     console.log('Skipping VSCode download as RUN_IN_BROWSER is set to true');
   }
