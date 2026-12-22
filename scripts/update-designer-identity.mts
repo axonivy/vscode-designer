@@ -4,9 +4,10 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 
 const version = process.argv[2];
 const [major, minor] = version.split('.').map(Number);
-const identityVersion = major % 2 === 1 ? `${major}-${minor}` : `${major}`;
+const isLTS = major % 2 === 0;
+const identityVersion = isLTS ? `${major}` : `${major}-${minor}`;
 const extensionId = `vscode-designer-${identityVersion}`;
-const displayVersion = major % 2 === 1 ? `${major}.${minor}` : `${major}`;
+const displayVersion = isLTS ? `${major}` : `${major}.${minor}`;
 const displayName = `Axon Ivy PRO Designer ${displayVersion}`;
 const extensionDir = new URL('../extension/', import.meta.url);
 
@@ -33,6 +34,7 @@ const writeJson = async (url: URL, value: unknown) => writeFile(url, `${JSON.str
 const extensionPackageUrl = new URL('package.json', extensionDir);
 const extensionPackage = await readJson(extensionPackageUrl);
 extensionPackage.name = extensionId;
+extensionPackage.preview = !isLTS;
 await writeJson(extensionPackageUrl, extensionPackage);
 
 const packageNlsFiles = (await readdir(extensionDir)).filter(file => /^package\.nls(?:\.[^.]+)?\.json$/.test(file));
