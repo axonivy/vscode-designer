@@ -15,12 +15,8 @@ pipeline {
     string(name: 'milestone', defaultValue: '', description: "Optional positive milestone number (e.g. \'31\' for Milestone 31). Milestone releases are only possible from the main branch. Unset or empty publishes as a normal non-milestone release.")
   }
 
-  // TODO: REMOVE
   stages {
     stage('Validate preparations') {
-      when {
-        expression { false }
-      }
       steps {
         script {
           def build = load 'build/build.groovy'
@@ -44,9 +40,6 @@ pipeline {
     }
 
     stage('Build') {
-      when {
-        expression { false }
-      }
       steps {
         sh 'pnpm install && pnpm run update:axonivy:next'
         sh 'pnpm run build:production'
@@ -54,9 +47,6 @@ pipeline {
     }
 
     stage('Package') {
-      when {
-        expression { false }
-      }
       steps {
         script {
           def build = load 'build/build.groovy'
@@ -74,7 +64,7 @@ pipeline {
 
     stage('Publish to VS Code Marketplace') {
       when {
-        expression { false }
+        expression { params.publishToMarket }
       }
       steps {
         script {
@@ -93,7 +83,7 @@ pipeline {
 
     stage('Tag Release and Prepare Next Dev Cycle') {
       when {
-        expression { false }
+        expression { params.publishToMarket && !params.milestone }
       }
       steps {
         script {

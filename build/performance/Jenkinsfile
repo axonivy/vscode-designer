@@ -21,13 +21,9 @@ pipeline {
     CI = 'true'
   }
 
-  // TODO: REMOVE
   stages {
 
     stage('Build') {
-      when {
-        expression { false }
-      }
       steps {
         nodejs(nodeJSInstallationName: '26.13.0') {
           bat 'pnpm install'
@@ -44,9 +40,6 @@ pipeline {
     }
 
     stage('Playwright Performance Tests') {
-      when {
-        expression { false }
-      }
       steps {
         nodejs(nodeJSInstallationName: '26.13.0') {
           catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {

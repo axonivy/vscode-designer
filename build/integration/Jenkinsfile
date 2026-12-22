@@ -14,13 +14,9 @@ pipeline {
     string(name: 'engineListUrl', defaultValue: 'https://product.ivyteam.io', description: 'Engine to use for build')
   }
 
-  // TODO: REMOVE
   stages {
 
     stage('Integration Test') {
-      when {
-        expression { false }
-      }
       steps {
         script {
           docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {

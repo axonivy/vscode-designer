@@ -70,6 +70,9 @@ pipeline {
     }
 
     stage('Protocol checks') {
+      when {
+        expression { isReleasingBranch() }
+      }
       stages {
         stage('Protocol:OpenAPI') {
           steps {
@@ -92,8 +95,7 @@ pipeline {
             script {
               catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                 def branchName = env.BRANCH_NAME.replace("/", "%252F")
-                // def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
-                def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/main/lastSuccessfulBuild/artifact"
+                def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
                 sh 'pnpm run market:generate clean'
                 sh "curl --fail --location --globoff -o product.zip '${artifacts}/workspace/ch.ivyteam.ivy.market.schema/target/schema/*/market/product.json/*zip*/product.zip'"
                 sh 'unzip -p product.zip "*/market/product.json" > marketProduct.json'
@@ -112,8 +114,7 @@ pipeline {
             script {
               catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                 def branchName = env.BRANCH_NAME.replace("/", "%252F")
-                // def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
-                def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/main/lastSuccessfulBuild/artifact"
+                def artifacts = "https://jenkins.ivyteam.io/job/core_json-schema/job/${branchName}/lastSuccessfulBuild/artifact"
                 sh 'pnpm run runtimelog:generate clean'
                 sh "curl --fail --location --globoff -o schema.zip '${artifacts}/build/schema/target/editor-ts/*/runtime-log-tsgen.json/*zip*/schema.zip'"
                 sh 'unzip -p schema.zip "*/runtime-log-tsgen.json" > runtime-log.json'
