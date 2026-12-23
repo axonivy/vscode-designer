@@ -21,7 +21,7 @@ test('xhtml definitions', { tag: '@slow' }, async ({ wsPage }) => {
   await editor.expectDefinitionAtLineColumn('ContentManagement.java', 24, 118);
 });
 
-test('xhtml preview', async ({ wsPage, electronApp }) => {
+test('xhtml preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
   const editor = new XhtmlEditor(wsPage);
   await editor.open();
   await wsPage.hasReadyStatusMessage();
