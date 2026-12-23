@@ -7,7 +7,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
   },
-  workers: process.env.CI && process.platform !== 'win32' ? 5 : 1,
+  workers: process.env.CI && process.platform !== 'win32' ? 4 : 1,
   retries: process.env.CI ? 1 : 0,
   timeout: 40_000,
   retryStrategy: 'isolated',
@@ -28,8 +28,9 @@ export default defineConfig({
       timeout: 130_000,
       expect: { timeout: 120_000 },
       dependencies: ['setup-test'],
+      workers: 1,
       retries: 0
     },
-    { name: 'screenshots', testDir: './tests/screenshots', retries: 0, dependencies: ['setup-test'] }
+    { name: 'screenshots', testDir: './tests/screenshots', retries: 0, workers: 2, dependencies: ['setup-test'] }
   ]
 });
