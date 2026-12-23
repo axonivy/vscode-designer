@@ -13,7 +13,7 @@ test('Read, write', async ({ wsPage }) => {
   await editor.expectTextContent('#my cool description');
 });
 
-test('OpenAPI codegen', async ({ wsPage }) => {
+test('OpenAPI codegen', { tag: '@serial' }, async ({ wsPage }) => {
   const editor = new RestClientEditor(wsPage);
   await editor.open();
 
