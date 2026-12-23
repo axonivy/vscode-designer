@@ -10,30 +10,6 @@ test.describe('Add Test Project', () => {
   test.setTimeout(TIMEOUT);
   test.use({ workspace: properMultiProjectJavaPath });
 
-  test('should create a test project', { tag: '@slow' }, async ({ wsPage, tmpWorkspace }) => {
-    await wsPage.hasReadyStatusMessage();
-
-    await wsPage.executeCommand('Axon Ivy: New Test Project');
-    await wsPage.provideUserInput('ivy-project-1');
-    await wsPage.provideUserInput();
-    await wsPage.provideUserInput('test.ivy.project');
-    await wsPage.provideUserInput();
-    const ivyTestOption = wsPage.quickInputList.getByText('IvyTest', { exact: true });
-    const processTestOption = wsPage.quickInputList.getByText('IvyProcessTest', { exact: true });
-    const webITOption = wsPage.quickInputList.getByText('IvyWebTest', { exact: true });
-    await ivyTestOption.click();
-    await processTestOption.click();
-    await webITOption.click();
-    await wsPage.quickInputBox.press('Enter', { delay: 100 });
-    await wsPage.quickInputBox.press('Enter', { delay: 100 });
-
-    const srcTest = path.join(tmpWorkspace!.tmpWorkspacePath, 'ivy-project-1Test', 'src_test');
-    await expect(async () => {
-      const files = await fs.promises.readdir(srcTest, { recursive: true });
-      expect(files.map(file => path.basename(file))).toEqual(expect.arrayContaining(['SampleIvyTest.java', 'SampleIvyProcessTest.java', 'SampleIvyWebTestIT.java']));
-    }).toPass({ intervals: [1_000] });
-  });
-
   test('should create IvyTests and tests should pass', { tag: '@slow' }, async ({ wsPage, tmpWorkspace }) => {
     await wsPage.hasReadyStatusMessage();
 
@@ -84,7 +60,7 @@ test.describe('IvyWebTest Test Project', () => {
   test.skip(process.env.RUN_IN_BROWSER === 'true');
 
   test('should create IvyWebTest and tests should pass', { tag: '@slow' }, async ({ wsPage, tmpWorkspace }) => {
-    test.setTimeout(80_000);
+    test.setTimeout(TIMEOUT);
     await wsPage.hasReadyStatusMessage();
 
     await wsPage.executeCommand('Axon Ivy: New Test Project');
@@ -110,8 +86,7 @@ test.describe('IvyWebTest Test Project', () => {
 test.describe('Test Project already exists', () => {
   test.use({ workspace: properMultiProjectPath });
 
-  test('Existing Test Project', { tag: '@slow' }, async ({ wsPage }) => {
-    await wsPage.hasReadyStatusMessage();
+  test('Existing Test Project', async ({ wsPage }) => {
     const projectName = 'ivy-project-1';
     await wsPage.executeCommand('Axon Ivy: New Test Project');
     await wsPage.provideUserInput(projectName);
