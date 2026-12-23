@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '~/fixtures/baseTest';
 import { ProcessEditor } from '~/page-objects/process-editor';
 
-test('Runtime Log view output channel', { tag: '@slow' }, async ({ wsPage }) => {
+test('Runtime Log view output channel', async ({ wsPage }) => {
   const editor = new ProcessEditor(wsPage, 'RuntimeLog.p.json');
   await editor.open();
 

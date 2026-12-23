@@ -25,7 +25,7 @@ export default defineConfig({
       name: 'integration-slow',
       testDir: './tests/integration',
       grep: /@slow/,
-      workers: process.env.CI && process.platform !== 'win32' ? 4 : 1,
+      workers: process.env.CI && process.platform !== 'win32' ? 3 : 1,
       dependencies: ['setup-test']
     },
     {
