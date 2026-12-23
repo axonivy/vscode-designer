@@ -24,7 +24,6 @@ pipeline {
             values 'integration', 'integration-slow'
           }
         }
-        // each cell allocates its own executor, workspace and container, and therefore its own engine
         agent any
         stages {
           stage('Test') {
