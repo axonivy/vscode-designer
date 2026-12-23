@@ -17,12 +17,11 @@ export default defineConfig({
     { name: 'setup-test', testMatch: /test\.setup\.ts/, testDir: './tests' },
     {
       name: 'integration',
-      workers: process.env.CI && process.platform !== 'win32' ? 3 : 1,
       testDir: './tests/integration',
       grepInvert: /@slow/,
       dependencies: ['setup-test']
     },
-    { name: 'integration-slow', testDir: './tests/integration', workers: 1, grep: /@slow/, dependencies: ['setup-test'] },
+    { name: 'integration-slow', testDir: './tests/integration', grep: /@slow/, dependencies: ['setup-test'] },
     {
       name: 'performance',
       testDir: './tests/performance',
