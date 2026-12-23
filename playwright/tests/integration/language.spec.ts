@@ -3,7 +3,7 @@ import { webViewFrameLocator } from '~/page-objects/webview-util';
 
 test.skip(!process.env.RUN_IN_BROWSER);
 
-test('extension labels and welcome page use the German display language', { tag: '@serial' }, async ({ wsPage }) => {
+test('extension labels and welcome page use the German display language', { tag: '@slow' }, async ({ wsPage }) => {
   await wsPage.executeCommand('Configure Display Language');
   await wsPage.quickInputBox.getByRole('textbox').fill('de');
   await wsPage.selectItemFromQuickPick('Deutsch');

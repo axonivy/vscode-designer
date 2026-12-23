@@ -16,12 +16,12 @@ export default defineConfig({
   projects: [
     { name: 'setup-test', testMatch: /test\.setup\.ts/, testDir: './tests' },
     {
-      name: 'integration-parallel',
+      name: 'integration',
       testDir: './tests/integration',
-      grepInvert: /@serial/,
+      grepInvert: /@slow/,
       dependencies: ['setup-test']
     },
-    { name: 'integration-serial', testDir: './tests/integration', grep: /@serial/, workers: 1, dependencies: ['setup-test'] },
+    { name: 'integration-slow', testDir: './tests/integration', grep: /@slow/, workers: 1, dependencies: ['setup-test'] },
     {
       name: 'performance',
       testDir: './tests/performance',

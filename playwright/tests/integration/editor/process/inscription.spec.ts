@@ -126,7 +126,7 @@ test('Monaco Editor completion', async ({ wsPage }) => {
   await expect(monacoEditor).toHaveText('ivy.log.debug(message, t)');
 });
 
-test('Monaco Editor completion with JDT language server', { tag: '@serial' }, async ({ wsPage }) => {
+test('Monaco Editor completion with JDT language server', { tag: '@slow' }, async ({ wsPage }) => {
   test.setTimeout(60_000); // slow test due to java activation
   await wsPage.activateExpensiveJavaStandardMode();
   const editor = new ProcessEditor(wsPage);
@@ -175,7 +175,7 @@ test('Monaco Editor completion with JDT language server', { tag: '@serial' }, as
   await wsPage.page.keyboard.press('Escape');
 });
 
-test('Monaco Editor IvyScript completion includes Java documentation', { tag: '@serial' }, async ({ wsPage }) => {
+test('Monaco Editor IvyScript completion includes Java documentation', { tag: '@slow' }, async ({ wsPage }) => {
   test.setTimeout(90_000); // slow test due to Java activation and documentation resolution
   await wsPage.activateExpensiveJavaStandardMode();
   const editor = new ProcessEditor(wsPage);
@@ -205,7 +205,7 @@ test('Monaco Editor IvyScript completion includes Java documentation', { tag: '@
   }
 });
 
-test('Missing Javadoc hint downloads dependency sources and refreshes Java', { tag: '@serial' }, async ({ wsPage }) => {
+test('Missing Javadoc hint downloads dependency sources and refreshes Java', { tag: '@slow' }, async ({ wsPage }) => {
   test.setTimeout(180_000); // Java startup and optional Maven downloads can be slow on a cold repository.
   await wsPage.activateExpensiveJavaStandardMode();
   const outputView = new OutputView(wsPage);
@@ -231,7 +231,7 @@ test('Missing Javadoc hint downloads dependency sources and refreshes Java', { t
   await outputView.expectLogEntry('Java project refresh requested for', 120_000);
 });
 
-test('Monaco definition navigation in scripts and macros', { tag: '@serial' }, async ({ wsPage }) => {
+test('Monaco definition navigation in scripts and macros', { tag: '@slow' }, async ({ wsPage }) => {
   test.setTimeout(90_000);
   await wsPage.activateExpensiveJavaStandardMode();
   const editor = new ProcessEditor(wsPage);
@@ -581,7 +581,7 @@ test.describe('Open config actions', () => {
     await cmsEditor.expectTabActive();
   });
 
-  test('Open Java Class config and RunAction', { tag: '@serial' }, async ({ wsPage }) => {
+  test('Open Java Class config and RunAction', { tag: '@slow' }, async ({ wsPage }) => {
     await wsPage.activateExpensiveJavaStandardMode();
 
     const programPid = `${actionsProcessPID}-f12`;

@@ -10,7 +10,7 @@ import { minimalProjectWorkspacePath, outdatedProjectWorkspacePath } from '~/wor
 test.describe('Convert with error', () => {
   test.use({ workspace: outdatedProjectWorkspacePath });
 
-  test('Convert project with error', { tag: '@serial' }, async ({ wsPage }) => {
+  test('Convert project with error', { tag: '@slow' }, async ({ wsPage }) => {
     const editor = new TextEditor(wsPage, 'ch.ivyteam.ivy.designer.prefs');
     await editor.open();
     await expect(editor.content).toContainText(`PROJECT_VERSION=120001`);

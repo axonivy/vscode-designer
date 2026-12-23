@@ -8,7 +8,7 @@ import { ProcessEditor } from '~/page-objects/process-editor';
 
 const processName = 'testCreateProcess';
 
-test('Add business process, execute, edit and refresh rdm', { tag: '@serial' }, async ({ wsPage }) => {
+test('Add business process, execute, edit and refresh rdm', { tag: '@slow' }, async ({ wsPage }) => {
   await wsPage.activateExpensiveJavaStandardMode({ waitForReady: false });
   const explorer = new FileExplorer(wsPage);
 

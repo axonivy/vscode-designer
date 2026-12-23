@@ -9,7 +9,7 @@ test.describe('Engine started by extension', () => {
   test.use({ workspace: embeddedEngineWorkspace });
   test.skip(process.env.RUN_IN_BROWSER === 'true');
 
-  test('Engine is terminated with extension reload', { tag: '@serial' }, async ({ wsPage }) => {
+  test('Engine is terminated with extension reload', { tag: '@slow' }, async ({ wsPage }) => {
     const outputview = new OutputView(wsPage);
     await outputview.checkIfEngineStarted();
     const engineUrl = await outputview.getEngineUrl();
