@@ -37,6 +37,6 @@ export default defineConfig({
       workers: 1,
       retries: 0
     },
-    { name: 'screenshots', testDir: './tests/screenshots', retries: 0, workers: 2, dependencies: ['setup-test'] }
+    { name: 'screenshots', testDir: './tests/screenshots', retries: 0, workers: 1, dependencies: ['setup-test'] }
   ]
 });
