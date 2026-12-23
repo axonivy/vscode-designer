@@ -1,5 +1,5 @@
 pipeline {
-  agent none
+  agent any
 
   options {
     buildDiscarder(logRotator(numToKeepStr: '60', artifactNumToKeepStr: '2'))
@@ -16,53 +16,61 @@ pipeline {
 
   stages {
 
-    stage('Integration Test') {
-      matrix {
-        axes {
-          axis {
-            name 'PROJECT'
-            values 'integration', 'integration-slow'
-          }
-        }
-        // each cell gets its own workspace and container, and therefore its own engine
-        agent any
-        stages {
-          stage('Test') {
-            steps {
-              script {
-                docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {
-                  maven cmd: "-ntp -f playwright/tests/workspaces/prebuiltProject/pom.xml clean package"
-                  maven cmd: "-ntp -f build/engineFetch/pom.xml com.axonivy.ivy.ci:project-build-plugin:installEngine -Divy.engine.list.url=${params.engineListUrl}"
-                  sh """
-                  pnpm install && pnpm run update:axonivy:next
-                  pnpm run build:production
-                  nohup bash -c 'AxonIvyEngine/bin/AxonIvyEngine &'> ivy-engine-console.out
-                  """
-                  catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                    sh 'xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=$PROJECT'
-                  }
-                }
-                // separate folder per project, otherwise the archived files of the cells overwrite each other
-                // sh '''
-                // rm -rf artifacts && mkdir -p artifacts/$PROJECT
-                // for file in playwright/test-results AxonIvyEngine/logs/ivy.log ivy-engine-console.out; do
-                //   if [ -e "$file" ]; then cp -r "$file" artifacts/$PROJECT/; fi
-                // done
-                // '''
-                // archiveArtifacts artifacts: "artifacts/${env.PROJECT}/**", allowEmptyArchive: true
-                // withChecks("Linux Integration Tests (${env.PROJECT})") {
-                //   junit testDataPublishers: [[$class: 'StabilityTestDataPublisher']], testResults: '**/node_modules/**/report.xml'
-                // }
-              }
-            }
-          }
-        }
-        post {
-          success {
-            cleanWs()
+    stage('Build') {
+      steps {
+        script {
+          docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {
+            maven cmd: "-ntp -f playwright/tests/workspaces/prebuiltProject/pom.xml clean package"
+            maven cmd: "-ntp -f build/engineFetch/pom.xml com.axonivy.ivy.ci:project-build-plugin:installEngine -Divy.engine.list.url=${params.engineListUrl}"
+            sh """
+            pnpm install && pnpm run update:axonivy:next
+            pnpm run build:production
+            """
           }
         }
       }
+    }
+
+    stage('Integration Test') {
+      steps {
+        script {
+          parallel(['integration', 'integration-slow'].collectEntries { project ->
+            [project, {
+              docker.image('node-webtest').inside {
+                withEnv(["PROJECT=${project}"]) {
+                  // private copy of the built workspace, so that engine and test files are not shared
+                  sh '''
+                  mkdir /tmp/run && cp -a . /tmp/run
+                  cd /tmp/run
+                  nohup bash -c 'AxonIvyEngine/bin/AxonIvyEngine &'> ivy-engine-console.out
+                  '''
+                  catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                    sh 'cd /tmp/run && xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=$PROJECT'
+                  }
+                  // copy the results back into the workspace, /tmp/run is lost with the container
+                  // sh '''
+                  // rm -rf artifacts/$PROJECT && mkdir -p artifacts/$PROJECT
+                  // cd /tmp/run
+                  // for file in playwright/test-results playwright/report.xml AxonIvyEngine/logs/ivy.log ivy-engine-console.out; do
+                  //   if [ -e "$file" ]; then cp -r "$file" "$WORKSPACE/artifacts/$PROJECT/"; fi
+                  // done
+                  // '''
+                }
+              }
+              // archiveArtifacts artifacts: "artifacts/${project}/**", allowEmptyArchive: true
+              // withChecks("Linux Integration Tests (${project})") {
+              //   junit testDataPublishers: [[$class: 'StabilityTestDataPublisher']], testResults: "artifacts/${project}/report.xml"
+              // }
+            }]
+          })
+        }
+      }
+    }
+  }
+
+  post {
+    success {
+      cleanWs()
     }
   }
 }
