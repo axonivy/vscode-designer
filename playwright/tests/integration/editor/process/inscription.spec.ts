@@ -88,7 +88,6 @@ test('OpenPage-Action - valid file - Means/Document Table', async ({ wsPage }) =
   await inscriptionView.clickButton('Open URL');
   const pomEditor = new TextEditor(wsPage, 'pom.xml');
   await pomEditor.expectTabVisible();
-  await pomEditor.close();
 });
 
 test('OpenPage-Action in Browers - Open Help', async ({ wsPage }) => {
