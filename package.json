@@ -26,7 +26,7 @@
     "sbom:dev": "pnpm sbom --sbom-format cyclonedx > bom-dev.json",
     "test": "pnpm run -r test",
     "test:ci": "pnpm run -r test:ci",
-    "test:playwright": "pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=integration-serial --project=integration-parallel",
+    "test:playwright": "pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=integration-slow --project=integration",
     "test:playwright:browser": "pnpm run --filter @axonivy/vscode-designer-playwright test:ui",
     "test:playwright:performance": "pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=performance",
     "test:playwright:screenshots": "pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=screenshots",

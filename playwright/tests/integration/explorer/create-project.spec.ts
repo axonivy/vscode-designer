@@ -9,7 +9,7 @@ import { empty, properMultiProjectPath } from '~/workspaces/workspace';
 test.describe('Add Project and execute init Process', () => {
   test.use({ workspace: empty });
 
-  test('Nested Project', { tag: '@serial' }, async ({ wsPage }) => {
+  test('Nested Project', { tag: '@slow' }, async ({ wsPage }) => {
     const projectName = 'testProject';
     const output = new OutputView(wsPage);
     await output.openLog('Axon Ivy Extension');

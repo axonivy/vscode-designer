@@ -20,7 +20,7 @@ test('Add attribute', async ({ wsPage }) => {
   await expect(javaEditor.content).toContainText(`  private java.lang.String ${attributeName};`);
 });
 
-test('Type completion with JDT language server', async ({ wsPage }) => {
+test('Type completion with JDT language server', { tag: '@slow' }, async ({ wsPage }) => {
   test.setTimeout(60_000); // slow test due to java activation
   const editor = new DataClassEditor(wsPage);
   await editor.open();

@@ -54,7 +54,6 @@ For MCP setup instructions, see [mcp.md](doc/mcp/mcp.md).
 Playwright tests can be executed against VSCode Insiders.
 Make sure that an Engine is running on localhost:8080. It will be used as the backend for testing.
 
-- `pnpm run test:playwright:download:vscode`: download latest VSCode Insiders
 - `pnpm run test:playwright`: run all tests against electron app
 
 ### Run Playwright tests against code-server in Docker

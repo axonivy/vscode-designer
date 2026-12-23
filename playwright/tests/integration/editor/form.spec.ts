@@ -97,7 +97,7 @@ test('Open Help', async ({ wsPage }) => {
   await outputView.expectLogEntry(/https:\/\/developer\.axonivy\.com.*reference\/dialog\/form-editor\.html/);
 });
 
-test('Preview', async ({ wsPage, electronApp }) => {
+test('Preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
   const editor = new FormEditor(wsPage);
   await editor.open();
 

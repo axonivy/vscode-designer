@@ -14,6 +14,10 @@ pipeline {
     string(name: 'engineListUrl', defaultValue: 'https://product.ivyteam.io', description: 'Engine to use for build')
   }
 
+  environment {
+    IS_SCREENSHOT = 'true'
+  }
+
   stages {
     stage('Screenshots') {
       steps {

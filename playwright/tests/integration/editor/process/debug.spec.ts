@@ -3,7 +3,7 @@ import { test } from '~/fixtures/baseTest';
 import { ProcessEditor } from '~/page-objects/process-editor';
 import { VsDebugView } from '~/page-objects/vs-debug-view';
 
-test('debug', { tag: '@serial' }, async ({ wsPage }) => {
+test('debug', { tag: '@slow' }, async ({ wsPage }) => {
   const processEditor = new ProcessEditor(wsPage, 'NoAnimation.p.json');
   await processEditor.open();
   const start = processEditor.elementByPID('191A2645F90CDC61-f0');

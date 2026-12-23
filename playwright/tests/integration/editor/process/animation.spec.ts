@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '~/fixtures/baseTest';
 import { ProcessEditor } from '~/page-objects/process-editor';
 
-test('with activated animation and reset afterwards', { tag: '@serial' }, async ({ wsPage }) => {
+test('with activated animation and reset afterwards', { tag: '@slow' }, async ({ wsPage }) => {
   const processEditor = new ProcessEditor(wsPage, 'Animation.p.json');
   const callableEditor = new ProcessEditor(wsPage, 'Callable.p.json', 1);
   await processEditor.open();
@@ -19,7 +19,7 @@ test('with activated animation and reset afterwards', { tag: '@serial' }, async 
   }).toPass();
 });
 
-test('with deactivated animation', { tag: '@serial' }, async ({ wsPage }) => {
+test('with deactivated animation', { tag: '@slow' }, async ({ wsPage }) => {
   const processEditor = new ProcessEditor(wsPage, 'NoAnimation.p.json');
   await processEditor.open();
   const start = processEditor.elementByPID('191A2645F90CDC61-f0');

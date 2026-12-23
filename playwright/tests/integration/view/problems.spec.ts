@@ -79,9 +79,7 @@ test('warns when the Ivy parent POM version becomes newer than the running Engin
     await expect(wsPage.page.getByRole('menuitem', { name: 'Open Engine settings' })).toBeVisible();
     const setVersionQuickFix = wsPage.page.getByRole('menuitem', { name: /^Set ivy-project-parent version to / });
     await expect(setVersionQuickFix).toBeVisible();
-    const targetVersion = (await setVersionQuickFix.innerText()).match(
-      /Set ivy-project-parent version to (\d+\.\d+\.\d+(?:-SNAPSHOT|-m\d+)?)/
-    )?.[1];
+    const targetVersion = (await setVersionQuickFix.innerText()).match(/Set ivy-project-parent version to (\d+\.\d+\.\d+(?:-SNAPSHOT|-m\d+)?)/)?.[1];
     expect(targetVersion).toBeDefined();
     expect(targetVersion).not.toBe(newerVersion);
 
@@ -96,7 +94,7 @@ test('warns when the Ivy parent POM version becomes newer than the running Engin
 test.describe('IAR Dependency related errors', () => {
   test.use({ workspace: dependencyClashWorkspacePath });
 
-  test('Ensure dependency clash and outdated dependency are reported', async ({ wsPage, tmpWorkspace }) => {
+  test('Ensure dependency clash and outdated dependency are reported', { tag: '@slow' }, async ({ wsPage, tmpWorkspace }) => {
     const problemsView = await ProblemsView.initProblemsView(wsPage);
     await problemsView.hasError("Dependency 'tel-search-ch-connector' is available in multiple versions: 12.0.0, 13.2.0");
     await problemsView.hasNumOfMarkers(2);

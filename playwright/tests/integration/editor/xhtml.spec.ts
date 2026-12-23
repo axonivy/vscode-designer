@@ -10,7 +10,7 @@ test('xhtml completions', async ({ wsPage }) => {
   await editor.expectCompletionAtLineColumn('h:body', 19, 10);
 });
 
-test('xhtml definitions', async ({ wsPage }) => {
+test('xhtml definitions', { tag: '@slow' }, async ({ wsPage }) => {
   test.setTimeout(60_000); // slow test due to java activation
   const editor = new XhtmlEditor(wsPage);
   await editor.open();
@@ -21,7 +21,7 @@ test('xhtml definitions', async ({ wsPage }) => {
   await editor.expectDefinitionAtLineColumn('ContentManagement.java', 24, 118);
 });
 
-test('xhtml preview', async ({ wsPage, electronApp }) => {
+test('xhtml preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
   const editor = new XhtmlEditor(wsPage);
   await editor.open();
   await wsPage.hasReadyStatusMessage();

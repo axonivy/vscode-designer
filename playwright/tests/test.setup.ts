@@ -59,13 +59,9 @@ setup('Setup', async ({}) => {
         shell: isWindows
       });
     installExtensions(['--install-extension', 'vscjava.vscode-java-pack', '--extensions-dir', extensionDir]);
-    installExtensions([
-      '--install-extension',
-      `axonivy.${extensionPackage.name}`,
-      '--pre-release',
-      '--extensions-dir',
-      extensionDir
-    ]);
+    if (process.env.IS_SCREENSHOT === 'true') {
+      installExtensions(['--install-extension', `axonivy.${extensionPackage.name}`, '--pre-release', '--extensions-dir', extensionDir]);
+    }
   } else {
     console.log('Skipping VSCode download as RUN_IN_BROWSER is set to true');
   }

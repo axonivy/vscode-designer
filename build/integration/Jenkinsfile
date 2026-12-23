@@ -28,7 +28,7 @@ pipeline {
             nohup bash -c 'AxonIvyEngine/bin/AxonIvyEngine &'> ivy-engine-console.out
             """
             catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-              sh 'xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pnpm run test:playwright'
+              sh 'xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=integration'
             }
           }
           archiveArtifacts artifacts: 'playwright/test-results/**', allowEmptyArchive: true

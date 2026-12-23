@@ -19,7 +19,7 @@ test('Install product without maven-dependency from Market website', async ({ ws
   await processEditor.open();
 });
 
-test('Install up-to-date product with maven-dependency from Market website', async ({ wsPage, tmpWorkspace }) => {
+test('Install up-to-date product with maven-dependency from Market website', { tag: '@slow' }, async ({ wsPage, tmpWorkspace }) => {
   const version = '14.0.0';
   const prebuiltProjectName = path.basename(tmpWorkspace!.tmpWorkspacePath);
 
