@@ -37,7 +37,7 @@ pipeline {
             nohup code-server --bind-addr 0.0.0.0:3000 --auth none --disable-telemetry --disable-update-check --disable-workspace-trust &
             """
             catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-              sh 'pnpm run test:playwright:browser --project=integration-slow'
+              sh 'pnpm run test:playwright:browser --project=integration-slow --workers=2'
             }
             sh 'mv playwright/report.xml playwright/report-serial.xml'
             archiveArtifacts artifacts: 'playwright/test-results/**', allowEmptyArchive: true
