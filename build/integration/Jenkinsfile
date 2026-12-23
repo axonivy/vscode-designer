@@ -1,5 +1,5 @@
 pipeline {
-  agent any
+  agent none
 
   options {
     buildDiscarder(logRotator(numToKeepStr: '60', artifactNumToKeepStr: '2'))
@@ -17,34 +17,52 @@ pipeline {
   stages {
 
     stage('Integration Test') {
-      steps {
-        script {
-          docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {
-            maven cmd: "-ntp -f playwright/tests/workspaces/prebuiltProject/pom.xml clean package"
-            maven cmd: "-ntp -f build/engineFetch/pom.xml com.axonivy.ivy.ci:project-build-plugin:installEngine -Divy.engine.list.url=${params.engineListUrl}"
-            sh """
-            pnpm install && pnpm run update:axonivy:next
-            pnpm run build:production
-            nohup bash -c 'AxonIvyEngine/bin/AxonIvyEngine &'> ivy-engine-console.out
-            """
-            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-              sh 'xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=integration'
+      matrix {
+        axes {
+          axis {
+            name 'PROJECT'
+            values 'integration', 'integration-slow'
+          }
+        }
+        // each cell gets its own workspace and container, and therefore its own engine
+        agent any
+        stages {
+          stage('Test') {
+            steps {
+              script {
+                docker.build('node-webtest', '-f build/Dockerfile.playwright .').inside {
+                  maven cmd: "-ntp -f playwright/tests/workspaces/prebuiltProject/pom.xml clean package"
+                  maven cmd: "-ntp -f build/engineFetch/pom.xml com.axonivy.ivy.ci:project-build-plugin:installEngine -Divy.engine.list.url=${params.engineListUrl}"
+                  sh """
+                  pnpm install && pnpm run update:axonivy:next
+                  pnpm run build:production
+                  nohup bash -c 'AxonIvyEngine/bin/AxonIvyEngine &'> ivy-engine-console.out
+                  """
+                  catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                    sh 'xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pnpm run --filter @axonivy/vscode-designer-playwright test:ui --project=$PROJECT'
+                  }
+                }
+                // separate folder per project, otherwise the archived files of the cells overwrite each other
+                // sh '''
+                // rm -rf artifacts && mkdir -p artifacts/$PROJECT
+                // for file in playwright/test-results AxonIvyEngine/logs/ivy.log ivy-engine-console.out; do
+                //   if [ -e "$file" ]; then cp -r "$file" artifacts/$PROJECT/; fi
+                // done
+                // '''
+                // archiveArtifacts artifacts: "artifacts/${env.PROJECT}/**", allowEmptyArchive: true
+                // withChecks("Linux Integration Tests (${env.PROJECT})") {
+                //   junit testDataPublishers: [[$class: 'StabilityTestDataPublisher']], testResults: '**/node_modules/**/report.xml'
+                // }
+              }
             }
           }
-          archiveArtifacts artifacts: 'playwright/test-results/**', allowEmptyArchive: true
-          archiveArtifacts artifacts: 'AxonIvyEngine/logs/ivy.log', allowEmptyArchive: true
-          archiveArtifacts artifacts: 'ivy-engine-console.out', allowEmptyArchive: true
-          withChecks('Linux Integration Tests') {
-            junit testDataPublishers: [[$class: 'StabilityTestDataPublisher']], testResults: '**/node_modules/**/report.xml'
+        }
+        post {
+          success {
+            cleanWs()
           }
         }
       }
-    }
-  }
-
-  post {
-    success {
-      cleanWs()
     }
   }
 }
