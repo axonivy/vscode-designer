@@ -21,7 +21,7 @@ export default defineConfig({
       grepInvert: /@serial/,
       dependencies: ['setup-test']
     },
-    { name: 'integration-serial', testDir: './tests/integration', grep: /@serial/, workers: 2, dependencies: ['setup-test'] },
+    { name: 'integration-serial', testDir: './tests/integration', grep: /@serial/, workers: 1, dependencies: ['setup-test'] },
     {
       name: 'performance',
       testDir: './tests/performance',
