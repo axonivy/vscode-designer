@@ -21,13 +21,7 @@ export default defineConfig({
       grepInvert: /@slow/,
       dependencies: ['setup-test']
     },
-    {
-      name: 'integration-slow',
-      testDir: './tests/integration',
-      workers: process.platform !== 'win32' ? 2 : 1,
-      grep: /@slow/,
-      dependencies: ['setup-test']
-    },
+    { name: 'integration-slow', testDir: './tests/integration', workers: 1, grep: /@slow/, dependencies: ['setup-test'] },
     {
       name: 'performance',
       testDir: './tests/performance',
