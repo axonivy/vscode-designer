@@ -7,6 +7,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
   },
+  fullyParallel: true,
   workers: process.env.CI && process.platform !== 'win32' ? 4 : 1,
   retries: process.env.CI ? 1 : 0,
   timeout: 40_000,
