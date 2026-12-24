@@ -1,0 +1,149 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A2A777A203996EA",
+  "config" : {
+    "data" : "com.acme.demo.ExpenseApprovalData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "Expense request",
+      "config" : {
+        "signature" : "start",
+        "input" : {
+          "map" : {
+            "out.description" : "\"Conference travel\"",
+            "out.amount" : "1200",
+            "out.status" : "\"Pending\""
+          }
+        },
+        "request" : {
+          "name" : "Submit expense"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 96 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f3",
+      "type" : "DialogCall",
+      "name" : "Submit expense",
+      "config" : {
+        "dialog" : "com.acme.demo.SubmitExpense:start(com.acme.demo.ExpenseApprovalData)",
+        "call" : {
+          "map" : {
+            "param.expense" : "in"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "result.expense"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 96 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f5" }
+      ]
+    }, {
+      "id" : "f5",
+      "type" : "Alternative",
+      "name" : "Over CHF 1,000?",
+      "config" : {
+        "conditions" : {
+          "f6" : "in.amount > 1000"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 448, "y" : 96 }
+      },
+      "connect" : [
+        { "id" : "f6", "to" : "f8", "via" : [ { "x" : 448, "y" : 288 } ], "label" : {
+            "name" : "Yes"
+          } },
+        { "id" : "f7", "to" : "f9", "label" : {
+            "name" : "No"
+          } }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "UserTask",
+      "name" : "Review expense",
+      "config" : {
+        "dialog" : "com.acme.demo.ReviewExpense:start(com.acme.demo.ExpenseApprovalData)",
+        "call" : {
+          "map" : {
+            "param.expense" : "in"
+          }
+        },
+        "task" : {
+          "name" : "Review expense",
+          "responsible" : {
+            "roles" : [
+              "Finance"
+            ]
+          }
+        },
+        "output" : {
+          "map" : {
+            "out.status" : "result.decision"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 288 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f12" }
+      ]
+    }, {
+      "id" : "f9",
+      "type" : "Script",
+      "name" : "Approve expense",
+      "config" : {
+        "output" : {
+          "map" : {
+            "out.status" : "\"Approved\""
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 640, "y" : 96 }
+      },
+      "connect" : [
+        { "id" : "f11", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "name" : "Approved",
+      "visual" : {
+        "at" : { "x" : 816, "y" : 96 }
+      }
+    }, {
+      "id" : "f12",
+      "type" : "TaskEnd",
+      "name" : "Reviewed",
+      "visual" : {
+        "at" : { "x" : 816, "y" : 288 }
+      }
+    } ],
+  "layout" : {
+    "lanes" : [ {
+        "name" : "Expense Approval",
+        "size" : 384,
+        "lanes" : [ {
+            "name" : "Employee",
+            "size" : 192
+          }, {
+            "name" : "Finance",
+            "size" : 192
+          } ]
+      } ]
+  }
+}

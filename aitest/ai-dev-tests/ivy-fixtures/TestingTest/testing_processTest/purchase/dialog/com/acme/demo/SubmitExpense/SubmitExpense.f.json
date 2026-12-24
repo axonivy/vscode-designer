@@ -1,0 +1,58 @@
+{
+  "config": {
+    "title": "Submit expense"
+  },
+  "components": [
+    {
+      "cid": "input1",
+      "type": "Input",
+      "config": {
+        "label": "Description",
+        "value": "#{data.expense.description}",
+        "required": "true"
+      }
+    },
+    {
+      "cid": "input2",
+      "type": "Input",
+      "config": {
+        "label": "Amount (CHF)",
+        "type": "NUMBER",
+        "decimalPlaces": "2",
+        "value": "#{data.expense.amount}",
+        "required": "true"
+      }
+    },
+    {
+      "cid": "layout5",
+      "type": "Layout",
+      "config": {
+        "type": "FLEX",
+        "justifyContent": "END",
+        "components": [
+          {
+            "cid": "button3",
+            "type": "Button",
+            "config": {
+              "name": "Cancel",
+              "action": "#{ivyWorkflowView.cancel()}",
+              "processOnlySelf": true,
+              "variant": "SECONDARY",
+              "style": "FLAT"
+            }
+          },
+          {
+            "cid": "button4",
+            "type": "Button",
+            "config": {
+              "name": "Submit expense",
+              "type": "SUBMIT",
+              "action": "#{logic.close}",
+              "icon": "ti ti-check"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

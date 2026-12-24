@@ -1,0 +1,71 @@
+{
+  "config": {
+    "title": "Review expense"
+  },
+  "components": [
+    {
+      "cid": "text1",
+      "type": "Text",
+      "config": {
+        "content": "Description: #{data.expense.description}"
+      }
+    },
+    {
+      "cid": "text2",
+      "type": "Text",
+      "config": {
+        "content": "Amount (CHF): #{data.expense.amount}"
+      }
+    },
+    {
+      "cid": "radio3",
+      "type": "Radio",
+      "config": {
+        "label": "Decision",
+        "value": "#{data.decision}",
+        "required": "true",
+        "staticItems": [
+          {
+            "label": "Approve",
+            "value": "Approved"
+          },
+          {
+            "label": "Reject",
+            "value": "Rejected"
+          }
+        ]
+      }
+    },
+    {
+      "cid": "layout6",
+      "type": "Layout",
+      "config": {
+        "type": "FLEX",
+        "justifyContent": "END",
+        "components": [
+          {
+            "cid": "button4",
+            "type": "Button",
+            "config": {
+              "name": "Cancel",
+              "action": "#{ivyWorkflowView.cancel()}",
+              "processOnlySelf": true,
+              "variant": "SECONDARY",
+              "style": "FLAT"
+            }
+          },
+          {
+            "cid": "button5",
+            "type": "Button",
+            "config": {
+              "name": "Submit decision",
+              "type": "SUBMIT",
+              "action": "#{logic.close}",
+              "icon": "ti ti-check"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -16,10 +16,12 @@ final class AiUtils {
   private AiUtils() {
   }
 
-  static Path findFile(Path dir, String fileName) throws IOException {
+  static Path findFile(Path dir, String pattern) throws IOException {
+    var matcher = dir.getFileSystem().getPathMatcher("glob:**/" + pattern);
     try (var files = Files.walk(dir)) {
-      return files.filter(f -> f.getFileName().toString().equals(fileName))
-          .findFirst().orElseThrow(() -> new IllegalStateException(fileName + " not found in " + dir));
+      return files.filter(Files::isRegularFile)
+          .filter(file -> matcher.matches(file.toAbsolutePath()))
+          .findFirst().orElseThrow(() -> new IllegalStateException(pattern + " not found in " + dir));
     }
   }
 

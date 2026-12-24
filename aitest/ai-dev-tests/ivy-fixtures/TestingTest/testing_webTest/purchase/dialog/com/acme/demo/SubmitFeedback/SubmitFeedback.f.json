@@ -1,0 +1,81 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config" : {
+    "title" : "Submit Feedback",
+    "type" : "FORM"
+  },
+  "components" : [
+    {
+      "cid" : "name",
+      "type" : "Input",
+      "config" : {
+        "id" : "name",
+        "label" : "Name",
+        "required" : "true",
+        "requiredMessage" : "Name is required",
+        "type" : "TEXT",
+        "value" : "#{data.name}"
+      }
+    },
+    {
+      "cid" : "rating",
+      "type" : "Select",
+      "config" : {
+        "id" : "rating",
+        "label" : "Rating",
+        "required" : "true",
+        "requiredMessage" : "Rating is required",
+        "staticItems" : [
+          { "label" : "Select rating", "value" : "" },
+          { "label" : "1", "value" : "1" },
+          { "label" : "2", "value" : "2" },
+          { "label" : "3", "value" : "3" },
+          { "label" : "4", "value" : "4" },
+          { "label" : "5", "value" : "5" }
+        ],
+        "value" : "#{data.rating}"
+      }
+    },
+    {
+      "cid" : "comment",
+      "type" : "Textarea",
+      "config" : {
+        "id" : "comment",
+        "label" : "Comment",
+        "rows" : "4",
+        "value" : "#{data.comment}"
+      }
+    },
+    {
+      "cid" : "actions",
+      "type" : "Layout",
+      "config" : {
+        "type" : "FLEX",
+        "justifyContent" : "END",
+        "components" : [
+          {
+            "cid" : "cancel",
+            "type" : "Button",
+            "config" : {
+              "name" : "Cancel",
+              "action" : "#{ivyWorkflowView.cancel()}",
+              "processOnlySelf" : true,
+              "variant" : "SECONDARY",
+              "style" : "FLAT"
+            }
+          },
+          {
+            "cid" : "submit",
+            "type" : "Button",
+            "config" : {
+              "name" : "Submit",
+              "type" : "SUBMIT",
+              "action" : "#{logic.close}",
+              "icon" : "ti ti-check"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
