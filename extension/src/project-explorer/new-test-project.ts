@@ -150,15 +150,7 @@ const setMavenPackaging = async (projectDirectory: string) => {
 };
 
 export const addNewTestProject = async (selectionContext: AddCommandSelectionContext, extensionUri: Uri) => {
-  const validateTestProjectName = (typedTestProjectName: string): string | undefined => {
-    return validateTestProjectNameSyntax(typedTestProjectName) ?? validateNotExisting(typedTestProjectName, existingDeployedProjects);
-  };
-
-  const validateNotExisting = (typedTestProjectName: string, existingTestProjects: ProjectBean[]): string | undefined => {
-    if (existingTestProjects.some(project => project.id.name === typedTestProjectName)) {
-      return l10n.t('A test project with this name already exists in the workspace or as a Maven dependency.');
-    }
-  };
+  const validateTestProjectName = (name: string) => validateNewTestProjectName(name, existingDeployedProjects);
 
   const resourceDirectoryTarget: ResourceDirectoryTarget = 'process';
   const existingProjects = selectionContext.existingIvyProjects;
@@ -335,26 +327,45 @@ export const addNewTestProject = async (selectionContext: AddCommandSelectionCon
       projectId: newTestProjectData.projectId,
       path: newTestProjectData.projectPath
     };
-    const testProject = await IvyEngineManager.instance.createTestProject(createTestProjectInput);
-    if (!testProject) {
-      throw new Error(`Test project could not be created: ${newTestProjectData.projectPath}`);
-    }
-    await addMavenProjectDependencyByPath(newTestProjectData.projectPath, referenceProject.path);
-
-    if (newTestProjectData.testSelections?.some(item => item.label === 'IvyProcessTest')) {
-      await IvyEngineManager.instance.createProcess({
-        name: processName,
-        kind: 'Business Process',
-        path: newTestProjectData.projectPath,
-        namespace: await resolveDefaultNamespace(newTestProjectData.projectPath, 'process')
-      });
-    }
-
-    await configureTestProject(testProject, newTestProjectData.testSelections ?? [], extensionUri);
-    await runJavaProjectImport();
+    await createTestProject(createTestProjectInput, referenceProject.path, newTestProjectData.testSelections ?? [], extensionUri);
   } else {
     throw new MultiStepInvalidStateError(
       'Test Project creation failed due to corrupted input state. Current input state: ' + JSON.stringify(newTestProjectData)
     );
   }
+};
+
+export const validateNewTestProjectName = (name: string, existingProjects: ProjectBean[]) => {
+  const error = validateTestProjectNameSyntax(name);
+  if (error) {
+    return error;
+  }
+  if (existingProjects.some(project => project.id.name === name)) {
+    return l10n.t('A test project with this name already exists in the workspace or as a Maven dependency.');
+  }
+};
+
+export const createTestProject = async (
+  createTestProjectInput: CreateProjectParams,
+  referenceProjectPath: string,
+  testSelections: QuickPickItem[],
+  extensionUri: Uri
+) => {
+  const testProject = await IvyEngineManager.instance.createTestProject(createTestProjectInput);
+  if (!testProject) {
+    throw new Error(`Test project could not be created: ${createTestProjectInput.path}`);
+  }
+  await addMavenProjectDependencyByPath(createTestProjectInput.path, referenceProjectPath);
+  await configureTestProject(testProject, testSelections, extensionUri);
+
+  if (testSelections.some(item => item.label === 'IvyProcessTest')) {
+    await IvyEngineManager.instance.createProcess({
+      name: processName,
+      kind: 'Business Process',
+      path: createTestProjectInput.path,
+      namespace: await resolveDefaultNamespace(createTestProjectInput.path, 'process')
+    });
+  }
+
+  await runJavaProjectImport();
 };

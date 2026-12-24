@@ -861,7 +861,7 @@
       {
         "name": "new_axon_ivy_project",
         "displayName": "%tool.newProject%",
-        "modelDescription": "Scaffolds and registers a new Axon Ivy project. MUST be called for every request to create, add, scaffold, initialize, or generate an Axon Ivy project. Do NOT attempt to create the project by writing files, copying an existing project, or running shell/maven commands — only this tool produces a valid, registered project.",
+        "modelDescription": "Scaffolds and registers a new Axon Ivy project. MUST be called for every request to create, add, scaffold, initialize, or generate an Axon Ivy project. For test projects use new_axon_ivy_test_project instead. Do NOT attempt to create the project by writing files, copying an existing project, or running shell/maven commands — only this tool produces a valid, registered project.",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -890,6 +890,61 @@
         },
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "newAxonIvyProject"
+      },
+      {
+        "name": "new_axon_ivy_test_project",
+        "displayName": "%command.newTestProject%",
+        "modelDescription": "Create an Axon Ivy test project for an existing project.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "referenceProjectPath": {
+              "type": "string",
+              "description": "Absolute path to the existing Axon Ivy project to test."
+            },
+            "testTypes": {
+              "type": "array",
+              "description": "Select one or more test types. When both IvyTest and IvyProcessTest are requested, combine them in a single tool call by default. Keep IvyWebTest in its own test project because it changes Maven packaging to iar-integration-test. Follow the user's explicit instructions if they request a different grouping.",
+              "items": {
+                "type": "string",
+                "oneOf": [
+                  {
+                    "const": "IvyTest",
+                    "description": "Write unit tests for Java classes that run in the Ivy environment."
+                  },
+                  {
+                    "const": "IvyProcessTest",
+                    "description": "Write unit tests for your processes."
+                  },
+                  {
+                    "const": "IvyWebTest",
+                    "description": "Write browser-based UI tests for HTML Dialogs."
+                  }
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "name": {
+              "type": "string",
+              "description": "Test project name. Defaults to <referenceProjectName>IntegrationTest for IvyWebTest alone, otherwise <referenceProjectName>Test. Omit unless explicitly specified by the user."
+            },
+            "groupId": {
+              "type": "string",
+              "description": "Maven group ID. Omit unless explicitly specified by the user."
+            },
+            "projectId": {
+              "type": "string",
+              "description": "Maven artifact ID. Omit unless explicitly specified by the user."
+            }
+          },
+          "required": [
+            "referenceProjectPath",
+            "testTypes"
+          ]
+        },
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "newAxonIvyTestProject"
       },
       {
         "name": "new_axon_ivy_data_class",

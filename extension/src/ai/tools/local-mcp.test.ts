@@ -17,6 +17,10 @@ const { mockOutputChannel, mockLm, mockCreateNewProject, mockCreateNewDataClass,
   })
 );
 
+vi.mock('./new-test-project', () => ({
+  createNewTestProject: vi.fn()
+}));
+
 vi.mock('./new-project', () => ({
   createNewProject: mockCreateNewProject
 }));
