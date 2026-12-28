@@ -21,7 +21,7 @@ test('xhtml definitions', { tag: '@slow' }, async ({ wsPage }) => {
   await editor.expectDefinitionAtLineColumn('ContentManagement.java', 24, 118);
 });
 
-test('xhtml preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
+test('xhtml preview', async ({ wsPage, electronApp }) => {
   const editor = new XhtmlEditor(wsPage);
   await editor.open();
   const vscodeBrowser = await VsCodeBrowser.openBrowser(() => wsPage.page.getByRole('button', { name: 'Open Dialog Preview' }).click(), {
