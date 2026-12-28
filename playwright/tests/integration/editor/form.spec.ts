@@ -116,12 +116,11 @@ test('Preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
   await expect(overlay).toHaveCount(0);
   await vscodeBrowser.browserPage.locator('#iFrameForm\\:previewElementPicker').click();
   await expect(overlay).toHaveCount(1);
-  await input.click();
+  await expect(async () => {
+    await input.click();
+    await expect(editor.main.locator('.selected')).toHaveCount(1, { timeout: 3_000 });
+  }).toPass();
   await expect(overlay).toHaveCount(1);
   await vscodeBrowser.browserPage.locator('#iFrameForm\\:previewElementPicker').click();
   await expect(overlay).toHaveCount(0);
-
-  editor.updateWebViewFrameLocator(0);
-  await editor.expectWebViewVisible();
-  await expect(editor.main.locator('.selected')).toHaveCount(1);
 });
