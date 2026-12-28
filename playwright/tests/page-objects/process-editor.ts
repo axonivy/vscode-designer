@@ -46,10 +46,16 @@ export class ProcessEditor extends WebViewEditor {
   }
 
   async addBreakpoint(element: Locator) {
-    await element.click();
-    await this.assertSelected(element);
-    await this.quickActionBar.getByRole('button', { name: /Toggle Breakpoint/ }).click();
-    await expect(element.locator('.ivy-breakpoint-handle')).toBeVisible();
+    const breakpoint = element.locator('.ivy-breakpoint-handle');
+    // The click sometimes gets lost right after the quick action bar opens. Only retry without a breakpoint, as the button is a toggle.
+    await expect(async () => {
+      if (await breakpoint.isHidden()) {
+        await element.click();
+        await this.assertSelected(element);
+        await this.quickActionBar.getByRole('button', { name: /Toggle Breakpoint/ }).click();
+      }
+      await expect(breakpoint).toBeVisible({ timeout: 5_000 });
+    }).toPass();
   }
 
   get quickActionBar() {
