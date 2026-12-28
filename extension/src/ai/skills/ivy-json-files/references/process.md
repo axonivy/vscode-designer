@@ -46,6 +46,10 @@ Use mappings for simple assignments and code for calculations or loops. The map 
 - Pool and lane name: one line (string, not array).
 - Do not repeat the lane's role in a name (`Review request`, not `Manager reviews request`).
 
+## Diagram layout
+
+For new processes, flow changes, or requests to tidy a diagram, freely develop on your first attempt, MUST follow the [layout rules](layout.md). Skip layout for changes to settings, scripts, or data mappings alone.
+
 ## Colors and styles
 
 When the user asks for colors or icons, see `VisualLayout`, `VisualColorKey`, and `VisualNodeShape` in the [process schema](../schemas/project/process.json).
