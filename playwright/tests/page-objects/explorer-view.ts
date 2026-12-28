@@ -140,15 +140,20 @@ export class FileExplorer extends ExplorerView {
     namespace?: string,
     defaultNamespaceExpected?: string
   ) {
-    if (defaultNamespaceExpected === undefined) {
-      defaultNamespaceExpected = 'prebuiltProject';
-    }
+    await this.openProcessNamespaceStep(processName, kind, defaultNamespaceExpected);
+    await this.wsPage.provideUserInput(namespace);
+  }
+
+  async openProcessNamespaceStep(
+    processName: string,
+    kind: 'Business Process' | 'Callable Sub Process' | 'Web Service Process',
+    defaultNamespaceExpected: string = 'prebuiltProject'
+  ) {
     await this.selectNode('config');
     await this.wsPage.executeCommand('Axon Ivy: New ' + kind);
     await this.wsPage.provideUserInput('prebuiltProject');
     await this.wsPage.provideUserInput(processName);
     await expect(this.wsPage.quickInputBox.getByRole('textbox')).toHaveValue(defaultNamespaceExpected);
-    await this.wsPage.provideUserInput(namespace);
   }
 
   async installLocalProduct(productJson: string) {
