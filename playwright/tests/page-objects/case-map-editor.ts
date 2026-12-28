@@ -6,14 +6,12 @@ export class CaseMapEditor extends WebViewEditor {
   main: Locator;
   stages: Locator;
   detail: Locator;
-  helpButton: Locator;
 
   constructor(wsPage: WorkspacePage, fileName = 'CaseMap.m.json') {
     super(wsPage, fileName);
     this.main = this.webViewFrame.locator('#case-map-editor-main');
     this.stages = this.main.locator('[data-element-type="stage"]');
     this.detail = this.webViewFrame.locator('#case-map-editor-detail');
-    this.helpButton = this.detail.getByRole('button', { name: 'Open Help' });
   }
 
   override async expectWebViewVisible() {
