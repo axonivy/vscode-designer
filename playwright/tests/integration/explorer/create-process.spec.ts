@@ -96,9 +96,14 @@ test('Warn when process reuses an existing data class', async ({ wsPage }) => {
   await explorer.addDataClass(`${processName}Data`, 'parent1.parent2');
   await explorer.hasNodeExact(`${processName}Data.d.json`);
 
-  await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
+  // The warning does not block the input, so check it before confirming with Enter closes the dialog
+  await explorer.openProcessNamespaceStep(processName, 'Business Process');
+  await wsPage.fillUserInput('parent1.parent2');
   await expect(wsPage.quickInputMessage).toBeVisible();
   await expect(wsPage.quickInputMessage).toHaveText(
     'A data class with this name and namespace already exists in this project. Continue to use the existing data class, or choose a different namespace to create a new one.'
   );
+
+  await wsPage.provideUserInput('parent1.parent2');
+  await explorer.hasNodeExact(`${processName}.p.json`);
 });
