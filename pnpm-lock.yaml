@@ -601,8 +601,8 @@ importers:
         specifier: next-15.1.0
         version: 15.1.0-next.1354.a48a565
       vscode-jsonrpc:
-        specifier: 9.0.3
-        version: 9.0.3
+        specifier: 10.0.2
+        version: 10.0.2
       vscode-messenger-common:
         specifier: 0.4.5
         version: 0.4.5
@@ -5638,10 +5638,6 @@ packages:
 
   vscode-jsonrpc@8.2.1:
     resolution: {integrity: sha512-kdjOSJ2lLIn7r1rtrMbbNCHjyMPfRnowdKjBQ+mGq6NAW5QY2bEZC/khaC5OR8svbbjvLEaIXkOq45e2X9BIbQ==}
-    engines: {node: '>=14.0.0'}
-
-  vscode-jsonrpc@9.0.3:
-    resolution: {integrity: sha512-qETYf9PCl1lVfwR+oBmMfc4vP2nqLNA35ABxorw3j06+xlKRgDVxbLgKm4Y/xPL0YWdeDjLoI4ImICIT3nB0zQ==}
     engines: {node: '>=14.0.0'}
 
   vscode-languageclient@12.0.0:
@@ -10758,8 +10754,6 @@ snapshots:
   vscode-jsonrpc@8.2.0: {}
 
   vscode-jsonrpc@8.2.1: {}
-
-  vscode-jsonrpc@9.0.3: {}
 
   vscode-languageclient@12.0.0:
     dependencies:
