@@ -21,13 +21,9 @@ test('xhtml definitions', { tag: '@slow' }, async ({ wsPage }) => {
   await editor.expectDefinitionAtLineColumn('ContentManagement.java', 24, 118);
 });
 
-test('xhtml preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
+test('xhtml preview', async ({ wsPage, electronApp }) => {
   const editor = new XhtmlEditor(wsPage);
   await editor.open();
-  await wsPage.hasReadyStatusMessage();
-
-  await wsPage.executeCommand('Axon Ivy: Deploy All Projects');
-  await wsPage.statusMessageContains('Axon Ivy: Success - Deploying project');
   const vscodeBrowser = await VsCodeBrowser.openBrowser(() => wsPage.page.getByRole('button', { name: 'Open Dialog Preview' }).click(), {
     electronApp,
     page: wsPage.page
@@ -35,11 +31,7 @@ test('xhtml preview', { tag: '@slow' }, async ({ wsPage, electronApp }) => {
   const frame = vscodeBrowser.browserPage.frameLocator('iframe');
   const button = frame.getByRole('button', { name: 'Proceed' });
   await expect(vscodeBrowser.browserPage.locator('#iFrameForm\\:frameTaskName')).toHaveText('Preview');
-  await expect(async () => {
-    await vscodeBrowser.reload();
-    await expect(button).toBeVisible({ timeout: 3_000 });
-  }).toPass();
-
+  await expect(button).toBeVisible();
   await editor.close();
 
   const overlay = frame.locator('#selectionOverlay');

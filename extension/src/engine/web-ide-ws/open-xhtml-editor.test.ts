@@ -25,6 +25,7 @@ vi.mock('vscode', () => {
       parse: vi.fn((value: string) => ({ value, fsPath: value }))
     },
     workspace: {
+      getWorkspaceFolder: vi.fn(() => ({})),
       openTextDocument: vi.fn()
     },
     window: {

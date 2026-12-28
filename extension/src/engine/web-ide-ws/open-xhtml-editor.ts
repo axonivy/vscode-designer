@@ -8,8 +8,11 @@ export const openXhtmlEditor = async (args: OpenXhtmlEditorArgs) => {
   if (!args.bean.uri) {
     return false;
   }
-
-  const document = await workspace.openTextDocument(Uri.parse(args.bean.uri));
+  const uri = Uri.parse(args.bean.uri);
+  if (!workspace.getWorkspaceFolder(uri)) {
+    return false;
+  }
+  const document = await workspace.openTextDocument(uri);
   const selection = findXhtmlElementSelection(document, args.selection);
   await window.showTextDocument(document, selection ? { selection } : undefined);
 
