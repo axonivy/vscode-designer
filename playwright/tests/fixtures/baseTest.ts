@@ -122,7 +122,7 @@ const pageOfElectronAppTest = async (electronApp: ElectronApplication, take: (r:
     await page.context().tracing.start({ screenshots: true, snapshots: true, title: test.info().title });
   }
   await take(page);
-  if (traceRetry) {
+  if (traceRetry && test.info().status !== test.info().expectedStatus) {
     // not trace.zip, as Playwright writes its own trace with the test steps there
     const tracePath = test.info().outputPath('electron-trace.zip');
     await page.context().tracing.stop({ path: tracePath });
