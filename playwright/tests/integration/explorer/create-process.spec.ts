@@ -75,6 +75,10 @@ test('Process validation', async ({ wsPage }) => {
 
   // Validate duplicate nested namespace
   await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
+  // The process opens asynchronously and gets revealed in the explorer, which would steal the selection from the next addProcess
+  await explorer.isSelected(`${processName}.p.json`);
+  const processEditor = new ProcessEditor(wsPage, `${processName}.p.json`);
+  await expect(processEditor.elementByType('start:requestStart')).toBeVisible();
   await explorer.addProcess(processName, 'Business Process', 'parent1.parent2');
   await expect(wsPage.quickInputMessage).toBeVisible();
   await expect(wsPage.quickInputMessage).toHaveText('A process with this name and namespace already exists in this project.');
