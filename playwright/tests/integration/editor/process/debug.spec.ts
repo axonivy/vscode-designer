@@ -16,7 +16,6 @@ test('debug', { tag: '@slow' }, async ({ wsPage }) => {
   await debugView.assertBreakpoint('NoAnimation.p.json', '28');
 
   await debugView.startDebugSession();
-  await wsPage.page.waitForTimeout(2_000); // ensure session is started
 
   await processEditor.startProcessAndAssertExecuted(start, callSub);
   await expect(callSub).toBeVisible();

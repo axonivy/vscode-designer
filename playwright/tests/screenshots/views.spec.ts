@@ -50,7 +50,6 @@ test.describe('screenshot project', () => {
     await processEditor.addBreakpoint(dialog);
     await debugView.assertBreakpoint('quickstart.p.json', '31');
 
-    await wsPage.page.waitForTimeout(2_000); // ensure session is started
     await processEditor.startProcessAndAssertExecuted(start, dialog);
     await expect(dialog).toBeVisible();
     await processEditor.assertStopped(dialog);

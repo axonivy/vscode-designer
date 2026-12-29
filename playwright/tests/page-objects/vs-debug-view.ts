@@ -6,12 +6,14 @@ export class VsDebugView {
   readonly welcome: Locator;
   readonly variablesSection: Locator;
   readonly callStackSection: Locator;
+  readonly sessionState: Locator;
 
   constructor(readonly wsPage: WorkspacePage) {
     this.view = wsPage.page.locator('.debug-viewlet');
     this.welcome = this.view.locator('.welcome-view');
     this.variablesSection = this.view.locator('.debug-variables');
     this.callStackSection = this.view.locator('.debug-call-stack');
+    this.sessionState = this.view.locator('.call-stack-state-message');
   }
 
   static async showDebugView(wsPage: WorkspacePage) {
@@ -31,6 +33,7 @@ export class VsDebugView {
     await this.wsPage.executeCommand('Axon Ivy: Attach Process Debugger');
     await expect(this.welcome).toBeHidden();
     await expect(this.variablesSection).toBeVisible();
+    await expect(this.sessionState).toHaveText('Running');
     await expect(this.variable('Scope Process Data')).toBeHidden();
   }
 
