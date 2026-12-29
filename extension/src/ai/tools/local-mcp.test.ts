@@ -17,6 +17,11 @@ const { mockOutputChannel, mockLm, mockCreateNewProject, mockCreateNewDataClass,
   })
 );
 
+vi.mock('./get-engine-info', () => ({
+  GetEngineInfoTool: vi.fn(),
+  getEngineInfo: vi.fn()
+}));
+
 vi.mock('./new-project', () => ({
   createNewProject: mockCreateNewProject
 }));
