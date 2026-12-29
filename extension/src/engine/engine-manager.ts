@@ -1,11 +1,12 @@
+import { existsSync } from 'node:fs';
 import path from 'path';
 import type { ExtensionContext } from 'vscode';
-import { commands, l10n, Uri, window } from 'vscode';
+import { commands, l10n, Uri, window, workspace } from 'vscode';
 import { executeCommand } from '../base/commands';
 import { config } from '../base/configurations';
 import { JavaClassPathReader } from '../base/java-class-path-reader';
 import { runJavaProjectImport } from '../base/java-extension-api';
-import { logErrorMessage } from '../base/logging-util';
+import { logErrorMessage, logWarningMessage } from '../base/logging-util';
 import { askToReloadWindow } from '../base/reload-window';
 import { StatusBar } from '../base/status-bar';
 import { toWebSocketUrl } from '../base/url-util';
@@ -27,8 +28,11 @@ import { UserEditorProvider } from '../editors/user-editor/user-editor-provider'
 import { VariableEditorProvider } from '../editors/variable-editor/variable-editor-provider';
 import { WebServiceEditorProvider } from '../editors/webservice-editor/webservice-editor-provider';
 import { XhtmlLanguageClientProvider } from '../editors/xhtml-lsp/xhtml-language-client';
+import { downloadProjects, splitProduct } from '../market/market-maven-download';
+import { parseProduct } from '../market/utils/market-install-util';
 import { IvyProjectManager } from '../project-explorer/ivy-project-manager';
 import { ProjectFileWatcherManager } from '../project-explorer/project-file-watcher';
+import { sanitizeProjectName } from '../project-explorer/utils/project-name-sanitizer';
 import { resolveDefaultNamespace } from '../project-explorer/utils/util';
 import { extensionVersion } from '../version/extension-version';
 import { IvyBrowserViewProvider } from '../views/browser/ivy-browser-view-provider';
@@ -327,13 +331,47 @@ export class IvyEngineManager {
     await StatusBar.withStatusBarProgress({ text: l10n.t('Importing market product') }, async () => {
       try {
         increaseWorkspaceLock();
-        await engineApi.installMarketProduct(input);
+        await this.installProduct(engineApi, input);
       } finally {
         decreaseWorkspaceLock();
       }
     });
     await runJavaProjectImport();
     await IvyProjectManager.instance.refresh();
+  }
+
+  private async installProduct(engineApi: IvyEngineApi, { productJson, dependentProjectPath }: ProductInstallParams) {
+    const { imports, engineProduct } = splitProduct(parseProduct(productJson));
+    // download first, so that nothing is changed in the workspace if Maven fails
+    const download = imports.length > 0 ? await downloadProjects(imports) : undefined;
+    const targetPath = workspace.workspaceFolders?.[0]?.uri.fsPath ?? '';
+    const projectDirs = download?.iars.map(iar => path.join(targetPath, sanitizeProjectName(iar))) ?? [];
+    const existingDirs = projectDirs.filter(dir => existsSync(dir));
+    if (existingDirs.length > 0) {
+      throw new Error(l10n.t('Project folder already exists: {0}', existingDirs.join(', ')));
+    }
+    // the engine deactivates all projects here, the import afterwards activates them again
+    if (engineProduct) {
+      await engineApi.installMarketProduct({ productJson: JSON.stringify(engineProduct), dependentProjectPath });
+    }
+    if (download) {
+      await engineApi.importIvyProject({ file: download.file, targetPath });
+      for (const projectDir of projectDirs) {
+        await this.convertInstalledProject(engineApi, projectDir);
+      }
+    }
+  }
+
+  private async convertInstalledProject(engineApi: IvyEngineApi, projectDir: string) {
+    try {
+      const result = await engineApi.convertProject({ projectDir }, { showLog: false });
+      if (!result.hasErrorLogEntry) {
+        return;
+      }
+    } catch {
+      // the project is already imported and can be converted again by the user
+    }
+    logWarningMessage(l10n.t('Project {0} was installed, but could not be converted.', path.basename(projectDir)));
   }
 
   public async createUserDialog(newUserDialogParams: CreateUserDialogParams) {

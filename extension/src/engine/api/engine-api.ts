@@ -180,7 +180,7 @@ export class IvyEngineApi {
     await deleteProject({ workspaceId: this.workspace.id, ...params }, { baseURL: this.designerUrl, ...options }).catch(handleAxiosError);
   }
 
-  public async convertProject(params: Omit<ConvertProjectParams, 'workspaceId'>) {
+  public async convertProject(params: Omit<ConvertProjectParams, 'workspaceId'>, { showLog = true } = {}) {
     const data = await convertProject(
       { workspaceId: this.workspace.id, ...params },
       { baseURL: this.designerUrl, ...options, responseType: 'stream' }
@@ -190,7 +190,7 @@ export class IvyEngineApi {
 
     let result = { hasErrorLogEntry: false };
     if (data instanceof IncomingMessage) {
-      result = await handleProjectConversionLog(data);
+      result = await handleProjectConversionLog(data, { show: showLog });
     }
     return result;
   }

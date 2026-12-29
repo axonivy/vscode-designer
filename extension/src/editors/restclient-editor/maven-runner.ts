@@ -1,11 +1,17 @@
 import { exec } from 'child_process';
-import { window } from 'vscode';
+import { window, type OutputChannel } from 'vscode';
 
-const outputChannel = window.createOutputChannel('Axon Ivy Codegen');
+const codegenOutputChannel = window.createOutputChannel('Axon Ivy Codegen');
 
-export async function runMavenCommand(ivyProjectDir: string, command: string) {
+export async function runMavenCommand(
+  ivyProjectDir: string,
+  command: string,
+  { outputChannel = codegenOutputChannel, show = true }: { outputChannel?: OutputChannel; show?: boolean } = {}
+) {
   const childProcess = exec(`${command} -Dstyle.color=never`, { cwd: ivyProjectDir });
-  outputChannel.show(true);
+  if (show) {
+    outputChannel.show(true);
+  }
   outputChannel.appendLine(`Running command: ${command}`);
 
   if (childProcess.stdout) {

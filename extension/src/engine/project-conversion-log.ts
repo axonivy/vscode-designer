@@ -9,8 +9,10 @@ export const showProjectConversionLog = () => {
   projectConversionOutputChannel.show();
 };
 
-export const handleProjectConversionLog = (message: IncomingMessage) => {
-  projectConversionOutputChannel.show();
+export const handleProjectConversionLog = (message: IncomingMessage, { show = true } = {}) => {
+  if (show) {
+    projectConversionOutputChannel.show();
+  }
   let hasErrorLogEntry = false;
   return new Promise<{ hasErrorLogEntry: boolean }>(resolve => {
     message.on('data', chunk => {
