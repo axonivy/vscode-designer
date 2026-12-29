@@ -39,10 +39,15 @@ pipeline {
             catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
               sh 'pnpm run test:playwright:browser --project=integration-slow --workers=2'
             }
-            sh 'mv playwright/report.xml playwright/report-serial.xml'
+            sh 'mv playwright/report.xml playwright/report-slow.xml'
             archiveArtifacts artifacts: 'playwright/test-results/**', allowEmptyArchive: true
             catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
               sh 'pnpm run test:playwright:browser --project=integration'
+            }
+            sh 'mv playwright/report.xml playwright/report-integration.xml'
+            archiveArtifacts artifacts: 'playwright/test-results/**', allowEmptyArchive: true
+            catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+              sh 'pnpm run test:playwright:browser --project=integration-language'
             }
           }
           archiveArtifacts artifacts: 'playwright/test-results/**', allowEmptyArchive: true
