@@ -116,8 +116,18 @@ const pageOfElectronAppTest = async (electronApp: ElectronApplication, take: (r:
   if (process.env.CI) {
     await page.setViewportSize({ width: 1920, height: 1080 });
   }
-  await page.context().tracing.start({ screenshots: true, snapshots: true, title: test.info().title });
+  // Playwright's `trace` option is not applied to Electron contexts, so trace retries manually.
+  const traceRetry = test.info().retry > 0;
+  if (traceRetry) {
+    await page.context().tracing.start({ screenshots: true, snapshots: true, title: test.info().title });
+  }
   await take(page);
+  if (traceRetry && test.info().status !== test.info().expectedStatus) {
+    // not trace.zip, as Playwright writes its own trace with the test steps there
+    const tracePath = test.info().outputPath('electron-trace.zip');
+    await page.context().tracing.stop({ path: tracePath });
+    test.info().attachments.push({ name: 'trace', path: tracePath, contentType: 'application/zip' });
+  }
 };
 
 const createTmpWorkspace = async (workspace: string | null) => {
