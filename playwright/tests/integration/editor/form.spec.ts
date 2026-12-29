@@ -102,21 +102,14 @@ test('Preview', { tag: '@serial' }, async ({ wsPage, electronApp }) => {
   await editor.open();
 
   await expect(editor.main.locator('.selected')).toHaveCount(0);
-  const timeout = { timeout: 3_000 };
-  await wsPage.executeCommand('Axon Ivy: Deploy All Projects');
-  await wsPage.statusMessageContains('Axon Ivy: Success - Deploying project');
   const vscodeBrowser = await VsCodeBrowser.openBrowser(() => editor.toolbar.getByRole('button', { name: 'Open Dialog Preview' }).click(), {
     electronApp,
     page: wsPage.page
   });
-  await expect(vscodeBrowser.browserPage.locator('#iFrameForm\\:frameTaskName')).toHaveText('Preview', timeout);
+  await expect(vscodeBrowser.browserPage.locator('#iFrameForm\\:frameTaskName')).toHaveText('Preview');
   const frame = vscodeBrowser.browserPage.frameLocator('iframe');
   const input = frame.getByRole('textbox');
-  await expect(async () => {
-    await vscodeBrowser.reload();
-    await expect(input).toBeVisible(timeout);
-  }).toPass();
-
+  await expect(input).toBeVisible();
   await editor.close();
 
   const overlay = frame.locator('#selectionOverlay');
@@ -124,11 +117,8 @@ test('Preview', { tag: '@serial' }, async ({ wsPage, electronApp }) => {
   await vscodeBrowser.browserPage.locator('#iFrameForm\\:previewElementPicker').click();
   await expect(overlay).toHaveCount(1);
   await input.click();
+  await expect(editor.main.locator('.selected')).toHaveCount(1);
   await expect(overlay).toHaveCount(1);
   await vscodeBrowser.browserPage.locator('#iFrameForm\\:previewElementPicker').click();
   await expect(overlay).toHaveCount(0);
-
-  editor.updateWebViewFrameLocator(0);
-  await editor.expectWebViewVisible();
-  await expect(editor.main.locator('.selected')).toHaveCount(1);
 });
