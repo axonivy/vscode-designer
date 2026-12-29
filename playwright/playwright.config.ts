@@ -19,10 +19,18 @@ export default defineConfig({
     {
       name: 'integration',
       testDir: './tests/integration',
-      grepInvert: /@slow/,
+      grepInvert: /@slow|@language/,
       dependencies: ['setup-test']
     },
     { name: 'integration-slow', testDir: './tests/integration', grep: /@slow/, dependencies: ['setup-test'] },
+    {
+      // changes the display language of the whole code-server, so it must not run together with other tests
+      name: 'integration-language',
+      testDir: './tests/integration',
+      grep: /@language/,
+      workers: 1,
+      retries: 0
+    },
     {
       name: 'performance',
       testDir: './tests/performance',
