@@ -56,7 +56,31 @@ class DataClassEditorWebSocketForwarder extends EditorWebSocketForwarder {
     private readonly readOnly: boolean
   ) {
     super(websocketUrl, 'ivy-data-class-lsp', messenger, messageParticipant, DataClassWebSocketMessage, document, engineFileName);
+
     this.javaCompletion = new JavaProvider(document.uri);
+    this.toDispose.push(
+      workspace.onDidChangeTextDocument(event => {
+        if (event.document.uri.toString() === this.document.uri.toString()) {
+          console.log('TODO: Implement function to update engine side cache of dataclass data model');
+
+          // const saveDataMessage = {
+          //   id: 99, // needed?
+          //   jsonrpc: '2.0',
+          //   method: 'updateData', // or whatever it should be called
+          //   directSave: false,
+          //   params: {
+          //     context: {
+          //       app: '',
+          //       project: '',
+          //       file: document.uri.fsPath
+          //     },
+          //     data: {} // TODO: Supply the actual json file content. The engine endpoint must be able to turn it into a DataClass model
+          //   }
+          // };
+          // super.handleClientMessage(saveDataMessage);
+        }
+      })
+    );
   }
 
   protected override handleClientMessage(message: unknown) {
