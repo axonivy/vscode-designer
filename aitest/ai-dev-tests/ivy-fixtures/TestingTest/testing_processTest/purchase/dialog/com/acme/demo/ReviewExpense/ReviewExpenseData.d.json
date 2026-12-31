@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "ReviewExpenseData",
+  "namespace": "com.acme.demo.ReviewExpense",
+  "fields": [
+    {
+      "name": "expense",
+      "type": "com.acme.demo.ExpenseApprovalData"
+    },
+    {
+      "name": "decision",
+      "type": "String"
+    }
+  ]
+}
